@@ -38,6 +38,9 @@
       Оплата - карткою онлайн, Apple/Google Pay, накладеним платежем або готівкою при самовивозі.</p>
   </section>
 
+  <!-- the index and the prose are ONE layout: a box above the text below the
+       shell point, a sticky rail beside it above. info-page.css owns the switch. -->
+  <div class="info-layout">
   <!-- TOC of in-page anchors -->
   <nav class="info-toc" aria-label="Зміст сторінки">
     <div class="tt">Зміст</div>
@@ -105,6 +108,7 @@
         в пункті самовивозу в Одесі - готівкою або карткою.</p></div>
     </div>
   </div>
+  </div><!-- /info-layout -->
 
   <p class="relh">Далі</p>
   <div class="relrow">
@@ -125,7 +129,8 @@
 <script src="system/marks.js"></script>
 <script src="system/fields.js"></script>
 <script src="system/menu.js"></script>
+<script src="system/page-index.js"></script>
 <script src="_nav.js"></script>
-<script>wfHeader(); wfFooter(); wfBar('content-delivery.html'); uivFixLinks(); uivBar(); uivChrome(); uivInert();</script>
+<script>wfHeader(); wfFooter(); wfBar('content-delivery.html'); uivFixLinks(); uivBar(); uivChrome(); uivInert(); uivPageIndex();</script>
 </body>
 </html>

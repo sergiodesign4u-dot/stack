@@ -677,6 +677,14 @@
      `ch` (22ch), so the unit is not new to this system. `empty-state.css` records a
      hand fix in TWO sizes, 42ch and 46ch, which is exactly the signature this token
      removes. */
+  --container-index: 16rem;    /* 256px, the RAIL that carries an in-page index beside
+     prose. It is not `--container-text` and not a grid floor: measured in the browser
+     over every label the six service pages hold, at `--fs-14` semibold, the widest is
+     «Політика конфіденційності» at 188px («Що можна повернути» 152, «Умови
+     використання» 147). The rail adds a number, a marker bar and 16 of padding on each
+     side, so 256 holds the longest one on a single line with 20 to spare.
+     Read by `info-page.css .info-layout`, and it is the second column of that grid -
+     the first is `1fr`, so the prose keeps the room the rail does not take. */
 
   /* GRID. THE NUMBER OF COLUMNS IS NOT A TOKEN. The grid is written as
      `repeat(auto-fit, minmax(min(var(--grid-col-min), 100%), 1fr))` - the `min()` is the
@@ -861,6 +869,13 @@
      it folds in. Offscreen starts (`translateY(100%)`, `translateX(-100%)`) are
      NOT this token: they are a relation to the element's own size, and writing
      them as a length would break the moment the element changes size. */
+  --move-lg: 40px;   /* WHAT A FULL-HEIGHT LAYER DRIFTS ACROSS ONE SCREEN OF
+     SCROLL, added at 12.21 for the scroll story and for nothing else yet. It is
+     not a third rung invented for variety: `--move-md` is the travel of an
+     element that arrives INSIDE a page, and 10px on a plate that owns a whole
+     viewport is not a movement, it is a jitter. The number is the relation the
+     ceiling above already names - a layer drifts by its own inset, and the
+     plate's inset is `--space-40`. Change the inset and this follows it. */
 
   /* THE OVERRIDE THAT TURNS ALL OF THIS OFF lives at the foot of the light
      half, immediately after this `:root` closes. It could not be written here:
@@ -1399,6 +1414,7 @@
     --dur-slow: 1ms;
     --move-sm:  0px;
     --move-md:  0px;
+    --move-lg:  0px;
     /* `--dur-cycle` AND `--ease-cycle` ARE NOT HERE, and their absence is the
        decision rather than the omission. A transition at 1ms is over before it
        is seen, which is exactly what «no motion» means. A CYCLE at 1ms is not

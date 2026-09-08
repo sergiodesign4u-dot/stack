@@ -39,6 +39,20 @@
       без плутанини й без страху купити не те.</p>
   </section>
 
+  <!-- the index and the prose are ONE layout: a box above the text below the
+       shell point, a sticky rail beside it above. info-page.css owns the switch. -->
+  <div class="info-layout">
+  <!-- TOC of in-page anchors. The three headings have carried ids since the grey
+       layer; what was missing was anything that pointed at them. -->
+  <nav class="info-toc" aria-label="Зміст сторінки">
+    <div class="tt">Зміст</div>
+    <ol>
+      <li><a href="#story"><span class="num">1.</span> Хто ми</a></li>
+      <li><a href="#values"><span class="num">2.</span> Наші принципи</a></li>
+      <li><a href="#quality"><span class="num">3.</span> Якість і безпека</a></li>
+    </ol>
+  </nav>
+
   <div class="info-body">
 
     <div class="info-grid">
@@ -76,6 +90,7 @@
       <li>14 днів на повернення, гарантія виробника</li>
     </ul>
   </div>
+  </div><!-- /info-layout -->
 
   <p class="relh">Далі</p>
   <div class="relrow">
@@ -96,7 +111,8 @@
 <script src="system/marks.js"></script>
 <script src="system/fields.js"></script>
 <script src="system/menu.js"></script>
+<script src="system/page-index.js"></script>
 <script src="_nav.js"></script>
-<script>wfHeader(); wfFooter(); wfBar('content-about.html'); uivFixLinks(); uivBar(); uivChrome(); uivInert();</script>
+<script>wfHeader(); wfFooter(); wfBar('content-about.html'); uivFixLinks(); uivBar(); uivChrome(); uivInert(); uivPageIndex();</script>
 </body>
 </html>

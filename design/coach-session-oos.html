@@ -40,22 +40,19 @@
 
   <div class="cs-grid">
     <!-- CLIENT TABS (each with a per-client subtotal) -->
-    <div class="ctabs" role="tablist" aria-label="Клієнти сесії">
-      <button class="ctab on" role="tab" aria-selected="true" data-client="andriy">
-        <span class="ctn">Андрій</span><span class="cts">2 320 ₴</span><span class="ctg">Набір маси</span>
-      </button>
-      <button class="ctab" role="tab" aria-selected="false" data-client="maria">
-        <span class="ctn">Марія</span><span class="cts">1 160 ₴</span><span class="ctg">Схуднення</span>
-      </button>
-      <a class="ctab add" href="coach-session-addclient.html">＋ Клієнт</a>
-    </div>
-
-    <!-- ACTIVE-CLIENT PANEL -->
-    <section class="cs-panel" role="tabpanel" aria-label="Замовлення для клієнта Андрій">
-      <div class="cs-client">
-        <div class="cc-name">Андрій <span class="cc-goal">· ціль: Набір маси</span></div>
-        <a class="btn--text ci-lnk" href="cart-coach.html">Повторити замовлення</a>
-      </div>
+    <!-- CLIENTS AS BLOCKS, ONE OPEN AT A TIME - 12.13, the same composition
+         as the base state. The tab strip this replaces put the session total
+         under a rail that grows with the client count; at twenty clients that
+         rail measured 2004px and the total landed 2.5 screens below the fold. -->
+    <div class="cs-clients">
+      <section class="cbasket open" data-client="andriy">
+        <button class="cb-hd" type="button" aria-expanded="true" aria-controls="cb-andriy">
+          <span class="cb-nm">Андрій</span>
+          <span class="cb-meta">Набір маси · 1 товар (1 недоступний)</span>
+          <span class="cb-sum">1 090 ₴</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="cb-bd" id="cb-andriy">
       <!-- goal drives selection -->
       <div class="cc-goals" aria-label="Цілі клієнта">
         <a class="on" href="coach-session.html">Набір маси</a>
@@ -94,7 +91,10 @@
 
       <!-- ORDER LINES for the active client (coach-tier priced + tagged) -->
       <div class="cs-banner"><b>Один товар став недоступним.</b> Оберіть аналог або пропустіть його - решта товарів і клієнти в сесії залишаються. Підсумок по клієнту рахується без недоступних товарів.</div>
-      <div class="cs-lines-h">Товари для клієнта Андрій</div>
+      <div class="cs-client">
+        <div class="cs-lines-h">Товари для клієнта Андрій</div>
+        <a class="btn--text ci-lnk" href="cart-coach.html">Повторити замовлення</a>
+      </div>
       <div>
         <div class="cline oos">
           <div class="cl-ph">фото</div>
@@ -125,7 +125,67 @@
 
         <div class="cline-sub"><span>Підсумок по клієнту Андрій <span class="qual">(без недоступного)</span></span><b>1 090 ₴</b></div>
       </div>
-    </section>
+        </div>
+      </section>
+      <section class="cbasket" data-client="maria">
+        <button class="cb-hd" type="button" aria-expanded="false" aria-controls="cb-maria">
+          <span class="cb-nm">Марія</span>
+          <span class="cb-meta">Схуднення · 2 товари</span>
+          <span class="cb-sum">1 160 ₴</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="cb-bd" id="cb-maria" hidden>
+          <div class="cc-goals" aria-label="Цілі клієнта">
+            <a class="on" href="coach-session.html">Схуднення</a>
+            <a href="coach-session.html">Відновлення</a>
+            <a href="coach-session.html">Енергія</a>
+          </div>
+          <div class="qadd">
+            <div class="qadd-h">Швидке додавання <span>- підбір за ціллю «Схуднення», не загальний пошук</span></div>
+            <div class="field-grp field-grp--s">
+              <input class="field field--s" type="text" placeholder="Назва або артикул - протеїн, L-карнітин, вітаміни…" aria-label="Швидке додавання товару">
+              <a class="btn--accent btn--s btn" href="coach-session-loading.html">Знайти</a>
+            </div>
+          </div>
+          <div class="cs-client">
+            <div class="cs-lines-h">Товари для клієнта Марія</div>
+            <a class="btn--text ci-lnk" href="cart-coach.html">Повторити замовлення</a>
+          </div>
+          <div>
+            <div class="cline">
+              <div class="cl-ph">фото</div>
+              <div>
+                <div class="cl-nm">OstroVit L-Carnitine 1000 90 капсул</div>
+                <div class="cl-var">Без смаку · Польща</div>
+                <div class="cl-ctrls">
+                  <span class="cq"><button type="button" aria-label="Менше">−</button><span class="qn">1</span><button type="button" aria-label="Більше">+</button></span>
+                  <span class="cl-tag">👤 Марія</span>
+                  <button class="btn--text ci-lnk" type="button">Видалити</button>
+                </div>
+              </div>
+              <div class="cl-right"><div class="cprice">430 ₴<span class="old">510 ₴</span><span class="wtag">гурт</span></div></div>
+            </div>
+            <div class="cline">
+              <div class="cl-ph">фото</div>
+              <div>
+                <div class="cl-nm">Optimum Nutrition Gold Standard 100% Whey 908 г</div>
+                <div class="cl-var">Смак: Полуниця · США</div>
+                <div class="cl-ctrls">
+                  <span class="cq"><button type="button" aria-label="Менше">−</button><span class="qn">1</span><button type="button" aria-label="Більше">+</button></span>
+                  <span class="cl-tag">👤 Марія</span>
+                  <button class="btn--text ci-lnk" type="button">Видалити</button>
+                </div>
+              </div>
+              <div class="cl-right"><div class="cprice">730 ₴<span class="old">870 ₴</span><span class="wtag">гурт</span></div></div>
+            </div>
+            <div class="cline-sub"><span>Підсумок по клієнту Марія</span><b>1 160 ₴</b></div>
+          </div>
+        </div>
+      </section>
+      <a class="cb-add" href="coach-session-addclient.html">＋ Додати клієнта в сесію</a>
+    </div>
+
+    <!-- ACTIVE-CLIENT PANEL -->
 
     <!-- SESSION SUMMARY (sticky) -->
     <aside class="cs-summ" aria-label="Сесія - разом">
@@ -156,7 +216,7 @@
 <script src="system/marks.js"></script>
 <script src="system/fields.js"></script>
 <script src="_nav.js"></script>
-<script>wfHeader('coach'); wfFooter(); wfBar('coach-session.html', 'oos'); wfSessionTabs();  uivFixLinks(); uivBar(); uivChrome(); uivInert();
+<script>wfHeader('coach'); wfFooter(); wfBar('coach-session.html', 'oos'); wfSessionClients();  uivFixLinks(); uivBar(); uivChrome(); uivInert();
 </script>
 </body>
 </html>

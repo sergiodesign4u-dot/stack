@@ -515,6 +515,11 @@ window.KIT_NAV = [
     "done": true
    },
    {
+    "label": "Скрол-історія",
+    "page": "scrollstory.html",
+    "done": true
+   },
+   {
     "label": "Перевірка тренера",
     "page": "coach-verify.html",
     "done": true

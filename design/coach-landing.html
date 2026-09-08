@@ -16,7 +16,12 @@
 <body class="coach">
 <!-- ============================================================
   WIREFRAME · node 5.0 «Для тренерів» landing (PUBLIC, INDEXABLE).
-  The coach front door. hero → how-it-works → Free/Pro → trust → SEO → CTA.
+  The coach front door. SCROLL STORY (hero + five claims) → how-it-works → Free/Pro
+  → trust → SEO → CTA.
+  12.20: the five value chips became the beats of a scrubbed film. 12.21: the hero
+  moved INTO that film as its title card, so the page opens on the film rather than
+  on a still beside it. The edition of the page that stood here until 03.09.2026 is
+  kept as `coach-landing-old.html`.
   CTA «Стати тренером» → coach-verify.html (guest hits auth first in reality).
 ============================================================ -->
 <div class="wf-bar" id="wf-bar"></div>
@@ -24,37 +29,65 @@
 <header id="wf-header"></header>
 
 <main class="wf-page">
-  <nav class="crumb" aria-label="Хлібні крихти">
-    <a href="index.html">Головна</a><span class="sep">/</span>
-    <span class="cur">Для тренерів</span>
-  </nav>
-
-  <!-- HERO -->
-  <section class="clh" aria-label="Спортивне харчування оптом для тренерів">
-    <div>
-      <span class="kicker">Тренерам · залам · командам</span>
-      <h1>Спортивне харчування оптом для тренерів</h1>
-      <p class="sub">Зберіть замовлення для <b>всіх клієнтів в одну сесію</b>: гуртові ціни,
-        збережені клієнти, історія по кожному та надійна доставка. Ціна проходить -
-        досвід замовлення виграє зверху.</p>
-      <div class="clh-cta actions">
-        <a class="btn--accent btn--l btn" href="coach-verify.html">Стати тренером</a>
-        <a class="btn--outline btn--l btn" href="auth.html" onclick="openAuth('phone');return false">Увійти</a>
-      </div>
-      <div class="clh-note">Уже є акаунт? Роль тренера активуємо поверх нього - окремий вхід не потрібен.
-        Спершу вхід, далі - підтвердження.</div>
+  <!-- THE OPENING IS THE FILM, and the hero and the story are one section now.
+       12.21, on the owner's brief «хочу чтоб это было видео первым экраном»: the
+       page used to open on a two-column hero with a STILL photograph of the box
+       beside the text, and the film began only underneath it. A photograph next
+       to a film of the same box is the weaker of the two, so the still is gone
+       and the H1 is a title card laid on the first frame. Every claim below then
+       arrives over the same locked shot while the box fills and is carried away.
+       The strings did not change - the kicker, the H1 and the lead are the same
+       SEO copy from the IA node, moved rather than rewritten. The edition that
+       stood here until 03.09.2026 is kept as `coach-landing-old.html`.
+       Below 860 there is no pinning and no film: the title card is a plain hero,
+       the poster is one picture under it, and the claims are boxes in a grid. -->
+  <section class="story" aria-label="Спортивне харчування оптом для тренерів">
+    <div class="story-stage">
+      <img class="story-poster" src="visuals/coach-box-empty.jpg"
+           alt="Порожня коробка на лаві в залі: замовлення тренера, яке ще не зібране."
+           width="1280" height="720" loading="eager" decoding="async">
+      <canvas class="story-film" width="800" height="450" aria-hidden="true"
+              data-sheet="visuals/coach-box-wait.jpg" data-cols="6" data-frames="41"
+              data-from="0" data-to="0.19"></canvas>
+      <canvas class="story-film" width="800" height="450" aria-hidden="true"
+              data-sheet="visuals/coach-box-fill.jpg" data-cols="6" data-frames="41"
+              data-from="0.15" data-to="0.35"></canvas>
+      <canvas class="story-film" width="800" height="450" aria-hidden="true"
+              data-sheet="visuals/coach-box-split.jpg" data-cols="6" data-frames="41"
+              data-from="0.31" data-to="0.51"></canvas>
+      <canvas class="story-film" width="800" height="450" aria-hidden="true"
+              data-sheet="visuals/coach-box-close.jpg" data-cols="6" data-frames="41"
+              data-from="0.47" data-to="0.67"></canvas>
+      <canvas class="story-film" width="800" height="450" aria-hidden="true"
+              data-sheet="visuals/coach-box-tape.jpg" data-cols="6" data-frames="41"
+              data-from="0.63" data-to="0.83"></canvas>
+      <canvas class="story-film" width="800" height="450" aria-hidden="true"
+              data-sheet="visuals/coach-box-gone.jpg" data-cols="6" data-frames="41"
+              data-from="0.79" data-to="1"></canvas>
     </div>
-    <div class="clh-art" aria-hidden="true">Мультиклієнтська сесія<br>замовлення</div>
+    <div class="story-lead">
+      <div class="story-card">
+        <span class="kicker">Тренерам · залам · командам</span>
+        <h1><span>Спортивне</span> <span>харчування</span> <span>оптом</span> <span>для</span> <span>тренерів</span></h1>
+        <p class="sub">Зберіть замовлення для <b>всіх клієнтів в одну сесію</b>: гуртові ціни,
+          збережені клієнти, історія по кожному та надійна доставка. Ціна проходить -
+          досвід замовлення виграє зверху.</p>
+        <div class="actions">
+          <a class="btn--accent btn--l btn" href="coach-verify.html">Стати тренером</a>
+          <a class="btn--outline btn--l btn" href="auth.html" onclick="openAuth('phone');return false">Увійти</a>
+        </div>
+        <p class="story-note">Уже є акаунт? Роль тренера активуємо поверх нього - окремий вхід не потрібен.
+          Спершу вхід, далі - підтвердження.</p>
+      </div>
+    </div>
+    <ol class="story-beats">
+      <li class="story-beat"><b>💰 Гуртові ціни</b><i>на кожному товарі в сесії, а не на підсумку</i></li>
+      <li class="story-beat"><b>👥 Одна сесія - усі клієнти</b><i>додавайте кожному за його ціллю, не виходячи з кошика</i></li>
+      <li class="story-beat"><b>⏱️ Історія по кожному клієнту</b><i>повтор попереднього замовлення в один тап</i></li>
+      <li class="story-beat"><b>🚚 Одна доставка на тренера</b><i>одне відправлення, розподіл за клієнтами всередині</i></li>
+      <li class="story-beat"><b>🛡️ Надійний склад і постачання</b><i>склад, походження і сертифікат на кожен товар</i></li>
+    </ol>
   </section>
-
-  <!-- value chips -->
-  <div class="clv" aria-label="Чому Stack для тренерів">
-    <span>Гуртові ціни</span>
-    <span>Одна сесія - усі клієнти</span>
-    <span>Історія по кожному клієнту</span>
-    <span>Одна доставка на тренера</span>
-    <span>Надійний склад і постачання</span>
-  </div>
 
   <!-- HOW IT WORKS -->
   <section aria-label="Як це працює">
@@ -85,6 +118,11 @@
           нічого не тримати в голові.</p>
       </article>
     </div>
+    <figure class="cl-shot">
+      <img src="visuals/coach-session-shot.png" alt="" width="2392" height="1196" loading="lazy" decoding="async">
+      <figcaption>Так виглядає сесія: клієнт із ціллю, швидке додавання за нею, гуртова ціна на
+        кожному рядку - і підсумок по кожному клієнту та по всій сесії праворуч.</figcaption>
+    </figure>
   </section>
 
   <!-- FREE / PRO COMPARISON -->
@@ -141,13 +179,12 @@
       для 5–30+ клієнтів потрібен Pro.</p>
   </section>
 
-  <!-- TRUST BAND -->
-  <div class="tband">
-    <span><b>Оригінал і сертифікати</b> на кожен товар</span>
-    <span><b>Гуртові ціни</b> за тарифом тренера</span>
-    <span><b>Доставка</b> Новою Поштою 1–2 дні</span>
-    <span><b>Надійний склад</b> і постачання</span>
-    <span><b>Історія</b> по кожному клієнту</span>
+  <!-- TRUST: the store's four promises, each a link into the page that proves it -->
+  <div class="tbanners">
+    <a class="tbn" href="content-guarantee.html"><span class="tbim"></span><span class="tbx"><b>Склад, походження, сертифікат</b><i>на кожен товар</i></span></a>
+    <a class="tbn" href="content-delivery.html"><span class="tbim"></span><span class="tbx"><b>Доставка</b><i>Новою Поштою 1–2 дні</i></span></a>
+    <a class="tbn" href="content-delivery.html"><span class="tbim"></span><span class="tbx"><b>Оплата</b><i>картою · при отриманні</i></span></a>
+    <a class="tbn" href="content-returns.html"><span class="tbim"></span><span class="tbx"><b>Повернення</b><i>14 днів</i></span></a>
   </div>
 
   <!-- SEO TEXT -->
@@ -166,10 +203,13 @@
 
   <!-- FINAL CTA -->
   <section class="finalcta" aria-label="Стати тренером">
-    <h2>Готові замовляти для всіх клієнтів одразу?</h2>
-    <p>Активуйте роль тренера поверх свого акаунта - підтвердження за посиланням на профіль,
-      і гуртові ціни ваші.</p>
-    <a class="btn--accent btn--l btn" href="coach-verify.html">Стати тренером</a>
+    <div class="fc-say">
+      <h2>Готові замовляти для всіх клієнтів одразу?</h2>
+      <p>Активуйте роль тренера поверх свого акаунта - підтвердження за посиланням на профіль,
+        і гуртові ціни ваші.</p>
+      <a class="btn--accent btn--l btn" href="coach-verify.html">Стати тренером</a>
+    </div>
+    <img class="fc-art" src="visuals/coach-cta-mascot.png" alt="" width="800" height="800" loading="lazy" decoding="async">
   </section>
 </main>
 
@@ -181,6 +221,7 @@
 <script src="system/icons.js"></script>
 <script src="system/marks.js"></script>
 <script src="system/fields.js"></script>
+<script src="system/scrollstory.js"></script>
 <script src="_nav.js"></script>
 <script>wfHeader(); wfFooter(); wfBar('coach-landing.html');
         uivFixLinks(); uivBar(); uivChrome(); uivInert();</script>

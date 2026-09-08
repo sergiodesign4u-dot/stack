@@ -97,8 +97,10 @@
   max-height: 240px;   /* [?] 240 has no rung; it is «about four rows» */
   overflow: auto; }
 /* THE LAUNCHER OUT OF THE PICKER AND INTO THE FULL FLOW. Dashed, because
-   empty-state.css and `.ctab.add` both already use a dashed edge for «the thing
-   that is not there yet» - this is the same sentence in a row.
+   empty-state.css and `.cb-add` in coach-session.css both use a dashed edge for
+   «the thing that is not there yet» - this is the same sentence in a row.
+   (`.ctab.add` was the second of those until 12.13, when the session's tab strip
+   became a column of client blocks and `.cb-add` took its place.)
    1.5px -> 1px with the rest of the product at 7.62; radius 10 -> `--radius-12`,
    the ladder's; 13.5 -> `--fs-14`, and 11.5 -> `--fs-12` on the sub-line; gap and
    padding onto the ladder. `--fw-black` renders as 700, which is what 800 drew. */

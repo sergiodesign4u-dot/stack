@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Сесія замовлення - порожня</title>
+<title>coach-session-empty</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <!-- the frame loads the product's entry point and nothing of the showcase -->
 <link rel="stylesheet" href="../../system/index.css">
@@ -17,8 +17,12 @@
 <body class="coach">
 <!-- Built by tools/demo.mjs off design/coach-session-empty.html - not retyped. The body class
      is the screen's own: an organism scoped to it draws nothing without it. -->
-<div style="max-width:1200px;margin:0 auto;padding:0 16px"><main class="wf-page cs-wrap">
-  
+<main class="wf-page cs-wrap">
+  <nav class="crumb" aria-label="Хлібні крихти">
+    <a href="../../index.html">Головна</a><span class="sep" aria-hidden="true"></span>
+    <a href="../../coach-home.html">Кабінет тренера</a><span class="sep" aria-hidden="true"></span>
+    <span class="cur" aria-current="page">Сесія замовлення</span>
+  </nav>
 
   <div class="cs-top">
     <div>
@@ -28,15 +32,19 @@
     <a class="btn--outline btn--s btn" href="../../coach-home.html">Зберегти й вийти</a>
   </div>
 
-  <!-- CLIENT TABS - none yet, only the add-tab -->
-  <div class="ctabs" role="tablist" aria-label="Клієнти сесії">
-    <a class="ctab add" href="../../coach-session-addclient.html"><span class="uiv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.4v15.2"></path><path d="M4.4 12h15.2"></path></svg></span> Клієнт</a>
-  </div>
-
   <div class="cs-grid">
-
-    <!-- EMPTY-SESSION PROMPT -->
-    <section class="cs-panel" aria-label="Порожня сесія">
+    <!-- NO CLIENTS YET, so the column of blocks holds only the prompt and the add
+         row. 12.13: the tab strip is gone from this state with the rest of them;
+         `.cb-add` is NOT drawn here, because the empty box's own «＋ Додати
+         першого клієнта» is the one main action of the screen and a dashed row
+         saying almost the same thing directly under it would be a second. -->
+    <div class="cs-clients">
+    <!-- EMPTY-SESSION PROMPT. `.cs-panel` is NOT here and that is the point:
+         that box was drawn as the BODY OF THE TAB STRIP - `border-top: 0` and a
+         square top - so standing alone it renders open along its whole top edge.
+         `.emptybox` has its own complete box (solid hairline, 12 radius, surface
+         ground) and needs no wrapper. -->
+    <section aria-label="Порожня сесія">
       <!-- `.emptybox`, not a sixth private edition of it - step 8.30. The `<h3>` keeps
            its element and takes the component's class: `.emptybox .et` is a class
            selector and does not care what tag carries it, so the heading level
@@ -50,6 +58,7 @@
         <div class="hint">Клієнти зі списку підтягуються автоматично - можна вибрати збереженого.</div>
       </div>
     </section>
+    </div>
 
     <!-- SESSION SUMMARY (empty) -->
     <aside class="cs-summ" aria-label="Сесія - разом">
@@ -62,7 +71,7 @@
     </aside>
 
   </div>
-</main></div>
+</main>
 <!-- The frame loads exactly what a coloured product screen loads, in the same order,
      and calls the same initialisers. Anything less and the demo is a photograph. -->
 <script src="../../../wireframes/_nav.js"></script>

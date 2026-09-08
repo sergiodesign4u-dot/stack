@@ -38,8 +38,16 @@
 body.pdp-stuck .wfh.uiv-scrolled{ box-shadow:none; }
 .pdp-tabs a{ position:relative; color:var(--text-secondary); border-radius:var(--radius-8); padding:var(--space-8) var(--space-12); }
 .pdp-tabs a:hover{ color:var(--text-body); }
-.pdp-tabs a.on{ background:none; color:var(--text-body); font-weight:var(--fw-black); }
-.pdp-tabs a.on::after{ content:""; position:absolute; left:12px; right:12px; bottom:1px;
+/* 12.11 - `.on` WAS TYPED INTO THE MARKUP AND NEVER MOVED. Four product screens
+   opened with `<a class="on" href="#pro">` and kept that mark all the way down a
+   2600px page: the shelf is the fourth carrier of «which section am I in» in this
+   product, and the only one whose answer was a literal. `system/page-index.js`
+   now writes `aria-current="location"` here the same way it writes it into the
+   service pages' index, so one pass drives every carrier. The `.on` selector
+   stays beside it: it is the class the OTHER segment rows use, and this file
+   should not be the reason a tab row written next month has to know about ARIA. */
+.pdp-tabs a.on, .pdp-tabs a[aria-current="location"]{ background:none; color:var(--text-body); font-weight:var(--fw-black); }
+.pdp-tabs a.on::after, .pdp-tabs a[aria-current="location"]::after{ content:""; position:absolute; left:12px; right:12px; bottom:1px;
   height:2.5px; border-radius:var(--radius-4); background:var(--bg-action); }
 .pdp-tabs .tprice, .pdp-tabs .tbuy{ display:none; }
 @media (min-width:860px){

@@ -12587,3 +12587,964 @@ layer's points, so nothing is done about it here.
 `<a>` to the matching info page». They are `<div>`s. That is a behaviour and a11y change - tab order,
 landmark register, four new links on 129 screens - not a size, so it is not folded into a size
 request.
+
+
+## The emoji on the content pages, and the region list that was never going to end - 26.08.2026
+
+**Owner, with a screenshot of `content-returns`: «на сторінці повернення є емодзі».** The green tick
+in front of «Умови повернення» was drawn by the machine's own font, beside a product that draws
+everything else from its set.
+
+**THE INSTRUMENT WAS ALREADY RED AND I HAD NOT ASKED IT.** `tools/glyphs.mjs` exists for exactly this
+question and has since stage 12. Run over the corpus that morning: **11 marks the map KNOWS still
+letters on 8 content screens, and 19 pictographs with no row at all on 11.** Worse, a comment I wrote
+in `design/_nav.js` the day before **listed those very screens by name** and offered to do them one
+by one. The owner reported what a green-looking session had already measured and left.
+
+**Eight arrivals of one shape.** Each time, a region was added to a hand-kept list - an id, a
+selector, a block somebody remembered - and the next screen built outside that list carried its emoji
+to the owner. The thing the list must cover is «wherever a person typed an emoji», which no list can
+enumerate in advance. So the list stopped growing:
+
+- **`UIV_EMOJI_SCOPED`** declares the SIGNS - characters that are typography as well as marks: `›`
+  between crumbs, `★` in a rating, `✓` in a sentence, `☰` on a view toggle that must draw `list` and
+  not `burger`. These keep their regions, because scope is the whole point of them.
+- **everything else is a pictograph, and pictographs are now swept off the whole `<body>`.** No
+  Ukrainian sentence contains 🛡️, so there is nothing for a region to protect. Derived from the map,
+  never typed twice: a row added next month is swept the same day unless it is declared a sign.
+
+**Three things nearly went wrong in that one change, and each is worth more than the change.**
+
+**One - the name.** The first writing called the sign list `UIV_SIGN_ONLY`, on the evidence that
+three comments in `_nav.js` point at that name and `grep` found no `var` for it **in that file**. It
+exists in `design/system/marks.js:177`, holding something else entirely - the signs that ARE controls
+(`✕ × ✖ ⨯`). Both files load on every coloured screen, `_nav.js` second, so the `var` would have
+overwritten the other map and **taken the close mark off every dialog in the product**. A name
+checked in one file is not checked. The question was then asked properly, of all six chrome files at
+once: no two of them declare a name in common.
+
+**Two - the default argument.** `uivIcons(root, re)` with `re = re || UIV_RE` is correct exactly
+once. Six call sites are `.forEach(uivIcons)`, and `forEach` passes (element, INDEX, array): index 0
+is falsy and takes the default, index 1 makes `re` the number 1 and `1.test` does not exist. It now
+reads `re = (re && re.test) ? re : UIV_RE`.
+
+**Three - script text is text.** A TreeWalker over `document.body` sees the text inside inline
+`<script>`. Measured rather than assumed: **three screens** - `account`, `account-empty`,
+`account-loyalty-max` - carry an emoji inside one. Replacing a character there rewrites a script's
+source with an element node. SCRIPT, STYLE, NOSCRIPT, TEXTAREA and TEMPLATE are rejected by the
+walker now.
+
+**Six drawings, on the owner's call.** Six meanings had no glyph in the set at all - calendar, tools,
+handshake, phone, map, mobile - and the owner chose to draw them rather than reach for the nearest
+neighbour or strip the marks. Each is built from a sibling's geometry the way `users` was built out
+of `user`, and `map` is deliberately NOT `pin`, because `content-contacts` shows both in one block.
+
+**AND I GAVE THE OWNER THE SIZE OF THE SET WRONG, TWICE.** «66 → 72» in the question came from a
+grep; «62 → 68» from a hand-rolled parse. The set's own showcase measures the LIVE set and answers
+**63 → 69**. Neither wrong number changed the decision, and both are written here rather than
+quietly corrected: the page that measures was available the whole time.
+
+**What that page also said, unprompted:** six glyphs put paint outside the 2..22 safe area - `spark`,
+`bell`, `card`, `cart`, `sun`, `cap` - and **not one of them is new**. The three of mine that first
+crossed it were tightened before the page was ever asked.
+
+**The star, and one more region hiding as a function.** `content-reviews` drew `★★★★★` with the font;
+the owner chose one gold star plus the figure, which is what every other rating in the product
+already does. Fixing the summary block uncovered the review rows two blocks below it on the same
+screen - `.rvmeta .rstars` was wired, but inside `uivPdp()`, which does not run on a content page. **A
+selector living inside the function for one screen kind is a region by another name.**
+
+**Result over 345 pages: section 1 from 11 to 0, section 2 from 19 to 0.** The single remainder is a
+sign inside angle quotes on `content-faq`, where the prose NAMES a control - and that became a
+declared exception in `glyphs.mjs` with its own count, restricted to keys the product itself declares
+scoped, so a pictograph in quotes still fails.
+
+---
+
+## 01.09.2026 - The table of contents was never a decision, and four more carriers were saying the same thing
+
+**The owner's question:** why does `content-delivery` put its «Зміст» in a box at the top of the page
+instead of beside the text, with the section you are in marked?
+
+**The answer, read out rather than argued.** Nothing had ever decided it. `wireframes/content-
+delivery.html` has carried that exact `nav.info-toc` since stage 04; stage 12's rule is that a screen
+renders the grey and invents nothing; and stage 10's width audit gave the screen one row -
+«reads continuous prose · WIDER · air · container + line measure in ch · –». That audit asked what
+the BODY does with width. The furniture around the body was not a question it could hold, so a shape
+that was right when the whole product was a phone was inherited by a page on a 1280 monitor.
+
+**Measured before anything moved.** `content-delivery` at 1280: prose 686px in a frame of 1064, so
+**362px of empty air to the right of every line** (498 at 1600). The index is 221px tall, sits at
+y=342, and the document is 2683 - on screen for the first fifth of the page and absent for the part
+where «where am I» is actually asked.
+
+**Decided.**
+
+1. **The rail is the wide carrier, the box is the narrow one.** `.info-layout` becomes a two-column
+   grid at `--bp-shell-wide` (860, already in the registry - no third point). The point was chosen by
+   the line measure, not by taste: at 860 the grid leaves the prose 532px (about 60ch, the floor of
+   the 60-75 band), at 820 it would leave 508 (57ch), which is why the box stays in flow below the
+   point rather than the rail being squeezed. `--container-index: 16rem` is the rail, sized from the
+   widest label the six service pages hold.
+2. **The mark is one mechanism over every carrier.** `design/system/page-index.js` writes
+   `aria-current="location"` - ARIA's own value for a table-of-contents entry, as against `page`,
+   which means «this link points at the document you are reading». Five carriers take it: the box on
+   three service pages, the pinned pill strip on `content-legal`, the chip row on `content-faq`, the
+   tab shelf on four product screens and the letter strip on `brands`.
+3. **The current entry is not drawn in the accent.** Signal Orange is 3.13:1 on white - AA for large
+   text only - and an index entry is `--fs-14`. So the accent appears as a LINE (the 3:1 surface) and
+   the text difference is ink, not hue. The weight is equal in both states, because a bolder current
+   entry re-wraps its own label and the column jumps by a line as you scroll.
+
+**What the instrument found, and none of it was the thing it was written for.** `content-about` had
+three headings with ids since the grey layer and nothing pointing at them. `content-faq` carried six
+section links in a `<div aria-label="Розділи">`, where the label names nothing to any assistive
+technology. Four product screens opened with `<a class="on" href="#pro">` and kept that mark down a
+5600px page - the current tab was a literal. And every one of those tabs, plus all three sections of
+`content-legal`, parked its own heading **behind the pinned strip that took you there**:
+`scroll-padding-top` was a hard 100px inherited from stage 07, and after it learned the header's
+published height it still knew nothing about a second strip standing under it.
+
+**The width of that layout took two more corrections, both from the owner looking at the render, and
+the pair of them is the entry.**
+
+**First, the gap.** The grid's first track was written as `1fr`, so it ran to whatever width was left
+while `--container-text` held the prose at 686 - the space between the last word and the rail was
+40px at 880 and 1000, **90 at 1280 and 226 from 1440 up**. The comment in `info-page.css` had even
+blessed it in advance, arguing that pulling the rail in would leave «a page that lost its right
+half». **A gap that triples with the window is not a decision, it is a track sized by the leftover.**
+The track is the measure now and the gap is one step of the spacing ladder at every width.
+
+**Then, where the leftover air goes.** Fixing the gap moved 186px from between the columns to after
+them, and the owner asked for the pair to be centred. That is a decision about the FRAME, not about
+the layout, and the difference is the part worth writing down: the H1, the dateline, the breadcrumb
+and the «Далі» row are the layout's SIBLINGS, so centring the grid alone would have stepped the prose
+right while the title it belongs to stayed put. **The whole column moves or nothing does.**
+`design/_stand.css` narrows `.wf-page` to exactly the pair when the page holds one, written as the
+relation `--container-text + --space-40 + --container-index +` its own padding rather than as 1014.
+Measured at 1600: breadcrumb, H1, lead, prose and the related row all begin at 417, and the rail
+closes on the frame's right edge.
+
+**It lives in `_stand.css` because the page frame does, and that is a debt rather than a preference.**
+`--container-page`'s own comment in `tokens.css` has said since stage 07 that the frame is
+`design/_stand.css .wf-page`. The system loads before that file, so an equal-specificity `:has()`
+rule written in `info-page.css` would lose the tie on source order - the same tie, broken the same
+way, that ate four focus rings at 10.6. When the frame moves into the system, the rule moves with it.
+
+**And it split the six service pages in two, which is recorded in `backlog.md` rather than smoothed
+over:** `content-about`, `content-delivery` and `content-returns` carry a rail and now sit in a 1014
+frame; `content-contacts`, `content-guarantee` and `content-legal` have no rail and keep the 1200
+one, with their prose against the left edge and 480px of air beside it.
+
+Both corrections are recorded rather than swapped quietly, because the wrong reasoning is the useful
+half: the first argument was about where the AIR goes and was made without measuring how much air
+there was.
+
+**Left open, in `backlog.md` with its numbers.** `content-legal` keeps `.chips--sticky` at every
+width, so the product answers «where am I in this document» in two shapes on a wide screen. That
+strip is a 12.10 decision with measured header arithmetic under it, and replacing a carrier that
+works is the owner's call. Its twin entry is that on a phone only that one carrier stays with you.
+
+---
+
+## 02.09.2026 - Three defects in the coach flow, and every one of them was a value nobody put on the ladder
+
+The owner opened `coach-verify` and `coach-clients` and named three things that looked wrong. All
+three were measured before anything moved, and the three causes turned out to be one shape.
+
+**1. The city picker was a BUTTON standing in a stack of FIELDS.** Measured against `#cvname`, the
+text input directly above it in the same form: **52 tall against 44, an 8px corner against 12, 12/16
+of padding against 8/12, and its content centred while every other row read from the left.** Four
+differences; the fifth rung, the border, agreed only by accident. Step 7.96 had deleted this
+control's private box in favour of the atom and was right to - what it could not see is that
+`checkout.html` puts the same three classes on `.co-city` in a row of BUTTONS, while here the control
+stands between two inputs. `menu.css` had written the rule down at stage 07 - «a form row must not
+change height because the kind of control changed: 44, 16px, medium» - and had never given it a name,
+so the second control that needed it could not find it. It is `.btn--field` in `button.css` now.
+
+**2. The three type-of-coach tiles were centred, and it had been invisible for a stage.** The family
+is built on `<button>`, whose UA stylesheet sets `text-align: center`; `radio.css` sets
+`align-items: flex-start`, so every child box shrinks to its own text and a one-line label LOOKS
+left-aligned. Then the middle tile's sub-label - «власник / менеджер», 116px inside 118px of room -
+wrapped at 860 and above, and its two lines centred inside a form that reads from the left. One tile
+in three, at two widths in three. `text-align: start` completes the declaration that was already
+half-written.
+
+**3. The two columns of the clients split did not start on the same line.** `.clist` carried
+`margin-top: 14px` - off the ladder, which its own `[?]` said, and written on ONE COLUMN of a
+two-column grid, which nothing said. Measured at 1280: the search row ends at 297, the detail panel
+starts at 301, the first card at 315. **The space under a row belongs to the row, not to one of the
+things below it.** It is `.cl-tools`'s margin-bottom now, at 16, where it reaches both columns
+because it is above both; both now start at 311.
+
+**The shared shape: a number that was never on the ladder, and a spacing written from the wrong
+side.** `9px`, `14px`, `18px` and a UA default nobody re-declared. Three of the four carried a `[?]`
+in the source for a stage or more, and the `[?]` was accurate about the value while saying nothing
+about the consequence - a `[?]` records that a number is unexplained, not that it is harmless.
+
+**One repair was tried and withdrawn, and the instrument is why.** `.btn--field` and
+`.menu--field .menu-trig` were first written as one selector so the four declarations would exist
+once. `tools/idle.mjs` failed `button.html` on the next run: a class named in a file must be shown on
+that file's stand page, and the button page cannot show a menu. **A selector list is not a free way
+to share a decision - it moves ownership too.** The four are written twice now, said out loud in both
+files, and the change that actually ends the copy is a markup one recorded in `backlog.md`.
+
+---
+
+## 02.09.2026 - The coach session: clients become blocks, and the composition it replaced was measured at two
+
+**The owner's sentence:** «сбоку панель с клиентами будет ну такое себе особенно если будет клиентов 20 то оно
+будет двигать чекаут… может сделать как блоками каждий кліент а с правого бока саммари чекаут а ці блоки
+будут с коллапсом».
+
+**Measured before anything moved**, by cloning the client row this screen already draws until there were
+twenty of them - no invented markup and no guess about what a twentieth client looks like. At 1280 in a
+900-tall viewport:
+
+| | client rail | the session total starts at | document |
+|---|---:|---:|---:|
+| 2 clients | 240px | 515 | 1677 |
+| 20 clients | **2004px** | **2279** | 3288 |
+
+**`position: sticky` cannot save a column whose top can grow.** A sticky box pins only after the scroll has
+reached it, so the coach passed 1479px of client tabs before the figure they came for existed on screen at
+all. Stage 10 step 5 wrote «THE TOTAL SITS UNDER THE CLIENTS BECAUSE IT SUMS THEM», which is sound
+reasoning about a list and its total, and never asked how tall the list gets. **The shape of that mistake
+is the sample size, not the logic.**
+
+**Decided.** Each client is a block in the main column - a header that is a real `<button>` with
+`aria-expanded`, and a body that is the whole basket. The session total takes the right column, where
+nothing above it can grow: at 2 and at 20 clients it now starts at 255.
+
+1. **One open at a time is a guarantee, not a convenience.** «Швидке додавання» ends in a button reading
+   «Додати клієнту»; with two bodies open that button has two possible addressees. Either the quick-add
+   moves inside every open block - a different component, and a page that grows with the number of open
+   clients - or the screen guarantees exactly one target. It guarantees one.
+2. **One shape at every width.** The horizontal tab scroller below 860 is gone rather than kept as the
+   phone's version: an accordion is the phone shape anyway, and the total already has its own carrier down
+   there, the sticky `.cs-bar`. A responsive branch disappeared.
+3. **The open block takes `--line-strong`, not the accent.** It says it is open by BEING open - its body is
+   the only body on the screen - and Signal Orange in this product means an action.
+
+**What the roll-out found, and it is the entry worth keeping.** The transform pulled each block's figure
+from the tab it replaced, and two states then disagreed with their own summaries: `coach-session-oos`
+showed **2 320** in the tab while the summary and the panel's own `.cline-sub` both said **1 090** «без
+недоступного», and `coach-session-priceblock` showed 2 320 against **1 230** «1 враховано · 1 очікує ціну».
+One screen, two figures for one client, in both cases for a stage or more. **It stayed invisible because
+the tab stood 400px from the panel that contradicted it**; the block header sits directly above that panel,
+so the contradiction had to be resolved to render at all. The summary won - it is the row the coach acts on
+and the one the session total is built from.
+
+**Deleted, not left for the instrument to find:** `.ctabs`, `.ctab` and its three spans, `.ctab.add`,
+`.ctab.on`, their two grid placements, `.cs-panel`, `.cc-name`, `.cc-goal`, and `wfSessionTabs()` in
+`design/_nav.js`. Four `[?]` numbers with no rung went with them - a 10px radius, 10/15 of padding, a 9px
+gap - which is what this repository means by «a number nobody maintains is removed, not corrected».
+
+**A debt was paid on the way.** `.cs-summ` stuck at `top: 16px` with a note saying every other sticky
+column in the product says 120, and that the right number answers to the header's height, «measured in a
+browser on a coloured screen this flow does not have yet». It has one. The header has published
+`--shell-header-h` since 12.10, `base.css` and `chip.css` both read that relation, and this is the third
+reader. The old 16 put this column 61px under the header at 1280 and 97px under it at 390.
+
+**Three mistakes of mine, each caught by an instrument rather than by reading.** `data-glyph="chevron"` is
+a STAND convention (`menu.js` says so in as many words) and rendered an empty span on a product screen. A
+private `.uiv-ic` with its own `transition: transform` was a fifth edition of `icon.css`'s `.chev`, which
+three components already rotate. And the roll-out script's first two runs were wrong in ways the tag
+balancer named immediately: an optional `data-client` capture that matched nothing and produced six columns
+holding only the add row, then a non-greedy `.*?</div>` that stopped at the first inner close and left half
+a block behind. The fix in both cases was to anchor on the opening indentation and to ASSERT the count, so
+an empty parse cannot pass as success a second time.
+
+## 02.09.2026 - The checkout city picker: the same defect, and the sentence that had promised it was not there
+
+The owner opened `checkout` and pointed at the city control. It is the third instance of the shape
+12.12 repaired on `coach-verify` two steps earlier - and the reason it was still standing is written
+down, in this file and in `button.css`, in a sentence that was never measured.
+
+**What 12.12 wrote.** «The two instances stand in different PLACES: on checkout the control sits
+among BUTTONS and takes `align-self: flex-start`; on coach-verify it stands in a column of fields.»
+That claim came off the class list. `.co-sub` is a flex COLUMN holding exactly two controls,
+`.co-city` and the `.field` that takes the branch number, so the checkout twin stood in a column of
+fields too. The sentence did not merely miss the screen; it explained in advance why the rule did not
+reach it, which is why nothing looked at it again until the owner did.
+
+**A sentence explaining why a rule does NOT apply somewhere is a claim about that place, and it is
+owed the same measurement as the rule itself.** An exception written from a class list buys the atom
+an exemption it never needed, and it reads exactly like work.
+
+**Measured**, `.co-city` against the `.field` directly beneath it in its own `.co-sub`, at 390 and
+1280:
+
+| rung | `.co-city` | the `.field` beneath it |
+|---|---|---|
+| height | 52 | 44 |
+| corner | 8px | 12px |
+| padding | 12/12.24 at 390, 12/16 at 1280 | 8/12 at both |
+| content | centred | reads from the left |
+| font-size | 14.5 at 390, 16 at 1280 | 16 at both |
+
+Four rungs, plus a fifth the coach twin did not have. **`btn--field` closes the four**; the fifth is a
+value, and it is said out loud: **`.co-city` font-size -> `--fs-16`, flat, because the form row's
+other control reads 16 at every width** - and with the word flat the glyph goes flat too, at the 20
+`.btn--outline` already draws. Both 10.4 ramps are deleted and nothing replaces them.
+
+**That is a 10.4 outcome partly undone, and the record says so rather than the file quietly
+disagreeing with it.** Round 3 of the width audit found `@media (max-width:479px)` switching this
+control's word from 16 to 14 and its glyph from 20 to 18, and turned the step into a ramp. It was
+right on the question it was asked - a size must not jump at a point. The question it was not asked
+is why the control read at a different size from the field beside it at any width at all. A ramp
+between two wrong ends is still two wrong ends; it only stops them being visible in one instant.
+
+**The change affordance moves to the far end of the row**, the way `coach-verify` puts «Змінити» and
+the way a value and its action stand in every other row of this product. The leading «·» leaves the
+STRING with it - a separator between two things that are no longer adjacent is a leftover, not a
+mark - so `microcopy.md` reads «📍 Одеса + Змінити» and «📍 Оберіть місто + Обов'язково», one
+edition, on three screens and five instances.
+
+**And the note's size was read out, not chosen.** Standing at the far end it is the same thing
+`coach-verify` and this file's own `.co-saved` already draw beside a city value, and both read it out
+at `--fs-12` semibold: `.co-city .note` follows. It is also what makes the longest reading fit at the
+floor, and the order matters - measured on `checkout-noaddr` at 360, «📍 Оберіть місто» +
+«Обов'язково» inside 236 of inner width totalled **246.08 at 16**, ending 2.92 from the border and
+eating 10 of its own 12px of padding; at 12 they total **220.9** and the padding is whole. The size
+is right for the ROLE and the fit follows. Had the two disagreed, the string would have been the
+thing to change.
+
+## 02.09.2026 - The coach landing, step 1 of the rebuild: the hero slot had been a drawing of a missing picture for four stages
+
+The owner asked for the landing to be made visually stronger, named two blocks, and approved the
+whole page. Measured before anything moved: **1092 x 2248 at 1280, and ONE image in all of it** - the
+mascot down in the SEO block. The hero opened on a 45 degree hatch with the words «Мультиклієнтська
+сесія замовлення» printed inside it.
+
+**Four stages argued about that hatch and every one of them was right about the question it was
+asked.** Stage 04 drew it. Stage 07 found four editions of it across the system. Step 7.96 took the
+house edition byte for byte, three files against one, and wrote out the whole table of what it
+deleted. Step 7.96 also chose `--mark-faint` for the label inside it BY JOB rather than by value,
+which is the harder and better call. **Nobody asked whether the page that sells the primary business
+model should open on a drawing of an absent picture.** A placeholder that survives four rounds of
+careful work stops reading as a placeholder and starts reading as a decision.
+
+**The image.** Generated with Codex's own image generation (`image_generation`, stable), with
+`design/visuals/mascot-gym-a.jpg` attached as the light reference, so it keeps the three rules the
+recipe in `design/visuals/README.md` states: one warm surface, one soft key from the upper left, and
+**no text baked in** - the six containers on the bench carry no printing at all. The register in that
+file gained a row and the recipe gained a sentence: the tool is not the recipe.
+
+**Codex handed back a cut-out that was not one, and the file's own header said it was.** The second
+image was asked for with a transparent background. The model cannot draw transparency, so it drew a
+green screen, and Codex ran `ffmpeg chromakey=0x00FF00` over it - while the green in the frame is
+`#17E923`. The key missed, ffmpeg exited 1, and the png that came back was **RGBA and fully opaque**.
+The alpha channel was there; it meant nothing. Re-keyed from the original at the sampled colour with
+a despill pass, and checked by counting rather than by looking: **pixels carrying green spill, 0.00%**.
+That image is for the closing band and lands with it.
+
+**What the composition change cost, and it was not the picture.** With the art in, the hero's two
+columns did not agree: measured at 1280 the text column stood **346.5 tall against the art's 262.9**,
+84px of dead air split into two thin bands by `align-items: center`. At 1600 the same pair is 307.4
+against 301.5, which is why nobody had seen it - the split `1.15fr / .85fr` was written for an EMPTY
+box and looks right only at the width nobody uses. Both ends move: `1.05fr / .95fr`, `align-items:
+stretch`, `height: 100%` on the slot, and `object-fit: cover` trimming the remainder. Measured after:
+one line top and bottom at 860, 1024, 1280 and 1600.
+
+**Two defects the change produced, both caught by measuring rather than by looking.**
+
+1. **A ratio and a filled row are two answers to one question.** With only `height: 100%` set, the
+   slot came out **496.2 wide inside a 346.8 track at 860** - `aspect-ratio: 4 / 3` was still binding,
+   so the box sized itself from its height and overflowed its own column by 150px. `aspect-ratio:
+   auto` in the wide query settles it; the phone keeps the ratio, because at one column there is
+   nothing to match.
+2. **A media query buys no specificity.** That override was first written inside the hero's own
+   `@media` block, 120 lines ABOVE the `.clh-art` rule. Both selectors are (0,2,0), so the tie went to
+   source order and the flat rule below won over the query above it. It stands after the rule now.
+
+**Four `[?]` markers spent, and the reason they were spent now.** 22, 26, 34 and the narrow padding
+pair went to `--space-24`, `--space-24`, `--space-32` and `--space-40/--space-32`. Each was accurate
+about its value and silent about its consequence, which is what a `[?]` always is. They are closed
+here because the rule around them was being rewritten anyway, and **a number re-typed unchanged
+inside a rewritten rule is a number nobody will ever come back to.** `margin: 6px` is untouched: it
+is not part of this composition and moving it would be a change dressed as a translation.
+
+**And one new question, refused rather than answered.** The override's query was first written
+`53.75rem`, which is the same 860 this file already states three times as `860px`. One file writing
+one boundary in two units is exactly the defect 10.4 round 3 found in this same file (479 against
+480). It says `860px`. The wider question - **86 px queries against 9 in rem across `design/system/`** -
+is real, is about text zoom rather than taste, and is about 95 files rather than this rule. It is in
+`backlog.md` with the count.
+
+## 02.09.2026 - The five values: a pill that promised a press, and the question the file had already written down
+
+**This was not a new idea, it was an answer.** `coach-landing.css` recorded the question at step 7.96
+and left it for the owner, in these words: «at 40.4 tall on the atom's exact border, radius and
+ground, five labels nobody can press now look exactly like the buyer's tappable chips, and the atom's
+`cursor: pointer` comes with them... a class of their own, or NO PILL AT ALL for a thing that is not
+a control». The owner looked at the rendered page and chose the second, with a mark.
+
+**7.96 is not undone.** What it deleted was a private second edition of the chip atom - `1px solid
+--line-strong`, `--radius-pill`, `--bg-page`, `--fs-14`, declaration for declaration, differing only
+in the numbers a rung would have given it. That stays deleted. What is undone is the JOIN: `.clv span`
+leaves `chip.css`'s shape list, which goes from ten selectors to nine - **and the ordinal was
+published in TWO files**, so `chip.css`'s section header and `coach-landing.css`'s «the TENTH time»
+paragraph both move in the same step. An ordinal left behind is how two editions of one fact start.
+
+**Where the icon comes from, and why it is a MAP row and not another address.** The five marks are
+typed as emoji in the markup and drawn by `uivLeadMark`. They could have been bought with a seventh
+scoped call inside `uivChrome()` - that function is a hand-written list of six element ids plus six
+selectors - and its own comment counts what such a list costs: «seventeen marks that this map KNOWS
+are still letters on EIGHT product screens». **A list buys one screen; a map row is reached by
+mechanism**, because `uivLeadMark` walks every leaf of the document. Five rows went into
+`UIV_LEAD_MARK`. All five were already in `UIV_EMOJI`, so no drawing was invented - the new statement
+is only «this also counts as a mark that OPENS a label».
+
+**Asked both ways before writing it.** grep over `design/` for 💰 👥 ⏱ 🚚 🛡️ in `.html` and `.js`:
+**0 occurrences each**. No leaf in the product changes behaviour today, and the only five that will
+are the ones written on this screen in the same step. An addition stales its neighbours exactly as a
+repair does; this one was measured to stale none.
+
+**The mark is ink, and the reference says orange.** bella (Refero) puts its single vivid accent behind
+feature blocks to make a focal point, and it is right about its own product. Stack's locked rule is
+«ONE ORANGE PER REGION - the accent means exactly one thing: where to press». Five orange marks on
+five things nobody can press is that rule broken five times, on the public front door of the primary
+business model, 1800px above the one action the page is asking for. **A reference loses to a locked
+decision**, and the loss is written down rather than quietly taken.
+
+**Two things the instruments found that I had not.**
+
+1. **`roles.mjs` failed the stand page twice** - first when the hatch's `--bg-hatch` and `--mark-faint`
+   stopped being read, then when `--size-24` started being. A change to a css file stales the page
+   that documents it, and only the tool knows which way.
+2. **`inventory.mjs` deleted a word from the audit row before I noticed it was wrong.** The row said
+   `620 · 860 · fluid`; `fluid` is `auto-fit|auto-fill|minmax(|flex-wrap`, and **the five values were
+   the file's only `flex-wrap`** - they wrapped because they were a chip row. As declared boxes they
+   take 2 / 3 / 5. The page traded one undeclared behaviour for two declared ones, which is the
+   direction this stage moves in, and the row says so now.
+
+**And one defect from the step before, found while editing the neighbour.** `voice/docs/microcopy.md`
+still carried `| Hero | підпис поля | Мультиклієнтська сесія замовлення | art placeholder |` - the
+label inside the hatch that 12.15 deleted. **A product string with no screen is the same defect as a
+screen string with no row**, and the register in `design/visuals/README.md` says exactly that about
+images two folders away. Removed. It was mine, from an hour earlier, and no instrument in `tools/`
+asks that question yet - `microcopy.md` has no membership check against the corpus. That is the real
+finding and it is in `backlog.md`.
+
+## 02.09.2026 - «Як це працює» gets a photograph of the product, and a capture is a third kind of image
+
+The four step cards say what the multi-client session DOES in twelve lines of prose. Until this step
+that was the whole of it: **a page selling the primary business model showed the product it sells
+exactly nowhere.**
+
+**Not drawn and not generated - captured.** `node tools/crop.mjs 1440 coach-session .cs-grid`, cropped
+to the top 2:1. Every number in the picture is the screen's own - 2 320, 1 160, «Разом (2 клієнти)
+3 480 ₴», the goal chips, the wholesale strike-throughs - because it IS the screen. A rendering of a
+product is a claim about it; a photograph of the product is the product.
+
+**That makes it a third kind of file in `design/visuals/`, and the register says so.** The recipe in
+that folder opens «Generated, not stocked», and both of its rules - one warm surface, one soft key
+from the upper left - are meaningless here, because there is no scene and no light. What applies
+instead is a rule of its own, written into the README beside the row: **a capture is true on the day
+it is taken and goes stale silently.** The row carries the COMMAND that produced it, so the next
+person re-takes it rather than retouching it, and it names the screen it came from, so a change to
+`coach-session` is a change to this file.
+
+**png and not jpg**, for once against the folder's habit: the subject is UI type at 14 and 16px, and
+jpg smears type. 220 KB against the ~110 KB a jpg would cost, and the trade is legibility.
+
+**A mat, not a frame.** A hairline border around this picture would be a second hairline around a
+picture whose own content is hairline cards on white - two edges of the same weight, 12px apart, and
+the eye reads neither. It sits on `--bg-sunken` with air around it, the way an object sits on a
+table. Fingerprint (Refero) reaches for a dark container at exactly this point and solves the same
+problem with contrast; this system already owns a warm sunken ground and does not need to spend a new
+colour on it.
+
+**No `aspect-ratio` here, and the hero has one.** The two slots answer to different things: the hero's
+box is decided by a grid row, so it needs a ratio to have any height at all; this one is decided by
+the picture, and the intrinsic `width`/`height` on the tag reserve the right box before the bytes
+arrive. Writing a ratio here as well would be a second statement of one fact, which is the shape this
+step spent an hour on in `chip.css`.
+
+**`idle.mjs` refused the stand page, correctly, and it took two tries to satisfy.** First it failed
+for `cl-shot` missing from `KIT_CLS` - a class named in a file must be DECLARED on that file's stand
+page. Adding the declaration moved the failure to «винне демо»: declaring is not showing, and a class
+the page names must be RENDERED there, not described in prose. The stand now carries the picture
+itself. The rule is worth more than the two minutes it cost: **a stand page that only talks about a
+class is a page that will describe it wrongly within a month and nobody will notice.**
+
+## 02.09.2026 - The trust band: it did not need pictures, it needed to stop saying the page's own words back to it
+
+The approved plan for this step read «the trust band takes four photos from `visuals/` instead of the
+row of text». Building it turned up the reason the row looked weak, and it was not the missing
+pictures.
+
+**Three of its five claims were already on the same page.** `.tband` said «Гуртові ціни за тарифом
+тренера», «Надійний склад і постачання» and «Історія по кожному клієнту»; the `.clv` value boxes,
+1400px above it, say «Гуртові ціни», «Надійний склад і постачання» and «Історія по кожному клієнту».
+Two rows saying the same thing twice is not a band that needs photographs - **photographs would have
+made the repetition louder.**
+
+**And its first claim was a retired wording.** «Оригінал і сертифікати на кожен товар» is the
+PRE-VOICE edition of a string stage 05 rewrote on the home page to «Склад, походження, сертифікат».
+`microcopy.md` records that rewrite in its own «Було → Стало» table, and the old half was still
+shipping - on the public front door of the primary business model. **No product string exists in two
+editions**, and this one had for four stages.
+
+**The repair spends nothing.** `.tbanners` already exists in `banner.css` - a row of picture-cards,
+each a real link into the page that proves its promise, with the four photographs bound by
+`:nth-child`: `trust-cert`, `trust-delivery`, `trust-pay`, `trust-return`. Four items, four images,
+in that order, no override. The four claims are home's own words, character for character. **Zero new
+css, zero new images, zero new strings** - the whole step is markup plus a deletion.
+
+**`.tband` is deleted, and 7.44's withdrawal was right until the day it wasn't.** That step read the
+census's «0 instances», noticed the count was taken on the coloured layer only, and KEPT the rule with
+a reason: «it is live in `wireframes/coach-landing.html`... this is the colour half of it WAITING for
+a coloured twin. Not dead. Waiting.» Correct on the day. The twin arrived at stage 12 and has now
+declined the class, so the reason is not stale - it is **answered**, and an answered keep-reason is an
+exception covering nothing. It goes, rather than moving into `KEPT_ON_PURPOSE` in
+`tools/dead-sel.mjs` as a sentence nobody would ever re-check. `wireframes/` keeps its grey `.tband`:
+the folder is frozen, and a mistake found in the grey is named out loud and fixed in the coloured
+copy. This is the naming.
+
+**And a numbers slip of my own, caught by the instrument within the minute.** Updating the hub card's
+line count I used a regex on `<span>269 рядків</span>` - and `cart-drawer` also stood at 269, so the
+substitution moved BOTH. `inventory.mjs` reported `cart-drawer «291 рядок» -> 269` on the next run.
+A bulk substitution matched on a VALUE rather than on an address will find every other row holding
+that value, and the only reason this one cost a minute instead of a month is that the number has an
+instrument standing over it.
+
+## 02.09.2026 - The closing band goes to ink, and the instrument that photographs the page was blind to lazy pictures
+
+**The old argument was good and it had expired.** `.finalcta` was the one box on the page bordered in
+ink, and the rule said so: «the weight comes from the edge alone... the page's one loud block without
+any colour being spent on it - design principle 4, calm and confident». Written for a page with no
+pictures. The page has four now, and an empty outlined rectangle at the foot of it does not read as
+restraint, it reads as the last thing nobody finished.
+
+**No new colour was spent this time either.** The band takes `--bg-inverse` - the charcoal this same
+file already fills the step numerals' discs with, recorded in its own colour table as «`--dark` as a
+FILL». The ink border goes with it: an ink line on an ink ground draws nothing.
+
+**And no new recipe.** `client-row.css` has carried a dark band since stage 07 - `.coachbn`:
+`--bg-inverse`, `--radius-16`, `--space-24`, title in `--text-oninverse`, caption in
+`--text-oninverse-muted`. Step 8.16 wrote the sentence this step is the second half of: «`btn--oninverse`
+earns its name when a SECOND dark surface asks for it». **This is that second surface, and it asks for
+nothing.** `btn--accent` brings its own ground and its own white label, so it does not care what it
+stands on; 8.16 measured the case that does - `btn--outline` drawing ink on ink at contrast 1.00 - and
+there is no outline here. The finish stays unwritten, for a third surface to earn.
+
+**THE INSTRUMENT PHOTOGRAPHED AN EMPTY BOX AND SAID NOTHING.** The mascot was in the DOM, in the
+layout, 240 x 240, in the right column - and the crop came back a plain dark rectangle. Measured:
+`naturalWidth: 0`, `complete: false`. `loading="lazy"` starts its fetch when the element nears the
+viewport, which is the `scrollIntoView` inside `crop.mjs` - i.e. AFTER `visit()` has already declared
+the network idle and handed control back. Sixty milliseconds later the bytes were still on the wire,
+and `captureBeyondViewport` obligingly photographed the right-sized hole. **Nothing in the output said
+so.** The file was written, the dimensions printed, and the crop looked like a design decision.
+
+This is the FOURTH separate cause of a blank crop this instrument has recorded, and the header now
+says four. The repair is in `tools/crop.mjs`, not in the screen: **the wrong version was a longer
+sleep.** 300ms fixed this one crop on this machine and answers nothing about a slower one - *a wait
+that has to be guessed is the sign the question is wrong.* The question is «is every picture in this
+document loaded», and `img.complete` plus the `load` event answers it with no threshold at all. The 3s
+race is a floor under a file that 404s, not the mechanism, and `error` resolves the same promise so a
+broken image costs one listener rather than three seconds.
+
+**Four more `[?]` spent**, on the same terms as the hero's at 12.15 - the rule around them was being
+rewritten: padding 30/22 -> `--space-32`, the paragraph's 10/20 -> `--space-12` / `--space-24`.
+
+**One look decision, said out loud: the band reads from the left now.** Centred was right when the
+block was a lone outlined box with nothing beside it; with a figure standing to its right, centred
+text leaves a ragged edge facing the picture and a hole between them. Every other block on this page
+reads from the left, so this is the page agreeing with itself rather than a new taste. The phone keeps
+one column and the figure moves under the button at half the width.
+
+**BOTH THEMES, AND THE DARK ONE IS THE INTERESTING HALF.** `--bg-inverse` means «the opposite of the
+page», so in the dark theme the closing band FLIPS to a light warm plate - the heading goes to ink,
+the caption to muted ink, and the orange button is unchanged because `btn--accent` carries its own
+ground. That is the token behaving exactly as `tokens.css` documents it, and it means the band keeps
+its JOB in both themes: it is the one block that is not the page. The cut-out survives the flip too,
+which was not guaranteed - it was keyed off a green screen, and a dark fringe left on the outline
+would be invisible on ink and obvious on a light plate. Photographed at 1280 with
+`crop.mjs --dark`: the edge is clean, the charcoal hoodie reads against the warm plate, and nothing
+needed a second declaration.
+
+**And a word that changed meaning under the audit row.** `inventory.mjs` calls a component `fluid` when
+its css matches `auto-fit|auto-fill|minmax(|flex-wrap`. `coach-landing` LOST that word at 12.16 (the
+value labels stopped being a wrapping chip row - true) and REGAINED it at 12.19, because the closing
+band's grid is `minmax(0, 1fr) 15rem`. That is a min-width guard, not a browser-chosen track count.
+Same word, same column, two different facts. In `backlog.md`, with the wrong version named: matching
+`minmax(` and calling it «not fluid» would be wrong too, since `repeat(auto-fit, minmax(8rem, 1fr))`
+contains it and is the fluid case exactly.
+
+## 12.20 - the coach landing became a scroll story, and the film had to be argued out of writing on itself
+
+**The owner's brief was «нам надо рассказать историю тренера, которая будет скроллиться».** The
+answer had to sit inside two things that were already true: node 5.0 is the one page of the product
+that SELLS, and a screen file may carry no style, no query and no animation of its own. So the
+cinema is a component - `scrollstory.css` plus `design/system/scrollstory.js` - and the page carries
+nothing but markup and the five claims it already made.
+
+**THE FIVE CLAIMS MOVED RATHER THAN MULTIPLIED.** `.clv` was a grid of five value boxes; it is now
+five `.cs-beat` rows arriving beside the film. Not a copy: the same five strings, one edition, moved
+in `microcopy.md` from «П'ять цінностей» to «Скрол-історія» and given a second line each that says
+what the claim DOES - the owner's "непонятно что они делают". The `.clv` rules stay in
+`coach-landing.css` and are NOT dead, because `coach-landing-old.html` still renders them; the day
+the archive goes, they go in the same commit.
+
+**THE ARCHIVE IS THE OWNER'S CALL AND IT IS WRITTEN DOWN AS ONE.** `coach-landing-old.html` is the
+page as it stood the day before, `noindex`, in the registry as state «old». It keeps no IA node -
+node 5.0 stays with the live file, because one product string may not exist in two live editions.
+The risk was named at the time it was taken: a file nobody maintains starts showing yesterday's truth
+confidently, so it carries its freeze date in its header and it is an archive rather than a second
+source of truth.
+
+**THE FILM IS AN IMAGE, AND THAT WAS A MEASUREMENT.** 41 frames tiled 6x7 in one jpg, one cell copied
+per frame by `drawImage`. Weighed against the alternatives on the real footage: **1006 KB** as a
+sheet, **2190 KB** as the mp4 it came from, **1280 KB** as 41 separate files. Smallest of the three,
+one request instead of forty-one, and no video decoder - which is where a scrubbed `<video>` stutters.
+
+**KLING 2.5 AT 720p FORBIDS AN END FRAME, AND THAT DECIDED THE SHAPE.** The catalogue says
+`keyframes.start` is `requiredIf: 720p` and `keyframes.end` is `prohibitedIf: 720p`; the end frame
+opens only at 1080p, and 1080p is not covered by the account's unlimited - checked in the browser, the
+node's `∞` badge turns into a credits badge. So the fill is carried by the prompt rather than by a
+second anchor, and the «full box» still is the film's own last frame rather than a separate render.
+Three runs, zero credits.
+
+**THE MODEL WROTE ON THE PACK, AND THE FIX WAS TO REMOVE THE PLACE, NOT THE TEXT.** Run two produced
+the right pack - matte black, orange band - with **DEEARO** and **BEBACH** printed on the band. The
+prompt had forbidden text four different ways. A wide orange band on a supplement tub IS a label
+everywhere the model has looked, and a label with nothing on it is unfinished: the ban lost to the
+composition. Run three made the band «a smooth empty ribbon of paint», the tubs «unprinted blanks
+straight from the factory», and added the line the earlier bans had all missed - «any letter-like
+shape anywhere on a tub is wrong», because «no text» is heard as «no sentences» rather than «no
+squiggles». **The check is a 2x crop of the frame where the subject is largest**: at page scale the
+fake lettering is six pixels tall and invisible on a contact strip.
+
+**AND THE OWNER RULED ON THE BRAND, BECAUSE THE REPOSITORY SAID THREE THINGS.** `product-whey.png`
+carries the Stack wordmark; `design/_nav.js:783` puts that same file on screen with
+`alt="Gold Standard 100% Whey"`; the UGC voiceover for the same shop says «Тут немає власної марки».
+Asked, and answered: **Stack has its own line.** The film's packs are ours. Two debts fall out of that
+answer and neither is paid here - the `alt` in `_nav.js` names another company's product on our tub,
+and the UGC script contradicts the ruling. Both are in `backlog.md`.
+
+**TWO NUMBERS THE BROWSER CORRECTED.** The section came out 570px tall against a 316px stage - 254px
+of travel for the whole film, so the box filled inside one flick of the wheel and the sticky stage was
+pointless. Fixed as a relation rather than a height: ONE BEAT PER HALF A SCREEN, `50vh` a row, which
+gives 1684px of travel. And the stage stuck to a bare `--space-24`, which parks it UNDER the site
+header: measured, the film's top edge sat at 78px with the header occupying 0-76. It now sticks to
+`--shell-top-live + --shell-header-h`, the sum four other components already use.
+
+**360 IS PROVEN BY WHAT IS NOT REQUESTED.** Below `--bp-shell-wide` there is no sticky, no canvas and
+no sheet. Measured on the live page at that width: `is-live` absent, stage `relative`, canvas without
+`is-on`, `scrollWidth === clientWidth`, and the 1006 KB sheet requested **zero** times.
+
+**12.20, THE SAME DAY - THE FIRST BUILD WAS THE TIMID ONE AND THE OWNER SAID SO.** «ааааа тю я думал
+будет видео на весь экран и переходить перетекать из одного видео в другое появляться блоки разные и
+исчезать». The first version put a 16:9 stage in one column and the claims in another beside it: a
+diagram of the idea rather than the idea. Rebuilt as it was asked for - the stage takes the full width
+of the product frame and pins at `100svh`, both reels live in it and hand over inside an OVERLAP, and
+the claims are ink plates that arrive over the film and leave again. The difference is not decoration:
+beside the film a claim is a caption; on top of it, the claim and the frame that earns it are the same
+picture.
+
+**FULL BLEED IS `.wf-canvas`, AND THAT WAS MEASURED BEFORE IT WAS WRITTEN.** At 1280 the product sits
+at x=216 with a width of 1049, because the stand rail takes real layout space. `100vw` is 1265 there:
+it would put the stage under the rail and past the right edge, and `accept.mjs` fails every screen that
+scrolls sideways. The section escapes `.wf-page`'s own padding and nothing more, which IS the full
+product width and stays full until the page column reaches its 1200px cap.
+
+**THE CLAIMS ARE INK PLATES BECAUSE CONTRAST HAS TO BE MEASURABLE.** White type over a gradient veil
+laid on a moving photograph cannot be read by `theme.mjs` at all - it reads computed colours, and there
+is no computed colour for «white over whatever frame 27 happens to be». `--bg-inverse` with
+`--text-oninverse` is a pair the system already guarantees in both themes, so the story inherits a
+measured contrast instead of asking for a new exception.
+
+**AND THE REBUILD BROKE THE FILM IN A WAY ONLY A NUMBER COULD SHOW.** The rewritten stylesheet lost
+`.cs-film.is-on{ opacity: 1 }` and kept `transition: opacity` on the reel. Both reels then scrubbed
+correctly, drew the right frames, toggled the right classes - and sat at **0.008 opacity**, invisible,
+because the script rewrites the inline opacity every frame inside the handover band and every frame
+restarted a 330ms ramp. A ramp between two moving ends is not a ramp. The transition is gone: scroll
+position is already continuous and needs no help.
+
+## 12.21 - the film becomes the first screen, and the text moves onto the scroll's clock
+
+**Two sentences from the owner, and each one named a different defect.** «Хочу чтоб это было видео
+первым экраном» and «сейчас они смотрятся рвано». The first is composition, the second is mechanism,
+and neither could be answered by tuning the other.
+
+**THE HERO MOVED INTO THE FILM.** Until this step the page opened on a two-column block - text on the
+left, a STILL photograph of a box on the right - and the story began underneath it. So the page showed
+a picture OF the idea and only then showed the idea, and a visitor who never scrolled past the fold
+never saw the thing the step before had built. `.clh` and `.clh-art` are gone from
+`design/coach-landing.html`; the kicker, the H1 and the lead paragraph are the SAME SEO strings the IA
+node owns, moved and not rewritten, and they now sit in a title card laid on the first frame. A card
+is what cinema puts type on, and it is also the only form in which the type over a moving photograph
+has a contrast a tool can measure.
+
+**A photograph next to a film of the same box is the weaker of the two**, which is why `coach-hero.jpg`
+is not on this page any more. It is still on `coach-landing-old.html`, so nothing is orphaned.
+
+**THE «РВАНО» WAS TWO CLOCKS ON ONE SCREEN, and that is the whole finding.** The film was scrubbed
+continuously - scroll position picked the frame, sixty times a second. The claims were switched by an
+`IntersectionObserver`, which is a BOOLEAN: it fires once when a box crosses a line, adds a class, and
+leaves a 330ms CSS transition to play out on its own clock while the person keeps scrolling on theirs.
+The film glided and the text snapped. No easing curve could have repaired that, because the two were
+not measuring the same thing.
+
+The repair is that every layer is now a function of where it is, read fresh each frame from its own
+rectangle. The script publishes three unitless numbers and nothing else: `--cs-t`, the envelope;
+`--cs-u`, the SIGNED position; `--cs-q`, how far a reel is into its own slice. `is-on` and `is-in` are
+deleted - both were boolean names for a state that is no longer boolean, and a class cannot hold 0.62.
+
+**THE SIGN IS THE DIFFERENCE BETWEEN A DRIFT AND A BOUNCE.** A symmetric envelope driving travel lifts
+a layer in and sets it back down the way it came, which reads as a bounce - the thing principle 4
+refuses. `--cs-u` passes through zero at the centre, so the layer moves THROUGH the screen in one
+direction. The cascade inside the card is the same one number read at four different thresholds: the
+kicker is up before the H1, the H1 before the lead, the lead before the buttons. One number, four
+arrivals, no timeline.
+
+**AND THE OWNER ASKED FOR GSAP, AND THE ANSWER IS NO, WITH A REASON.** ScrollTrigger with `scrub` does
+exactly what the arithmetic above does: it ties opacity and travel to scroll position instead of to a
+private clock. What it costs is 70KB from a CDN inside a package whose handover promise is that it
+comes up with no build and no network, plus a dependency with no owner in a system that has zero. Three
+numbers and a `clamp` are two orders of magnitude cheaper and produce the same continuity. Said out
+loud rather than quietly skipped, because the request was explicit.
+
+**`--move-lg`, 40px, and the 40 is a relation.** `--move-md` is 10px, the travel of an element arriving
+INSIDE a page; 10px on a plate that owns a whole viewport is a jitter, not a movement. A layer drifts by
+its own inset, and the plate's inset is `--space-40`. It takes no theme pair, like every other motion
+token, and it collapses to 0 under the reduced-motion override.
+
+**THE SECOND BUTTON WAS INVISIBLE, AND THE FIRST SCREENSHOT IS WHAT FOUND IT.** `.btn--outline` reads
+`--text-body` and `--line-strong`, both of which are ink FOR THE PAGE. Laid on `--bg-inverse` the label
+came out near-black on near-black. The repair is NOT a modifier class in the markup, and that is the
+interesting half: the plate only exists from 860, so below it the same button is already correct, and a
+class on the element would have been wrong on a phone. The rule lives inside the query that creates the
+surface.
+
+**AND THE INSTRUMENT LEARNED A CLASS IT COULD NOT SEE.** `roles.mjs` split every `var()` a component
+reads into «semantic role» or «primitive», on one question: is it in the semantic half of `tokens.css`.
+Everything that failed that question became a primitive BY DEFAULT - including `--cs-t`, `--cs-u` and
+`--cs-q`, which are in neither half and are not tokens at all. Filed as primitives they would have sat
+in the stand's table looking exactly like `--space-16`.
+
+So the question is asked in the other direction too. A name is a TOKEN if `tokens.css` declares it, in
+either half; what is left is named out loud - and it splits again, because the first run reported that
+«nobody writes `--shell-left`» when `design/_stand.css` declares it at `:root`. Three lists now:
+tokens, variables owned by another stylesheet, and RUNTIME channels, which are the only ones that owe a
+writer. Twelve components read something outside `tokens.css`; **two of them wait on a value nobody in
+`design/` supplies** - `--dr-top`, published by `wfDrawerTop()` in `wireframes/_nav.js` and by nothing
+in the coloured product. Pre-existing, found by the new class, written to `backlog.md` rather than
+repaired inside a step about one page's film. The two counters are reported separately, because «the
+table drifted» and «this stylesheet waits on nobody» are different defects with different repairs.
+
+## 12.21b - four more reels, and the chain that had to be sequential
+
+**«Мало етапів» was measurable, and that is why it got fixed rather than argued about.** Two reels
+stretched over a six-screen section is **50 to 70 pixels of scroll per frame**: between two adjacent
+frames of the film sits half a screen of scrolling, so the box fills in visible steps. Six reels put
+it at **21 to 24 pixels a frame**, which is a scrub. The count came from the number, not from taste.
+
+**THE ARC IS ONE CONTINUOUS ACTION, NOT SIX ILLUSTRATIONS.** empty bench → the box fills → every tub
+gets a blank card → the flaps close → tape and a label → hands carry it away. Each claim rides the
+frame it happens over; none of them is drawn. That is deliberate: a locked five-second shot can do
+one physical thing well, and asking it to literally illustrate «історія по кожному клієнту» would
+have produced a worse film and a worse claim.
+
+**EVERY REEL STARTS FROM THE REAL LAST FRAME OF THE ONE BEFORE IT.** Kling 2.5 at 720p requires a
+start frame and forbids an end frame, so the chain is forced and it is sequential - shoot, pull the
+last frame, hand it to the next scene. The price is that the six could not be generated in parallel.
+The prize is that bench, light, floor and box match at every handover to the pixel, and the overlap
+then hides MOVEMENT rather than hiding a discrepancy. The one drawn anchor left in the set is the
+sealed box the old reel 6 was shot from, and it is being replaced by the same chain for the same
+reason.
+
+**TWO PROMPT REPAIRS, BOTH FOUND BY LOOKING AT THE LAST FRAME.** The flaps scene came back with the
+flaps still standing half-folded - a five-second clip that begins a fold does not finish it - and,
+worse, with the box redrawn TALLER: a low wide carton had become a cube, so the handover would have
+shown the box growing. The repair is two sentences and both are about the END rather than the action:
+«completely shut by the MIDDLE of the shot, then nothing moves», and «the same size, the same low
+wide shape, the same position - it does not grow, it does not get taller, it does not become a cube».
+A generator asked to fold a box will re-imagine the box.
+
+**THE DIVIDERS BECAME CARDS, AND THE RESULT BEAT THE BRIEF.** Scene 3 asked for cardboard dividers
+between the tubs; the generator laid a blank white card on every lid instead. That is a better answer
+to «одна сесія - усі клієнти» than the brief was - every product tagged to a person, with not one
+printed word - so it was kept, and the register records what was asked as well as what arrived.
+
+**SIX SHEETS IS 5.8 MB, AND THAT IS WHY LAZY LOADING EXISTS NOW.** A sheet is requested one screen
+before it is due, and the lead is a RELATION rather than a number: the stage's own height divided by
+the section's travel, which is exactly one screen of scroll however many layers the story has.
+Measured on the live page at 1440x900: **two sheets on first paint, not six** - the third arrives at
+a quarter of the travel, the fourth at a third, the fifth at 58%, the sixth at three quarters. On a
+phone nothing is requested at all, which has been true since 12.20 and still is.
+
+**Every run was free, and that is measured rather than assumed:** each finished creation reports
+`credits: 0`, and the account's credit balance is where it was before the session. Unlimited applies
+in the BROWSER and not through the connector, which is why every generation here was started by
+clicking «This node only» on the node itself.
+
+## 12.22 - the white columns, the breadcrumb, and choreography instead of a library
+
+**THE WHITE COLUMNS WERE NOT A STYLE, THEY WERE A CAP.** `.cs` escaped `.wf-page`'s own 16px of
+padding and stopped there, which is full bleed only while the page column is as wide as the canvas.
+Measured: at 1280 the canvas is 1064 and the column is 1064, so nothing showed - but the column caps
+at `--container-page`, so at **1440 two 12px strips opened either side of the film, at 1600 they were
+92px and at 1920 they were 252px each**. White bars down both sides of a full-height photograph, and
+they grew with the screen, which is why they were invisible at the width the work was done at.
+
+`100vw` is the reflex and it is wrong here: it counts a classic scrollbar the canvas does not have,
+so on a machine that draws one the film would be some 15px too wide and every screen would fail
+`accept` on horizontal scroll - the exact defect this component's own note warns about. So the width
+is READ off `.wf-canvas` and published as `--cs-bleed`, the same kind of thing `uivStickyHeader()` has
+done for `--shell-header-h` since 12.10: a measurement, not an opinion, re-read on resize. The
+fallback is `100%`, so a page whose script never ran looks exactly like it did before. Measured after:
+the section's left edge and width equal the canvas's at 1280, 1440 and 1920, and `scrollWidth ===
+clientWidth` at all three.
+
+**THE BREADCRUMB IS GONE FROM THIS SCREEN ONLY**, on the owner's call. A cinema hero that opens on
+one line of grey chrome is not a cinema hero, and this is the one page in the product whose first
+screen is a photograph rather than a task. `.crumb` is untouched and still stands on every other
+screen including `coach-landing-old.html`, so nothing in the system died - and the node's own trail
+still exists in `_nav.js`, which is where the registry keeps it.
+
+**AND «СКУЧНОВАТО» WAS ALSO A REAL FINDING.** Six layers were doing exactly the same thing: fade in,
+drift up, fade out. Six identical arrivals over six screens is a list again, which is what the story
+was built to stop being. Three changes, all inside the two properties `motion.md` allows:
+
+1. **The cascade became a formula on an index.** Four hand-typed thresholds - one each for the kicker,
+   the heading, the lead and the buttons - are replaced by `--i`, the child's position inside its
+   plate, written once by the script and turned into a delay once by the css. A fifth line now takes
+   its turn instead of having nowhere to stand, and a beat's two lines share the same arithmetic
+   instead of copying it.
+2. **The headline arrives word by word.** Each word carries `--w` and waits that much longer than the
+   one before, and the heading itself stops fading because its words carry it. The word step is
+   SHORTER than the block step on purpose: a sentence is read in one breath, and a long gap between
+   words reads as a stutter rather than as a phrase.
+3. **One thing draws instead of fading.** A thin accent rule grows from the edge each plate is
+   anchored to - left for odd claims, right for even - so the claim is underlined as it lands.
+   `scaleX` is a transform, so the two-property rule still covers everything that moves.
+
+**THE OWNER ASKED FOR GSAP A SECOND TIME, AND THE ANSWER IS STILL NO, FOR A DIFFERENT REASON THAN THE
+FIRST TIME.** The first refusal was about the scrub, and the scrub was already done better in twenty
+lines. This one is about the rest: a cascade, a split headline and a drawn rule are CHOREOGRAPHY -
+authoring - and they are the same work with a library or without it. GSAP would not have written any
+of the three; it would only have carried them. What it would have added is 70KB from a CDN inside a
+package whose handover promise is that it comes up with no build and no network. Said out loud rather
+than quietly skipped, because the request was explicit and it was made twice.
+
+## 12.23 - the claims stopped passing through and started parking
+
+**The owner watched the built version and named the defect in one sentence:** «вот эти карточки при
+скролле не должны показываться по одной, давай сделаем при скролле их появление и остановку типа по
+бокам. Одна доскроллилась и такая оп остановилась, потом другая подтянулась». Every claim owned a
+screen and handed it back - it rose, held, and faded out again as the next arrived - so at any moment
+the page held exactly one sentence and at the end it held none. For a page that sells, the moment the
+box is carried away is the moment all five reasons should be standing there.
+
+**So a claim no longer owns a SCREEN, it owns a PLACE.** The claims share one pinned board, laid in
+two columns against the two edges - odd left, even right - with the film keeping the middle. Each
+arrives at its own point in the scroll and STAYS: the value clamps at 1 and there is no branch back
+down. Measured across the section: one claim at 25%, two at 45%, three at 65%, four plus the fifth
+arriving at 85%, and **all five at the bottom**.
+
+**THE TITLE CARD IS THE ONE LAYER THAT STILL LEAVES, and it leaves by not being pinned at all** - it
+scrolls off the top the way a hero does. That is not only a look: a pinned, invisible title card would
+have gone on catching clicks over the whole screen for the rest of the story. The board above it takes
+no pointer events either, because a claim is not a control.
+
+**THE ENVELOPE HAD TO STOP BEING READ FROM A RECTANGLE.** While each claim owned a 100svh row, its own
+rectangle told the truth - where it sat on screen WAS how far along it was. Parked on a pinned board
+the rectangles never move again, so they say nothing. The arrival is now cut from progress: `p * S` is
+which screen the scroll is on, and claim j starts a touch before screen j+1.
+
+**And numbering cost a measured pass.** The first version numbered claims off the whole layer list,
+which includes the title card, so every claim waited one screen too long and the last one ran out of
+story before it arrived - `--cs-t` at the very bottom of the section was **0.07**. A claim counts among
+claims. Caught by reading the five values at the foot of the section, not by looking at it: four cards
+were standing there and the fifth was at seven per cent, which on a photograph is invisible.
+
+**THE HEIGHT STOPPED BEING A SIDE EFFECT.** Five 100svh rows had BEEN the scroll length; parked on one
+board they are all one screen tall, so the section would have collapsed to a single screen and the film
+would have had nothing to scrub through. The length is now the relation it always was - one screen per
+layer - with the count published by the script, which is the only thing that can see how many layers
+there are. The fallback is `1`: a section exactly as tall as its own stage, which is a page that has no
+film and is not broken.
+
+**The board clears the header and the film deliberately does not.** A photograph running under a
+floating bar is what a full-bleed hero looks like; type under the same bar is type you cannot read -
+measured, the first row of claims sat behind the header and lost its rule and half its first line. The
+board takes the offset the shell already publishes, and the stack grows UPWARD from the foot of the
+screen so it moves away from the bar rather than into it.
+
+## 12.24 - the two-letter name the story took was already worn, and four home screens paid for it
+
+**REPORTED BY THE OWNER, ON A SCREEN THE STORY IS NOT ON.** The coach banner at the foot of the home
+page - `.coachbn`, ink ground, one title, one caption, one orange button - opened to a black rectangle
+almost a thousand pixels tall with a hole in the middle of it and the button stranded at the bottom
+right. Nothing on that page had been touched.
+
+**THE CAUSE IS A NAME.** `scrollstory.css` declared its root as the bare class `.cs`. `.cs` has been
+the coach banner's CAPTION since stage 07 - `client-row.css`, `.coachbn .cs`, «Замовляйте для всіх
+клієнтів в одну сесію...» - and it is worn on five pages: `index`, `home-buyer`, `home-cart`,
+`home-coach` and the stand page `kit/client-row.html`. From 860 the story's root rule says
+`height: calc(var(--cs-screens, 1) * 100svh)`, and with no script to publish a count the fallback is
+one screen. So a caption became a screen.
+
+**MEASURED AS AN A/B, with the two root rules put back verbatim onto `.cs`** rather than as an
+argument about them. On `index`, the banner's height:
+
+| ширина | зіткнення | без нього |
+|---|---|---|
+| 390 | 294 | 262 |
+| 620 | 249 | 217 |
+| 860 | 992 | 137 |
+| 1280 | 992 | 137 |
+| 1920 | 992 | 137 |
+
+and the caption itself, the element wearing the class, **900 -> 45**. Below 860 the damage was the
+base rule's `margin: var(--space-32) 0`, which is why the phone lost 32 pixels and not 855: the defect
+had two sizes and only one of them was visible.
+
+**AND `cs-` WAS NEVER FREE EITHER.** The namespace belongs to the coach session - `.cs-wrap`,
+`.cs-top`, `.cs-meta`, `.cs-bar`, `.cs-cli`, `.cs-panel`, `.cs-summ`, `.cs-note` - and `.cs-note` was
+a second live collision running the other way: `coach-session.css` sets `.coach .cs-note` to
+`--fs-12` and `--container-text`, `design/coach-landing.html` carries `.coach` on its body, so the
+story's own note was being set by the session's stylesheet. One report, two collisions, one namespace.
+
+**THE FAMILY IS RENAMED OFF `cs`, WHICH IS THE REPAIR AND NOT A WORKAROUND.** `.story`,
+`.story-stage`, `.story-poster`, `.story-film`, `.story-lead`, `.story-card`, `.story-note`,
+`.story-beats`, `.story-beat`, the runtime channels `--story-q`, `--story-t`, `--story-u`,
+`--story-bleed`, `--story-screens`, and the guard attribute `data-story`. `story` was measured free
+first: zero occurrences as a word in `design/system`, `design/*.html` and `wireframes/*.html`. The
+name also stops lying - the file is `scrollstory.css` and the stand is `kit/scrollstory.html`.
+
+**TWO STANDING CHECKS WERE WRITTEN FOR THIS AND BOTH WERE DECLINED WITH A NUMBER.** The source-side
+one first - «a class, or a dash-namespace, claimed by two component stylesheets»: **214 class names are
+declared by two or more files, and 58 dash-namespaces are.** That is not rot, it is the architecture.
+This system splits by ROLE, so `price.css` legitimately styles `.ci-price`, `.oh-sum`, `.od-tot` and
+`.tier-price` inside four other components' markup. Then the corpus-side one, which is the shape of the
+actual defect - «a class this file declares UNSCOPED is worn on a screen where none of this file's own
+anchors is»: walked over all 143 screens in a browser, it returns **2071 findings on 39 components**,
+almost all of them the state words the whole system shares - `on`, `open`, `off`, `out`, `done`,
+`actions`, `strong`. Both checks report a page of findings and no defect, which trains a person to stop
+reading them - the one thing this folder must not do. Recorded rather than shipped.
+
+**THE INSTRUMENT THAT LOOKS LIKE IT WOULD HAVE CAUGHT IT COULD NOT, AND THE REASON IS ITS OWN
+DEFINITION.** `inventory.mjs --screens` walks the corpus and counts the screens each component actually
+stands on; the scroll story's published row says **1**, and the collision put its class on four more.
+The first draft of this entry said the column would have gone red. It would not. Line 322 of that file:
+«an ANCHOR is a class exactly one component file declares». `.cs` was declared by two files the moment
+the story took it, so it stopped being an anchor of anything and the walk counted the story on the one
+screen its remaining anchors stand on - **1, matching the table, green**. The shape of the defect is
+what makes the check blind to it: a name is dropped from the walk exactly when it becomes contested.
+This is CLAUDE.md's «a zero from an instrument that cannot see the class is not a zero», and the class
+it could not see was created by the addition itself.
+
+**SO THE RULE IS PUT AT THE ONE MOMENT THAT IS CHEAP: BIRTH.** `design/system/CLAUDE.md` gains rule
+13 - a class name is grepped against the folder's stylesheets AND against the markup of `design/`
+before it is written, and a name already worn is already owned, whoever owns it and however long ago.
+One grep, once, against two searches that each return a page of noise forever.
+
+**Re-checked by the instruments that could see the defect.** The banner: 137 at 1280 and 1600 on all
+four home screens and on the stand, 262 at 390, no sideways scroll anywhere. The story: unchanged -
+`--story-bleed` 1384 against a measured canvas of 1384, six screens, the claims parking at
+1 / 2 / 3 / 4+ / 5 across the scroll, all six reels scrubbing, `hscroll` 0; and at 390 the script still
+does not run and the section is still in normal flow.

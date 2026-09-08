@@ -157,14 +157,47 @@
   .co-line .li-acts button{ white-space: nowrap; }
 }
 .co-sub{ margin: 0 0 var(--space-12) var(--space-32); display: flex; flex-direction: column; gap: var(--space-8); }
-/* 10.4 round 3: TWO SIZES STEPPED AT 479 AND NOW THEY RAMP. `@media (max-width:479px)`
-   held `font-size: var(--fs-14)` and an 18px glyph against the 16 and 20 above it -
-   measured on `checkout`: 14/18 at 479, 16/20 at 480. A font-size switched at a point is
-   the thing this stage names outright, and the glyph beside it has to travel with the
-   word. Both ends are the values that stood there. */
-.co-city{ align-self: flex-start; font-size: clamp(var(--fs-14), 0.48rem + 1.75vw, var(--fs-16)); }
-.co-city .uiv-ic svg{ width: clamp(1.125rem, 0.74rem + 1.7vw, 1.25rem);
-  height: clamp(1.125rem, 0.74rem + 1.7vw, 1.25rem); }   /* 18px at 360 -> 20px at 480 */
+/* ---- the city picker: IT STANDS IN A FORM ROW, AND 12.12 GOT ITS PLACE WRONG.
+   12.12 gave `coach-verify`'s twin the `.btn--field` rung and wrote, in
+   `button.css` and in `decisions.md`, that «on checkout the control sits among
+   BUTTONS». That sentence was never measured. It is wrong: `.co-sub` is a
+   column of exactly two controls, this one and the `.field` that takes the
+   branch number, and the owner is looking at the same defect one screen over.
+
+   MEASURED on `checkout`, `.co-city` against the `.field` directly beneath it in
+   its own `.co-sub`, at 390 and at 1280:
+
+       rung          .co-city            .field beneath it
+       height        52                  44
+       corner        8px                 12px
+       padding       12/12.24 at 390,    8/12 at both
+                     12/16 at 1280
+       content       centred             reads from the left
+       font-size     14.5 at 390, 16     16 at both
+       weight        700                 400
+
+   Five differences, and the 10.4 ramp is the reason the fifth exists at all.
+   That round found `@media (max-width:479px)` switching this control's word
+   from 16 to 14 and its glyph from 20 to 18, and turned the step into a ramp -
+   correctly, on the question it was asked. The question it was NOT asked is why
+   the control reads at a different size from the field beside it at any width.
+   The rung answers it: **`.co-city` font-size -> `--fs-16`, flat, because the
+   form row's other control reads 16 at every width** - and with the word flat
+   the glyph is flat too, at the 20 `.btn--outline` already draws, so BOTH ramps
+   go and nothing replaces them. At 360 this is the one visible change of the
+   repair: the word grows 14.5 -> 16 and the glyph 18 -> 20, to match its
+   neighbour rather than to be smaller than it.
+
+   `align-self: flex-start` goes with them: `.btn--full` is `width: 100%`, so on
+   a flex COLUMN the property had nothing left to decide - measured, the button
+   and the field are both 292 wide at 390 and both 582 at 1280.
+
+   WHAT STAYS HERE IS THE ONE THING THAT IS THIS BLOCK'S: where the change
+   affordance goes. Pushed to the far end of the row, the way `coach-verify`
+   puts «Змінити» and the way a value and its action stand in every other row of
+   this product. The leading «·» goes out of the STRING with it - a separator
+   between two things that are no longer adjacent is a leftover, not a mark. */
+.co-city .note{ margin-inline-start: auto; }
 .co-saved{ border: 1px solid var(--line-inverse); padding: var(--space-12) var(--space-12); font-size: var(--fs-14); }
 .co-saved b{ font-weight: var(--fw-bold); }
 .co-saved .ch{ font-size: var(--fs-12); font-weight: var(--fw-semibold); margin-left: var(--space-8); }
@@ -440,10 +473,28 @@
    change is named beside it. 13.5 and 12.5 exist on no scale in this system;
    keeping them would be keeping the defect and calling it a value. */
 
-/* the city button's trailing note. Two roles and two colours: «· змінити» when a
-   city is set, «· обов'язково» when it is not - which is why the second is one
-   step darker rather than the same grey. Four screens wrote the first inline. */
-.co-city .note{ font-weight: var(--fw-semibold); color: var(--text-muted); }
+/* the city button's trailing note. Two roles and two colours: «Змінити» when a
+   city is set, «Обов'язково» when it is not - which is why the second is one
+   step darker rather than the same grey. Four screens wrote the first inline.
+
+   12.14 - THE SIZE. Until this step the note took the button's own word size,
+   because it WAS part of the button's word: «Одеса · змінити» is one sentence
+   and a sentence does not change size at a middle dot. Standing at the far end
+   it is no longer that; it is the same thing `coach-verify` and this file's own
+   `.co-saved` already draw beside a city value, and both of them read it out at
+   the same rung: `.city-chip .ch` --fs-12 semibold muted, `.co-saved .ch`
+   --fs-12 semibold. **`.co-city .note` font-size -> --fs-12, because a change
+   affordance beside a value is a secondary label and this product has written
+   that twice already.** Read out, not chosen.
+
+   IT IS ALSO WHAT MAKES THE ROW FIT AT THE FLOOR, and that is worth saying
+   rather than discovering later. Measured on `checkout-noaddr` at 360, the
+   longest of the two readings - «📍 Оберіть місто» + «Обов'язково» - inside 236
+   of inner width: at 16 the pieces total 246.08 and the mark ended 2.92 from the
+   border, eating 10 of its own 12px of padding; at 12 they total 220.9 and the
+   padding is whole. The size is right for the ROLE and the fit follows; had the
+   two disagreed, the string would have been the thing to change. */
+.co-city .note{ font-size: var(--fs-12); font-weight: var(--fw-semibold); color: var(--text-muted); }
 .co-city .note--req{ color: var(--text-secondary); }
 
 /* the guest -> account link. `.btn--text` is not underlined by itself; the

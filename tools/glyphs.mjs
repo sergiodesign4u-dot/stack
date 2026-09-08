@@ -45,7 +45,8 @@ const EXPR = `(() => {
   if (typeof UIV_EMOJI === 'undefined') return JSON.stringify({ nomap: 1 });
   const keys = Object.keys(UIV_EMOJI);
   const TYPO = '\\u00A9\\u00AE\\u2122';
-  const found = {}, unknown = {}, typo = {}, where = {};
+  const found = {}, unknown = {}, typo = {}, where = {}, quoted = {};
+  const SCOPED = window.UIV_EMOJI_SCOPED || {};
   let ei = 0;
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let n;
@@ -65,6 +66,20 @@ const EXPR = `(() => {
     const t = n.nodeValue;
     if (!t.trim()) continue;
     for (const k of keys) if (t.indexOf(k) !== -1) {
+      /* A SCOPED SIGN INSIDE ANGLE QUOTES IS PROSE NAMING A CONTROL, not chrome
+         that a pass missed. content-faq writes «pryamo the repeat button» with
+         the sign inside the quotes, and the button it names draws that sign from
+         the set two screens away - the sentence is quoting a label, the way it
+         quotes a price or a heading. Restricted to keys the product itself
+         declares scoped (window.UIV_EMOJI_SCOPED): a PICTOGRAPH inside quotes is
+         still a failure, because nothing about a quote makes an emoji prose.
+         Counted like the other two exceptions, so one that stops covering
+         anything says so. */
+      const before = t.slice(0, t.indexOf(k));
+      if (SCOPED[k] && before.lastIndexOf('\u00AB') > before.lastIndexOf('\u00BB')) {
+        quoted[k] = (quoted[k] || 0) + 1;
+        continue;
+      }
       found[k] = (found[k] || 0) + 1;
       if (!where[k]) where[k] = (function(e){ var s2 = [];
         for (var i = 0; e && i < 3; i++, e = e.parentElement)
@@ -85,7 +100,7 @@ const EXPR = `(() => {
       if (!keys.some(k => k.indexOf(c) !== -1)) unknown[c] = (unknown[c] || 0) + 1;
     }
   }
-  return JSON.stringify({ found, unknown, typo, where, ei });
+  return JSON.stringify({ found, unknown, typo, where, ei, quoted });
 })()`;
 
 const srv = await serve();
@@ -93,7 +108,7 @@ const l = await chrome('glyphs');
 const conn = await Conn.open(l.wsUrl);
 
 const missed = {}, stand = {}, holes = {}, standHoles = {}, nomap = [];
-let seen = 0, typoN = 0, eiN = 0;
+let seen = 0, typoN = 0, eiN = 0, quotedN = 0;
 for (const p of PAGES) {
   const s = await newSession(conn);
   try {
@@ -124,6 +139,7 @@ for (const p of PAGES) {
     }
     for (const c in r.typo) typoN += r.typo[c];
     eiN += r.ei || 0;
+    for (const c in (r.quoted || {})) quotedN += r.quoted[c];
   } catch { }
   finally { await s.close(); }
   process.stdout.write('.');
@@ -176,6 +192,7 @@ const exc = (label, n) => console.log('   виняток «' + label + '»: ' + 
 console.log('');
 exc('знак порожнього стану - ілюстрація', eiN);
 exc('типографіка, не іконка (© ® ™)', typoN);
+exc('знак у «лапках» - проза називає контрол', quotedN);
 
 console.log('\nзміряно сторінок: ' + seen + ' з ' + PAGES.length +
   (nomap.length ? '  ·  без карти на сторінці: ' + nomap.length + ' (' + nomap.slice(0, 3).join(', ') + ')' : ''));

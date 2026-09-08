@@ -199,6 +199,7 @@ tokens of stage 10 carry.
 | `--ease-exit` | `cubic-bezier(.33, 0, .67, 0)` | what leaves | the mirror, 0.19% |
 | `--move-sm` | **2px** | the lift under the cursor | census: 10 declarations of `translateY(-2px)`, plus 2 of `-1px` that fold in |
 | `--move-md` | **10px** | what an arriving element travels | census: the toast's `tt-in` already starts at `translateY(10px)`; the one `translateY(8px)` folds in |
+| `--move-lg` | **40px** | what a FULL-HEIGHT layer drifts across one screen of scroll | **12.21, added for `scrollstory.css` and read by nothing else yet.** Not a rung invented for variety: `--move-md` is the travel of an element arriving INSIDE a page, and 10px on a plate that owns a whole viewport is a jitter rather than a movement. 40 is the relation the ceiling above already names - a layer drifts by its own inset, and the plate's inset is `--space-40` |
 
 **No spring and no bounce, and that is a decision with a source.** `back.out` and `elastic` are
 refused by name: `voice.md` Principle 5 bans celebration outright, and the tone table puts phase 8 -

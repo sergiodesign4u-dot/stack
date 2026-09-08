@@ -215,7 +215,15 @@
    rule, fifty-three container names. What stays here is what this container does
    DIFFERENTLY, and nothing else. */
 .coach .cl-acts{ gap: 9px; }   /* [?] 9px has no rung; the ladder is 8/12 - backlog, 9.1 */
-.coach .cl-tools{ display: flex; gap: 9px; margin: 18px 0 var(--space-4); }   /* [?] 9px and 18px have no rung; the ladder is 8/12/16/24 */
+/* 12.12 - THE ROW'S OWN THREE NUMBERS, AND THE SPACE UNDER IT NOW BELONGS TO IT.
+   `18px 0 var(--space-4)` with `gap: 9px` carried a `[?]` on two of the three
+   since 7.x. The reason to close it today is not tidiness: the 4 at the bottom
+   was only half the space above the list, the other 14 sat on `.clist` - one
+   COLUMN of a two-column split - so the panel beside it began 14px higher than
+   the first card. Measured at 1280: search ends 297, panel starts 301, first
+   card starts 315. The gap under a row belongs to the row, not to one of the
+   things below it. 16 both sides, 8 between. */
+.coach .cl-tools{ display: flex; gap: var(--space-8); margin: var(--space-16) 0; }
 
 /* THIS IS A HAND-BUILT `field-grp` AND THE ATOM CANNOT REACH IT. field.css owns
    'a field with something attached - the +380 in front of a phone number, the
@@ -274,7 +282,15 @@
    same `min-width: 640px` two-column flip. This one is 12 and 14 instead of 16
    and 16. Two names, one grid, three numbers - a stage 09 merge, not a rename
    this step is allowed to make. */
-.coach .clist{ display: grid; grid-template-columns: 1fr; gap: var(--space-12); margin-top: 14px; }   /* [?] 14px has no rung; the ladder is 12/16 */
+/* 12.12: `margin-top: 14px` IS GONE, and it was two defects in one declaration.
+   Off the ladder, which the `[?]` said; and written on a GRID that is one column
+   of `.clsplit`, which nothing said - so from 860 the list carried a top margin
+   its sibling panel did not, and the two columns of the split started 14px
+   apart. The space above the block is `.cl-tools`'s margin-bottom now, where it
+   reaches both columns because it is above both. The 12/16 drift with `.acc-grid`
+   named above is HALF closed by this: the margins agree now, the gaps still do
+   not, and that is still a stage 09 merge rather than a rename. */
+.coach .clist{ display: grid; grid-template-columns: 1fr; gap: var(--space-12); }
 /* 10.4 round 3: 640 -> 620 and 520 -> 619. The client list saying «one column
    becomes two» is `--bp-grid-2col` by definition; 520 is the coach flow's own number,
    shared with `coach-cabinet` and `coach-verify`, and in no registry. */

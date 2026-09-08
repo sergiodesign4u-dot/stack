@@ -103,9 +103,9 @@
    The one block on the page that carries a ground, so it reads as the page's
    opening statement rather than as a card. `--fill2` in the grey was the «zone
    fill», the warm surface a whole section sits on: `--bg-surface`. */
-.coach .clh{ display: grid; grid-template-columns: 1fr; gap: 22px; /* [?] 22px has no rung; the ladder is 2/4/8/12/16/24/32/40 */ align-items: center;
+.coach .clh{ display: grid; grid-template-columns: 1fr; gap: var(--space-24); align-items: center;
   border: 1px solid var(--line-hair); border-radius: var(--radius-16); background: var(--bg-surface);
-  padding: 26px 22px; /* [?] neither 26 nor 22 has a rung; the ladder is 2/4/8/12/16/24/32/40 */
+  padding: var(--space-24);
   margin: 6px 0 var(--space-8); /* [?] 6px has no rung */ }
 /* `align-items: center` does nothing until the second column exists: at one
    column every row track is auto-sized and there is no free space to centre in.
@@ -115,9 +115,35 @@
    statement, not a 980 one; the comparison table collapsing to two columns with the
    feature name spanning both is the phone layout, and it now ends where every other
    phone layout in this system ends. */
-@media (min-width: 860px) { .coach .clh{ grid-template-columns: 1.15fr .85fr;
-  padding: var(--space-40) 34px; /* [?] 34px has no rung */
-  gap: 34px; /* [?] same 34 */ } }
+/* 12.15 - THREE NUMBERS ONTO THE LADDER, AND THE COLUMNS RE-CUT AROUND A REAL
+   PICTURE. The four `[?]` markers this block carried - 22, 26, 34 and the pair
+   in the narrow padding - were accurate about the values and said nothing about
+   the consequence, which is the shape a `[?]` has all through this project. They
+   are spent now because the composition around them is being decided anyway, and
+   a number re-typed unchanged inside a rewritten rule is a number nobody will
+   ever come back to. **gap 22 -> --space-24, padding 26/22 -> --space-24,
+   gap 34 -> --space-32, padding 40/34 -> --space-40/--space-32**, each the
+   nearest rung, none of them a look decision. `margin: 6px` is untouched: the
+   hero's outer margin is not part of this composition and moving it would be a
+   change dressed as a translation.
+
+   THE SPLIT WAS 1.15 / .85 AND IT WAS WRITTEN FOR AN EMPTY BOX. Measured with
+   the picture in: at 1280 the text column stands 346.5 tall and a 3:2 panel at
+   .85fr resolves to 262.9 - **84px of dead air**, split into two thin bands
+   above and below the art by `align-items: center`. At 1600 the same pair is
+   307.4 against 301.5 and the block looks right, which is why nobody saw it: the
+   defect is at the widths people actually use.
+
+   Two ends move, not one. The columns go to 1.05 / .95 and the ART FILLS THE
+   ROW: `align-items: stretch` in this query, `height: 100%` on the slot, and
+   `object-fit: cover` trims whatever is left over. The slot's `aspect-ratio`
+   still rules the PHONE, where there is one column and nothing to match.
+   Measured after: 441 x 346.5 against 489 x 346.5, one line, no band. */
+@media (min-width: 860px) { .coach .clh{ grid-template-columns: 1.05fr .95fr;
+  align-items: stretch;
+  padding: var(--space-40) var(--space-32);
+  gap: var(--space-32); }
+  }
 
 /* THE FIFTEENTH EYEBROW, AND THE ONLY ONE AT 11px. tokens.css counts 14 forms of
    `--ls-caps` at 12px black uppercase - «small service text that NAMES the block
@@ -226,51 +252,124 @@
    The `transparent` stop that used to be here is gone with the rest; it was
    correct (hard stops, so nothing interpolated through grey) and is simply not
    part of the edition that won. */
-.coach .clh-art{ min-height: 190px; /* [?] a content minimum, not a rung: the art slot's floor */
-  border-radius: var(--radius-12); border: 1px solid var(--line-hair);
-  /* #999 in the grey. By value that is `--text-muted`, but the job here is the
-     LABEL INSIDE A PLACEHOLDER, and both existing hatch slots plus every photo
-     placeholder in the product take `--mark-faint` for it. Chosen by job, and it
-     is the one colour in this file that is not a straight value translation. The
-     element is `aria-hidden`, so this is a mark and not information. */
-  color: var(--mark-faint); font-size: var(--fs-12);
-  display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--space-16);
-  background: repeating-linear-gradient(45deg,var(--bg-surface),var(--bg-surface) 10px,var(--bg-hatch) 10px,var(--bg-hatch) 20px); }
+/* 12.15 - THE SLOT WAS A PLACEHOLDER FOR FOUR STAGES, AND NOW IT HOLDS THE ART.
+   Stage 04 drew a hatch here with the words «Мультиклієнтська сесія замовлення»
+   inside it; stage 07 argued about which hatch, and 7.96 took the house edition
+   byte for byte. Every one of those steps was right about the QUESTION IT WAS
+   ASKED - which hatch - and none of them asked whether a page whose job is to
+   sell the primary business model should open on a drawing of a missing picture.
+   Measured before this step: 1092 x 2248 at 1280, and ONE image in the whole of
+   it, the mascot down in the SEO block.
 
-/* ---- value chips under the hero -----------------------------------------
-   THE CHIP ATOM WAS DRAWN A SECOND TIME HERE UNDER A PRIVATE NAME, AND THE
-   LOCAL BLOCK IS NOW DELETED. `.clv span` set `1px solid --line-strong`,
-   `--radius-pill`, `--bg-page` and a 14px label - chip.css's resting rule,
-   declaration for declaration - and differed only in the numbers a rung would
-   have given it. Measured at 390 before this step: 14 / 700 / 7px 13px, 38.4
-   tall, against the buyer's `.hero-chips a` on design/index.html at 14 / 600 /
-   8px 12px, 40.4 tall. Two pixels and one weight between two editions of one
-   pill.
-   `.clv span` JOINED chip.css's shape list, which is the answer that file's own
-   header gives and the TENTH time it has been given: `.chip`, `.dr-chip`,
-   `.hero-chips a`, `.flink`, `.mgchip`, `.ptab`, `.ord-tab`, `.cegoals button`
-   and `.cc-goals a` are all there before it.
-   (Said «ninth» until step 8.45, and the count was this file's alone: chip.css
-   names it «A TENTH NAME» in its own header and carries ten selectors in the
-   shape rule. The eight enumerated here left out `.chip` itself - the atom's own
-   name is one of the ten, and whether the base name counts is exactly the kind
-   of thing the OWNER of a list decides. Two files publishing two ordinals for
-   one fact is the second-copy drift, at the smallest possible scale.)
-   The name is NOT renamed - that is Крок
-   6 - and it did NOT join the hover, press, focus or selected lists, because
-   these are five inert `<span>`s and chip.css keeps `.afilter` out of the same
-   lists for the same reason. The whole argument is written there, next to the
-   selector, rather than repeated here.
-   WHAT THIS FILE KEEPS IS THE ROW, which is where chip.css says a container
-   belongs («containers, which belong to whoever places the row»).
-   WHAT IS NOT SOLVED AND IS NOT THIS FILE'S TO SOLVE: at 40.4 tall on the
-   atom's exact border, radius and ground, five labels nobody can press now look
-   exactly like the buyer's tappable chips, and the atom's `cursor: pointer`
-   comes with them. The markup is frozen, so that is a Крок 6 question - a class
-   of their own, or no pill at all for a thing that is not a control - and not a
-   third look invented here. */
-.coach .clv{ display: flex; flex-wrap: wrap; gap: 10px; /* [?] 10px has no rung; 8 and 12 are the neighbours */
-  margin: var(--space-4) 0 var(--space-8); }
+   The frame is what stays; the hatch is what goes. `min-height` goes with it -
+   it was the floor of an EMPTY box, and a box with a picture in it takes its
+   height from the picture. `aspect-ratio` replaces it, and it is written as the
+   relation the FILE IS STORED AT (4 / 3) rather than as the pixels it resolves
+   to at any one width. The render came out 1536 x 1024 and is cropped once, at
+   85px in from the left, to 1365 x 1024: the 171 columns that go are empty floor
+   on one side and the edge of the dumbbell rack on the other, and cropping the
+   file once beats asking `object-fit` to do it differently at every width.
+
+   `overflow: hidden` plus `object-fit: cover` is the pair that makes the corner
+   radius apply to the PICTURE and not only to the box: without the first, a
+   square-cornered image sits on top of a rounded frame and the radius is
+   invisible. `--bg-sunken` is under it for the instant before the file arrives,
+   and for the case where it never does.
+
+   THE COLOUR MARK IS GONE TOO. `--mark-faint` was here for «the label inside a
+   placeholder», chosen by JOB at 7.96 and correctly - and the job no longer
+   exists. The picture carries no text of its own by the recipe in
+   `design/visuals/README.md`, so nothing on it needs a colour. */
+.coach .clh-art{ aspect-ratio: 4 / 3;
+  border-radius: var(--radius-12); border: 1px solid var(--line-hair);
+  overflow: hidden; background: var(--bg-sunken); }
+.coach .clh-art img{ display: block; width: 100%; height: 100%; object-fit: cover; }
+/* AND THE OVERRIDE STANDS HERE, NOT UP IN THE HERO'S OWN QUERY, because
+   `--bp-shell-wide` is 860 and the hero's query is written 120 lines ABOVE this
+   rule. Both selectors are (0,2,0), so a tie goes to source order and the flat
+   rule below the query wins over the query above it - a media query buys no
+   specificity. Measured with the override in the wrong place: the slot came out
+   **496.2 wide inside a 346.8 track at 860**, overflowing its own column by 150,
+   because `aspect-ratio: 4 / 3` was still binding and the box sized itself from
+   its height instead of from its track. A ratio and a filled row are two answers
+   to one question and only one of them can hold; the phone keeps the ratio,
+   because at one column there is nothing to match. */
+/* WRITTEN `860px` AND NOT `53.75rem`, WHICH IS THE SAME NUMBER. This file already
+   states this boundary three times as `860px`; a fourth statement in a second
+   unit would be ONE FILE WRITING ONE BOUNDARY TWO WAYS, which is the defect
+   10.4 round 3 found here in the first place («this file wrote BOTH sides of one
+   boundary as two numbers, 479 and 480»). Counted across `design/system/`:
+   **86 queries in px against 9 in rem** - the house form is px, the nine are the
+   debt, and which unit a query should carry is a question about 95 files rather
+   than about this rule. It is in `backlog.md`. */
+@media (min-width: 860px){
+  .coach .clh-art{ height: 100%; aspect-ratio: auto; }
+}
+
+/* ---- the five values under the hero -------------------------------------
+   THEY WERE PILLS, AND A PILL PROMISES A PRESS. This block is the answer to a
+   question this file wrote down at 7.96 and left for the owner, in these words:
+   «at 40.4 tall on the atom's exact border, radius and ground, five labels
+   nobody can press now look exactly like the buyer's tappable chips, and the
+   atom's `cursor: pointer` comes with them... a class of their own, or NO PILL
+   AT ALL for a thing that is not a control». The owner looked at the rendered
+   page and chose the second, with a mark: boxes with an icon and a label.
+
+   7.96 WAS RIGHT AND IS NOT BEING UNDONE. What it deleted was a private second
+   edition of the chip atom - `1px solid --line-strong`, `--radius-pill`,
+   `--bg-page`, `--fs-14`, declaration for declaration - and that stays deleted.
+   What is undone is the JOIN: `.clv span` is out of chip.css's shape list, and
+   that file's ordinal moves from ten to nine in the same step, because the count
+   was published in both files and an ordinal left behind is how two editions of
+   one fact start.
+
+   THE MARKUP IS A LIST NOW, and that is not a side effect. It was
+   `<div class="clv" aria-label="Чому Stack для тренерів">` holding five bare
+   `<span>`s: a plain `<div>` has no role, so **that `aria-label` named nothing**
+   - a label on an element with no role is not exposed. `<ul>` / `<li>` has the
+   role, so the same attribute now does the job it was written for, and the five
+   are announced as five rather than as a run of words.
+
+   THE MARK IS INK, NOT ORANGE, and the reference this page was measured against
+   says the opposite. bella (Refero) puts its single vivid accent behind feature
+   blocks to make a focal point; Stack's own locked rule is «ONE ORANGE PER
+   REGION - the accent means exactly one thing: where to press». Five orange
+   marks on five things nobody can press is that rule broken five times, on the
+   public front door of the primary business model, 1800px above the one action
+   the page is asking for. A reference loses to a locked decision. Ink it is -
+   `--text-primary`, the same ink the step numerals' disc carries.
+
+   THE GRID IS EXPLICIT AND THE STEPS ARE 2 / 3 / 5, not `auto-fit`. Five is
+   prime, so every column count below five leaves a hole in the last row; a
+   `minmax()` track would hide the hole by choosing a count nobody declared, and
+   at 390 it chooses two 144px cells for a label that reads «Надійний склад і
+   постачання». The steps are declared, the holes are where the arithmetic puts
+   them, and 620 / 860 are the two boundaries this file already stands on.
+
+   12.20 - `.clv` NOW RENDERS ON ONE PAGE, AND IT IS NOT THIS SCREEN. The scroll
+   story took the five claims over: on `coach-landing.html` they are `.story-beat`
+   rows arriving beside the film, and the same five strings may not be live in two
+   editions. What keeps this block alive is `coach-landing-old.html`, the archived
+   edition the owner asked to keep - so the rules below are not dead, they are
+   INHERITED BY AN ARCHIVE, which is a different thing and reads differently to
+   `dead-sel`. The day that file goes, this block goes with it in the same commit,
+   and the note above about 2 / 3 / 5 goes with them. */
+.coach .clv{ display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-12); margin: var(--space-24) 0;
+  padding: 0; list-style: none; }
+@media (min-width: 620px) { .coach .clv{ grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 860px) { .coach .clv{ grid-template-columns: repeat(5, 1fr); } }
+.coach .clv li{ display: flex; flex-direction: column; align-items: flex-start;
+  gap: var(--space-12);
+  border: 1px solid var(--line-hair); border-radius: var(--radius-12);
+  background: var(--bg-page); padding: var(--space-16);
+  font-size: var(--fs-14); font-weight: var(--fw-bold);
+  color: var(--text-primary); line-height: var(--lh-snug); }
+/* the mark is drawn by `uivLeadMark` from the emoji typed in the markup - five
+   rows went into `UIV_LEAD_MARK` for it, and the argument for putting them in a
+   MAP rather than into another address inside `uivChrome()` is written there.
+   24 is `--size-24`, the size button.css gives a mark on its large rung. */
+.coach .clv .uiv-ic svg{ width: var(--size-24); height: var(--size-24); }
 
 /* ---- how it works, four steps -------------------------------------------
    Three widths and only two of them are in the product's set. 620 is a real
@@ -297,6 +396,37 @@
   margin-bottom: 6px; /* [?] 6px has no rung - and this one DID stay literal, which is what makes the type list a slip */ line-height: var(--lh-snug); }
 .coach .step p{ font-size: var(--fs-14); /* grey 13 -> 14: 5.6, ties go UP - see the block at the top */
   color: var(--text-secondary); line-height: var(--lh-airy); /* was 1.55, step 5.6 */ }
+
+/* ---- the product, photographed ------------------------------------------
+   12.17. The four steps say what the session DOES in twelve lines of prose, and
+   until this step that was the whole of it: a page selling the primary business
+   model showed the product it sells exactly nowhere. The picture is not drawn
+   and not generated - it is `tools/crop.mjs` pointed at `.cs-grid` on the live
+   `coach-session` at 1440, cropped to the top 2:1. Every number in it is the
+   screen's own: 2 320, 1 160, «Разом (2 клієнти) 3 480 ₴», the goal chips, the
+   wholesale strike-throughs. A rendering of a product is a claim about it; a
+   photograph of the product is the product.
+
+   THE MAT, NOT A FRAME. A hairline border around this would be a SECOND hairline
+   around a picture whose own content is hairline cards on white - two edges of
+   the same weight, 12px apart, and the eye reads neither. It sits on
+   `--bg-sunken` with air around it instead, the way an object sits on a table.
+   Fingerprint (Refero) reaches for a dark container here for the same reason and
+   solves it with contrast; this system has a warm sunken ground already and does
+   not need to spend a new colour.
+
+   `height: auto` and the intrinsic `width`/`height` on the tag, not an
+   `aspect-ratio`: the file has ONE ratio, it is 2:1 by construction, and the
+   browser reserves the right box from the attributes before the bytes arrive.
+   The hero slot needs a ratio because its box is decided by a grid row; this one
+   is decided by the picture. */
+.coach .cl-shot{ margin: var(--space-24) 0 0; padding: var(--space-16);
+  border-radius: var(--radius-16); background: var(--bg-sunken); }
+.coach .cl-shot img{ display: block; width: 100%; height: auto;
+  border-radius: var(--radius-12); }
+.coach .cl-shot figcaption{ margin: var(--space-12) var(--space-4) 0;
+  font-size: var(--fs-14); color: var(--text-secondary); line-height: var(--lh-airy); }
+@media (min-width: 860px) { .coach .cl-shot{ padding: var(--space-24); } }
 
 /* ---- Free / Pro comparison ----------------------------------------------
    A table drawn as a grid, so every row states its own columns and the cells
@@ -478,19 +608,61 @@
 }
 
 /* ---- the closing call ----------------------------------------------------
-   The only box on the page bordered in ink rather than in the hairline, and it
-   has no ground: the weight comes from the edge alone. That is what makes it the
-   page's one loud block without any colour being spent on it - design principle
-   4, calm and confident. */
-.coach .finalcta{ text-align: center; border: 1px solid var(--line-inverse); /* was 1.5px, step 7.62 */
-  border-radius: var(--radius-16); padding: 30px 22px; /* [?] neither 30 nor 22 has a rung */
+   IT WAS THE ONE BOX ON THE PAGE BORDERED IN INK, AND THAT WAS THE WHOLE OF IT.
+   The rule read «the weight comes from the edge alone... the page's one loud
+   block without any colour being spent on it - design principle 4, calm and
+   confident», and it was a good argument for a page that had no pictures. The
+   page has four now, and an empty outlined rectangle at the foot of it does not
+   read as restraint, it reads as the last thing nobody finished.
+
+   12.19 SPENDS NO NEW COLOUR EITHER. The band goes to `--bg-inverse` - the
+   charcoal this file already fills the step numerals' discs with, named in the
+   colour table at the foot as «`--dark` as a FILL» - so the page's one loud block
+   is now loud by GROUND rather than by edge. The ink border goes with it: an ink
+   line on an ink ground draws nothing.
+
+   THE RECIPE IS `.coachbn`'s, NOT A NEW ONE. `client-row.css` has carried a dark
+   band since stage 07 - `--bg-inverse`, `--radius-16`, `--space-24`, title in
+   `--text-oninverse`, caption in `--text-oninverse-muted` - and step 8.16 wrote
+   the sentence this step is the second half of: «`btn--oninverse` earns its name
+   when a SECOND dark surface asks for it». This is that second surface, and it
+   asks for nothing: `btn--accent` brings its own ground and its own white label,
+   so it does not care what it stands on. 8.16 measured the case that does -
+   `btn--outline` drew ink on ink, contrast 1.00 - and there is no outline here.
+   The finish stays unwritten for a third surface to earn.
+
+   THE FOUR `[?]` NUMBERS ARE SPENT, on the same terms as the hero's at 12.15:
+   the rule around them is being rewritten, and a number re-typed unchanged
+   inside a rewritten rule is a number nobody comes back to. **padding 30/22 ->
+   --space-32, margin 10/20 on the paragraph -> --space-12 / --space-24**, each
+   the nearest rung.
+
+   IT READS FROM THE LEFT NOW, and that is the one look decision here. Centred
+   was right when the block was a lone outlined box with nothing beside it; with
+   a figure standing to its right, centred text leaves a ragged edge facing the
+   picture and a hole between them. Every other block on this page reads from the
+   left - the hero, the values, the steps, the caption - so this is the page
+   agreeing with itself rather than a new taste. The phone keeps one column and
+   the figure moves under the button, at half the width. */
+.coach .finalcta{ display: grid; grid-template-columns: 1fr; gap: var(--space-24);
+  align-items: center;
+  border-radius: var(--radius-16); background: var(--bg-inverse);
+  padding: var(--space-32);
   margin: var(--space-32) 0 var(--space-8); }
 .coach .finalcta h2{ font-size: var(--fs-24); /* grey 22 -> 24: 5.6, ties go UP - see the block at the top */
-  font-weight: var(--fw-black); color: var(--text-primary); }
-.coach .finalcta p{ font-size: var(--fs-14); color: var(--text-secondary);
-  margin: 10px auto 20px; /* [?] neither 10 nor 20 has a rung */
+  font-weight: var(--fw-black); color: var(--text-oninverse); }
+.coach .finalcta p{ font-size: var(--fs-14); color: var(--text-oninverse-muted);
+  margin: var(--space-12) 0 var(--space-24);
   max-width: 32.5rem; /* the reading measure of the closing paragraph, not spacing */
   line-height: var(--lh-airy); /* was 1.55, step 5.6 */ }
+/* the cut-out: `design/visuals/README.md` records that it is keyed from a green
+   screen, because the generator draws no transparency. It stands on the ink with
+   nothing behind it, which is the whole reason it was made as a cut-out rather
+   than as a photograph - a dark scene would have broken the recipe's one light. */
+.coach .finalcta .fc-art{ display: block; width: 100%; max-width: 12rem;
+  height: auto; margin-inline: auto; }
+@media (min-width: 620px) { .coach .finalcta{ grid-template-columns: minmax(0, 1fr) 15rem; }
+  .coach .finalcta .fc-art{ max-width: none; } }
 /* `.finalcta .btn{ padding: 13px 26px; font-size: 14px }` DELETED - the same
    hand-built 46px control as `.clh-cta .btn` above, two pixels wider, which is
    the tell: the same intention typed twice and landing on two different boxes.
@@ -564,6 +736,13 @@
    about the LINE and the instrument was measuring the BOX - wrong version 9,
    fixed before any of these rules was written, and `.qans` is 98.8 in truth. */
 .coach .clh-note{ max-width: var(--container-text); }   /* measured peak 102.1ch */
+/* 12.17, and the sweep found it the same hour the caption was written. A
+   `figcaption` is prose - it is in `UIV_PROSE` for that reason two files away -
+   and it inherits the full width of a full-bleed picture, which is the widest
+   box on this page. Measured peak **126ch at 677**, against the 68 the token
+   holds. The rule above it is the same rule; a new line of prose needs the same
+   cap the day it is written, and the instrument is what says the day. */
+.coach .cl-shot figcaption{ max-width: var(--container-text); }   /* measured peak 126ch */
 
 
 /* ---------- 12.2 · WHAT THE SCREEN STOPPED DECLARING FOR ITSELF -------------

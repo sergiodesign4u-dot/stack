@@ -201,55 +201,24 @@
   border: 1px solid var(--line-inverse); border-radius: var(--radius-pill);
   padding: var(--space-2) 9px; }   /* [?] 9px has no rung; the ladder is 8/12 */
 
-/* client tabs (tablist) - each carries a per-client subtotal */
-.coach .ctabs{
-  /* 10.6b: the same affordance the account rail got, for the same reason - the
-     scrollbar is suppressed on purpose and nothing said there was more. Measured
-     at 360: clientWidth 328, scrollWidth 347 - 19px hidden, too little to read as a carousel and enough to cut the last tab. The mask fades whichever edge still has content behind it. */
-  /* 12.10, raised by Codex at step 7 as «a literal colour in a component» and
-     WITHDRAWN on verification, with the reason written here so the next run does
-     not raise it a second time. In a mask, a colour is not ink - it is the ALPHA
-     channel. `#000` here means «fully opaque», `transparent` means «fully
-     cut», and neither end has a semantic role to read: `--text-primary` in that
-     position would mask by the LIGHTNESS of the ink colour and change what is
-     hidden every time the theme changes. The rule is «a component reads colour
-     through a role»; this is not colour. */
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--space-24)), transparent 100%);
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--space-24)), transparent 100%);
- display: flex; gap: var(--space-8); overflow-x: auto; scrollbar-width: none;
-  padding-bottom: var(--space-2); border-bottom: 1px solid var(--line-hair); }
-.coach .ctabs::-webkit-scrollbar{ display: none; }
-/* The tab sits 1px lower than its strip so that the chosen one's own bottom edge
-   can cover the strip's hairline: that is what makes a tab look attached to the
-   panel under it. The trick only works if the panel is directly under it, and on
-   this screen it is not - see `.cs-grid`. */
-/* `border-bottom: 0`, NOT `none`, and the difference drew the heaviest line on
-   the screen - step 7.97. `none` sets the STYLE and leaves the width at its
-   `medium` initial (3px) and the colour at `currentColor`; `.ctab.add` below
-   then says `border-style: dashed`, which resurrects both. Measured on «＋
-   Клієнт»: `border-bottom-width` 3px, style dashed, colour rgb(28,28,28) - a
-   3px black dashed rule under the least important control on the page, against
-   the 1px --line-strong every other edge of the same tile carries. A width of
-   0 cannot be revived by a later style, which is the whole fix; `.ctab.on`
-   still puts its own `1px solid var(--bg-page)` back, because that shorthand
-   sets the width again. */
-.coach .ctab{ flex: 0 0 auto; border: 1px solid var(--line-strong); border-bottom: 0;
-  border-radius: 10px 10px 0 0;    /* [?] 10px has no rung; the ladder is 4/8/12/16 */
-  background: var(--bg-surface);
-  padding: 10px 15px;              /* [?] neither 10 nor 15 has a rung; 8/12 and 12/16 */
-  display: flex; flex-direction: column; gap: var(--space-2);
-  min-width: 7.375rem;                /* a layout width: the narrowest tab that still
-                                      holds a name, a sum and a goal on three lines */
-  color: var(--text-primary); position: relative; top: 1px; }
-.coach .ctab .ctn{ font-size: var(--fs-14); font-weight: var(--fw-black); }
-.coach .ctab .cts{ font-size: var(--fs-14);       /* was 13px; step 5.6, «ties go UP (13 -> 14)» */
-  font-weight: var(--fw-black); color: var(--text-primary); }
-.coach .ctab .ctg{ font-size: var(--fs-12);       /* was 11px, same rule */
-  color: var(--text-secondary); font-weight: var(--fw-semibold); }
-.coach .ctab.add{ flex-direction: row; align-items: center; justify-content: center;
-  min-width: 0; background: var(--bg-page); border-style: dashed;
-  font-weight: var(--fw-black);
-  font-size: var(--fs-14); }               /* was 13px, same rule */
+/* ---------- .ctabs AND .ctab ARE DELETED - 12.13 ---------------------------
+   Eleven rules and every one of them had a host until this step: `.ctabs`,
+   `.ctabs::-webkit-scrollbar`, `.ctab`, its three spans, `.ctab.add`, `.ctab.on`
+   and its two grid placements. All eight session screens carried the strip; none
+   does now. `tools/dead-sel.mjs` is what would have said so, and the rules are
+   removed rather than left for it to find.
+
+   WHAT WENT WITH THEM, so it is not lost:
+     - the edge-fade mask (10.6b) - the same affordance `.acc-links` and `.led-wrap`
+       carry, and the reasoning about a mask's colour being ALPHA and not ink is
+       still written on both of those;
+     - `border-bottom: 0` and not `none` (7.97) - the trap where `none` leaves the
+       width at its 3px initial and a later `border-style: dashed` resurrects it.
+       That paragraph moved to `.cb-add`, which is the dashed control that replaced
+       `.ctab.add` and could fall into exactly the same hole;
+     - four `[?]` numbers with no rung - a 10px radius, 10/15 of padding, and a
+       9px gap. They die with the rules rather than being corrected, which is what
+       this repository means by «a number nobody maintains is removed». */
 
 /* two columns: active panel + sticky session summary */
 /* 940 IS A TWELFTH BREAKPOINT AND THE SET HAS ELEVEN. tokens.css lists them all
@@ -282,38 +251,163 @@
      Naming the rows makes row one hug the strip and row two take the remainder,
      which is what «the total sits under the list it totals» meant in the first
      place. Measured before: tabs ended at 495, the summary began at 591. */
-  .coach .cs-grid{ grid-template-columns: 20rem minmax(0, 1fr);
-    grid-template-rows: auto 1fr; align-items: start; }
-  .coach .cs-grid > .ctabs{ grid-column: 1; grid-row: 1; flex-direction: column;
-    overflow-x: visible; border-bottom: 0; padding-bottom: 0; }
-  /* the tab's 1px overhang is what glues it to a panel directly underneath; in a
-     rail there is no panel underneath, so the trick is switched off rather than
-     left to draw a stray line */
-  .coach .cs-grid > .ctabs .ctab{ margin-bottom: 0; border-bottom: 1px solid var(--line-strong); }
-  .coach .cs-grid > .cs-summ{ grid-column: 1; grid-row: 2; }
-  .coach .cs-grid > .cs-panel{ grid-column: 2; grid-row: 1 / span 2; }
+  /* 12.13: the four placements that stood here went with the strip and the panel.
+     The one rule the composition still needs is below, on `.cs-grid:has(>
+     .cs-clients)` - and it is written with `:has()` rather than here because the
+     `.cs-grid` in this query is now the only shape there is, so a bare rule and a
+     scoped one would say the same thing twice. */
+  .coach .cs-grid{ align-items: start; }
 }
 
-/* THE PANEL IS DRAWN AS THE BODY OF THE TAB STRIP AND IT DOES NOT TOUCH IT.
-   `border-top: none` plus a radius that is square on top is the shape of a thing
-   hanging off the tabs above it - but `.cs-grid` puts 18px of margin between the
-   two, so what renders is a box open along its whole top edge, 18px below the
-   strip it belongs to. Reported at 7.95, not fixed: closing the gap and removing
-   the radius are two different answers and both are looks.
-   `border-top: 0`, not `none`, for the reason written on `.ctab` above: `none`
-   leaves the width at its 3px initial and any later `border-style` brings the
-   edge back at full weight. Nothing sets one on this element today, so this is
-   the same trap closed before it fires rather than a defect - the rendering is
-   identical, measured. */
-.coach .cs-panel{ border: 1px solid var(--line-hair); border-top: 0;
-  border-radius: 0 0 var(--radius-12) var(--radius-12); padding: var(--space-16);
-  min-width: 0; }
+/* ============================================================================
+   12.13 - THE RAIL IS REPLACED BY A COLUMN OF BASKETS, AND THE PARAGRAPH ABOVE
+   IS WRONG ABOUT ITS OWN SCREEN. It reads «THE TOTAL SITS UNDER THE CLIENTS
+   BECAUSE IT SUMS THEM», and the reasoning is sound - a list and its total are
+   one thing. What it never asked is how TALL that list gets. The owner did, in
+   one sentence: «если будет клиентов 20 то оно будет двигать чекаут».
+
+   MEASURED, by cloning the row the screen already draws until there were twenty
+   of them - no invented markup, no guess about what a twentieth client looks
+   like. At 1280 in a 900 viewport:
+
+       2 clients    rail 240px    the summary starts at   515   document 1677
+       20 clients   rail 2004px   the summary starts at  2279   document 3288
+
+   **The session total lands 2.5 screens below the fold, and `position: sticky`
+   cannot save it**: a sticky box pins only after the scroll has reached it, so
+   the coach passes 1479px of client tabs before the figure they came for exists
+   on screen at all. Stage 10 step 5 measured this composition at two clients and
+   two clients only, which is the shape of the mistake rather than its size.
+
+   THE NEW COMPOSITION IS THE OWNER'S, and it answers the same job better than
+   the rail did. Each client is a BLOCK in the main column, open one at a time;
+   the session summary takes the right column and is sticky there, where nothing
+   above it can grow. Twenty clients make twenty closed headers of ~64px, and the
+   total never moves.
+
+   ONE OPEN AT A TIME IS NOT A PREFERENCE. «Швидке додавання» ends in a button
+   that says «Додати клієнту», and with two bodies open that button has two
+   possible addressees. Either the quick-add moves inside every open block - a
+   different component, and the page grows by the number of open clients - or the
+   screen guarantees exactly one target. It guarantees one.
+
+   ONE SHAPE AT EVERY WIDTH. The horizontal tab scroller below 860 is gone rather
+   than kept as the phone's version: an accordion is the phone shape anyway, and
+   the summary already has its own carrier down there - the sticky `.cs-bar`. A
+   responsive branch disappears, which is the cheapest kind of repair this stage
+   knows.
+   ========================================================================== */
+.coach .cs-clients{ display: grid; gap: var(--space-12); align-content: start; min-width: 0; }
+/* THE FLOOR GOES ON THE CHILDREN TOO, and the sweep is what asked for it. A grid
+   item's automatic minimum size is its CONTENT, not zero, so `min-width: 0` on the
+   column says nothing about what stands in it. `.cs-panel` used to carry its own
+   and took the answer with it when it was deleted: at 320 `coach-session-empty`
+   came back with 11px of sideways scroll off the bare `<section>` that replaced it.
+   Below the 360 floor, so the sweep printed it rather than failing - which is
+   exactly the band this line exists to keep honest. */
+.coach .cs-clients > *{ min-width: 0; }
+
+/* the block: closed it is a row, open it is the whole basket */
+.coach .cbasket{ border: 1px solid var(--line-hair); border-radius: var(--radius-12);
+  background: var(--bg-page); min-width: 0; }
+/* THE OPEN BLOCK TAKES THE STRONG EDGE, NOT THE ACCENT. `.ctab.on` used to wear
+   `--line-action` because it was one of a row of destinations and the accent said
+   which one you were on. Here the open block says that by BEING open - its body is
+   the only body on the screen - so the edge only has to separate it from the
+   closed ones. Signal Orange is this product's one action colour and an open
+   accordion is not an action. */
+.coach .cbasket.open{ border-color: var(--line-strong); }
+
+.coach .cb-hd{ display: grid; width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto var(--size-24);
+  grid-template-areas: "nm sum ch" "meta sum ch";
+  align-items: center; gap: 0 var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  background: none; border: 0; text-align: start; cursor: pointer;
+  border-radius: var(--radius-12); }
+.coach .cbasket.open .cb-hd{ border-radius: var(--radius-12) var(--radius-12) 0 0; }
+.coach .cb-hd:hover{ background: var(--bg-sunken); }
+.coach .cb-nm{ grid-area: nm; font-size: var(--fs-16); font-weight: var(--fw-black);
+  color: var(--text-primary); overflow-wrap: anywhere; }
+.coach .cb-meta{ grid-area: meta; font-size: var(--fs-12); color: var(--text-secondary);
+  font-weight: var(--fw-semibold); }
+.coach .cb-sum{ grid-area: sum; font-size: var(--fs-18); font-weight: var(--fw-black);
+  color: var(--text-primary); white-space: nowrap; }
+/* the figure of a client who has chosen nothing yet is not a figure - the same
+   role `.cs-cli.zero` and `.cprice.pend` take for a number that is not final */
+.coach .cb-sum.zero{ color: var(--text-muted); }
+/* THE CARET IS `.chev`, AND THIS FILE DECLARES NOTHING ABOUT IT EXCEPT WHERE IT
+   STANDS. `icon.css` owns the box and the transition; `faq-page.css`,
+   `trust-strip.css` and `order-row.css` each rotate it when their own thing
+   opens, and this is the fourth. The first writing of this block invented a
+   `.uiv-ic` with its own `transition: transform` - a fifth edition of a rule the
+   system already had in one place.
+   THE LETTER IS `▾` IN THE MARKUP, which is how the product writes a caret
+   everywhere: `uivTrailMark` in `marks.js` swaps the letter for the drawing and
+   KEEPS the box, and its own comment names this exact case - «`.chev` is rotated
+   when its row opens, and replacing the element would have taken the rotation
+   with it». `data-glyph` was the first attempt and it is a STAND convention:
+   `menu.js` says so in as many words, and on a product screen it renders an empty
+   span, which is what the first screenshot showed. */
+.coach .cb-hd .chev{ grid-area: ch; color: var(--text-muted); }
+.coach .cbasket.open .cb-hd .chev{ transform: rotate(180deg); }
+
+.coach .cb-bd{ padding: 0 var(--space-16) var(--space-16);
+  border-top: 1px solid var(--line-hair); padding-top: var(--space-16); }
+
+/* ADD IS NOT «NEW». The old label read «＋ Клієнт» and the destination has always
+   been `coach-session-addclient` - a picker over the clients you already have -
+   while `coach-session-newclient` is the other thing entirely. The row said the
+   destination's name wrong, and the owner named it: «это ж не додавання нового
+   клиента, це більше додати у сесію клієнта». The wording moved in
+   `voice/docs/microcopy.md`, which owns it. The dashed edge is `empty-state.css`'s
+   idea - «the thing that is not here yet» - and it was `.ctab.add`'s before this
+   step.
+
+   `border: 1px dashed`, WRITTEN AS ONE SHORTHAND, and that is the trap `.ctab.add`
+   fell into at 7.97 arriving in the file that replaces it. There the edge was set
+   in two places: `border-bottom: none` on the base rule and `border-style: dashed`
+   on the modifier. `none` sets the STYLE and leaves the width at its `medium`
+   initial - 3px - and the colour at `currentColor`, so the dashed style
+   resurrected both: a 3px black dashed rule under the least important control on
+   the page, measured, against the 1px `--line-strong` every other edge carried.
+   One shorthand on one rule cannot do that. */
+.coach .cb-add{ display: flex; align-items: center; justify-content: center;
+  gap: var(--space-8); min-height: var(--size-52);
+  border: 1px dashed var(--line-strong); border-radius: var(--radius-12);
+  font-size: var(--fs-14); font-weight: var(--fw-bold); color: var(--text-primary);
+  transition: border-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard); }
+.coach .cb-add:hover{ border-color: var(--line-action); color: var(--text-action); }
+
+@media (min-width: 860px){
+  /* THE SUMMARY MOVES TO THE RIGHT AND NOTHING ABOVE IT CAN GROW. That is the
+     whole repair: the column it stands in holds one thing. */
+  .coach .cs-grid:has(> .cs-clients){ grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-rows: auto; }
+  .coach .cs-grid > .cs-clients{ grid-column: 1; }
+  .coach .cs-grid:has(> .cs-clients) > .cs-summ{ grid-column: 2; grid-row: 1; }
+}
+
+/* ---------- .cs-panel IS DELETED - 12.13 ------------------------------------
+   Its whole shape was «the body of the tab strip»: `border-top: 0` and a square
+   top edge, so it hung off the strip above it. 7.95 had already reported that it
+   did not actually touch that strip - `.cs-grid` put 18px between them, so what
+   rendered was a box open along its whole top edge, 18px below the thing it
+   belonged to. The strip is gone, and a box drawn as the body of a missing thing
+   goes with it. The work area is `.cb-bd` inside its own client's block now, and
+   `coach-session-empty` puts its `.emptybox` straight into the column, because
+   that component has a complete box of its own and never needed a wrapper. */
 .coach .cs-client{ display: flex; align-items: center; justify-content: space-between;
   gap: var(--space-12); flex-wrap: wrap;
   margin-bottom: 6px; }            /* [?] 6px has no rung; the ladder is 4/8 */
-.coach .cc-name{ font-size: var(--fs-16); font-weight: var(--fw-black); color: var(--text-primary); }
-.coach .cc-name .cc-goal{ font-size: var(--fs-14);  /* was 13px, same rule */
-  font-weight: var(--fw-semibold); color: var(--text-secondary); }
+/* `.cc-name` AND `.cc-goal` ARE DELETED - 12.13, and they went with the shape that
+   needed them. They drew «Андрій · ціль: Набір маси» at the top of the active
+   panel, which is the one place a tab strip could not say who you were looking at.
+   The block header says it now - `.cb-nm` and `.cb-meta`, in the row you clicked -
+   so repeating it four pixels below would be the same string twice on one screen.
+   `.cs-client` survives: it is the flex row that holds a heading and its action,
+   and it now carries «Товари для клієнта Андрій» plus «Повторити замовлення». */
 /* AN ACTION WRITTEN AS WORDS WAS DRAWN THREE WAYS INSIDE ONE PANEL - step 7.97,
    and `.cc-repeat` DELETED, all four declarations. Measured at 390 before:
 
@@ -625,8 +719,17 @@
    scrolls under the header instead of stopping below it. Reported, not moved:
    the number answers to the header's height, and that is measured in a browser
    on a coloured screen this flow does not have yet. */
+/* 12.13 - THE DEBT ABOVE IS PAID, and the note that recorded it was right about
+   everything except that it could not be measured yet. `--shell-header-h` and
+   `--shell-top-live` have been published by `uivStickyHeader()` since 12.10, and
+   `base.css` and `chip.css` both read that relation; this is the third reader.
+   The 16 survives as the gap between the header's edge and this column, not as
+   the whole distance. Measured on the coloured screen the note said did not
+   exist: the header ends at 77 at 1280 and at 113 at 390, so the old 16 put this
+   column 61 and 97 pixels underneath it. */
 @media (min-width: 860px){
-  .coach .cs-summ{ position: sticky; top: var(--space-16); }
+  .coach .cs-summ{ position: sticky;
+    top: calc(var(--shell-top-live, 0px) + var(--shell-header-h, 57px) + var(--space-16)); }
 }
 .coach .cs-summ-h{ font-size: var(--fs-16);       /* was 15px; step 5.6, «ties go UP (15 -> 16)» */
   font-weight: var(--fw-black); color: var(--text-primary);
@@ -731,8 +834,6 @@
    uses, `.chip.on`, `.co-opt.on`, the mega menu's top edge. The white ground and
    the white bottom edge stay what they are - the bottom edge is not a colour, it
    is the 1px that covers the strip's hairline and joins the tab to its panel. */
-.coach .ctab.on{ background: var(--bg-page); border-color: var(--line-action);
-  border-bottom: 1px solid var(--bg-page); }
 
 /* THE «гурт» MARK IS DELETED FROM THIS FILE - step 7.97, and the handover this
    note itself wrote down is the reason.

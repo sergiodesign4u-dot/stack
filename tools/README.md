@@ -24,6 +24,8 @@ node tools/links.mjs [--write]           every href AND src, and whether it goes
 node tools/paths.mjs                     every path an md NAMES, and whether it still exists
 node tools/theme.mjs [--source]          the dark theme as a stress test
 node tools/roles.mjs [name...]           does the stand still describe the file
+                                         (+ 12.21: names every `var()` that is NOT in tokens.css -
+                                          runtime channel or another sheet's - and fails on one nobody writes)
 node tools/idle.mjs [name...]            what each stand page is not showing, sorted
 node tools/inventory.mjs [--screens]     is the published count still true
 node tools/grey-vars.mjs [--write]       private blocks learn the system's names
@@ -55,6 +57,7 @@ node tools/map.mjs [--write] [--token --x]   screen -> zone -> component -> toke
 node tools/headings.mjs [pages...]       one reachable h1 per screen, and a ladder with no missing rung
 node tools/clone-test.mjs [--keep]      clone HEAD to a temp dir and open it from file://, no server
 node tools/nav.mjs [pages...]            do the THREE panels know where they are AND hold your place
+node tools/page-index.mjs [--census]     the in-page index: is exactly one entry current, and does a jump land in the open
 ```
 
 `accept`, `states`, `css-comments`, `vars`, `links`, `theme`, `roles`, `bp`,
@@ -1999,6 +2002,23 @@ raw trolley where `cart-drawer.css` expects the mascot - five screens carry a ca
 called the pass. Invisible in a screenshot, invisible in the source.
 
 
+### The third exception, and the eighth arrival of the region shape - 26.08.2026
+
+Owner, with a screenshot of `content-returns`: «на сторінці повернення є емодзі». **This instrument
+was already red and nobody had run it**: 11 marks the map knew were still letters on 8 content
+screens, and 19 pictographs had no row at all on 11 - the exact screens a comment in `design/_nav.js`
+had listed as open the day before.
+
+The repair was not another region. `design/_nav.js` now declares `UIV_EMOJI_SCOPED` - the SIGNS, the
+characters that are typography as well as marks - and sweeps every other key off the whole `<body>`.
+**Section 1 went 11 -> 0 and section 2 went 19 -> 0 over 345 pages.**
+
+The one remainder became this instrument's third declared exception: **a scoped sign inside angle
+quotes, where the prose NAMES a control** (`content-faq` quotes the repeat button). Restricted to
+keys the product itself declares scoped, so a PICTOGRAPH inside quotes still fails - nothing about a
+quote makes an emoji prose. Counted like the other two, so an exception that stops covering anything
+says so out loud.
+
 ## `steps.mjs` - the seven eighths of a screen that stand behind a click
 
     node tools/steps.mjs              every screen with a step machine
@@ -2422,3 +2442,92 @@ corpus entirely; and a link that steps between two DIFFERENT panels - «Розк
 from the roadmap, and two panels keep two keys, so there is no offset to carry. That last one was
 itself a wrong version: reading the roadmap's box on a page that has the product's reported «панель
 немає» as though the panel had failed.
+
+
+## `page-index.mjs` - which section am I in, asked at a scroll position that is not zero
+
+    node tools/page-index.mjs               every product screen
+    node tools/page-index.mjs --census      what each page carries, page by page
+
+**Why it exists.** The owner asked why the table of contents on `content-delivery` is a box at the
+top of the page. The answer was that no instrument and no audit row had ever been about it: the box
+came from the grey layer at stage 04, the rollout renders the grey, and stage 10's width table asked
+what the BODY does with width. The repair puts a sticky rail beside the prose at 860 and one pass -
+`design/system/page-index.js` - marks the section under the reading line. That mark exists in no
+source file: nothing in any html says `aria-current`, nothing in any stylesheet says which entry gets
+the bar. It can only be asked of a live document, scrolled.
+
+**Three questions, and the second is the one that pays.**
+
+| | |
+|---|---|
+| MEMBERSHIP | every page WITH an index: exactly one entry current at every sampled position, and it is the entry whose section the reading line stands in |
+| EXISTENCE | every page with three or more anchored sections in `main` and NO index at all |
+| LANDING | click an entry and the heading must be visible afterwards |
+
+The floor of three is measured, not chosen: delivery 5 sections, returns 4, legal 3, about 3,
+guarantee 1, contacts 0. It separates the four that owe an index from the two that do not.
+
+### What the first full walk found, and none of it was the thing it was written for
+
+- **`content-about`** carried three headings with ids since the grey layer and nothing pointing at
+  them. EXISTENCE named it. It now has an index.
+- **`content-faq`** carried six section links in a `<div aria-label="Розділи">`. `aria-label` on a
+  bare div names nothing, no assistive technology reads it as navigation, and the finder could not
+  see it either - which is how it surfaced. It is a `<nav>` now.
+- **`.pdp-tabs` on four product screens** opened with `<a class="on" href="#pro">` and kept that mark
+  all the way down a 5600px page. The current tab was a literal.
+- **Every tab on those pages parked its own heading behind the shelf that took you there.**
+  `scroll-padding-top` knew about the header and not about the second pinned strip standing under it:
+  the padding cleared 137px while the shelf's bottom edge sat at 171.
+- **`kit/demo/pdp-tabs`** pointed six in-page links at sections that frame does not have.
+
+### Four wrong versions, and one of them came back GREEN
+
+1. **Sampled only `scrollY = 0`.** Every page green, and it had to be: at the top of a document the
+   first entry is current by construction whatever the pass computes.
+2. **Asked only the pages that HAVE an index.** The whole membership half was green while
+   `content-about` sat there with no index - the case the work started from.
+3. **Measured the header to decide whether a jump landed in the open.** Passed the product page,
+   where the shelf hides the heading. The second draft took every pinned box within 8px of the top -
+   and the shelf sits at 113, so it was invisible again. **A threshold that has to be guessed is the
+   sign the question is wrong**: the question is whether anything is painted over the landing point,
+   and `elementFromPoint` answers it with no threshold at all.
+4. **`atFoot` in the pass itself.** The clamp read «at the bottom of the document, force the last
+   entry», defending a final section shorter than the closing viewport. Deleted as an experiment and
+   the run stayed GREEN - no carrier in this product has such a tail, because every one of them ends
+   with a related-links row and a footer. It was removed rather than kept as a comfort, and the
+   `foot` row of this check is what will ask for it back by name.
+
+### What is out, and it is named by MECHANISM
+
+The first draft skipped `design/kit/*` and `design/concept/*` by path, which is a guess dressed as a
+rule - `design/overview.html` sits in neither and failed on the same thing. A page whose sections are
+already listed by a REGISTRY sidebar (`.nav-roadmap`, `#kitnav`, anything inside `#sidebar`) has an
+index built elsewhere and is out of both halves. The count of exempt pages is printed on every run,
+so the exemption cannot quietly grow to cover a product screen.
+
+## `crop.mjs`, the fourth cause of a blank crop - 12.19
+
+Three causes were already recorded in the file: the clip read in page coordinates rather than viewport
+ones, a clip outside the current viewport, and the census FREEZE holding a fading page at frame zero.
+The fourth is **a lazily-loaded picture**, and it is the quietest of the four because the element is
+entirely correct: in the DOM, in the layout, at the right size, in the right place.
+
+`loading="lazy"` starts its fetch when the element nears the viewport - which is the `scrollIntoView`
+this tool performs, i.e. AFTER `visit()` has declared the network idle and handed control back. The
+60ms settle that follows is for a layout, not for a fetch, so `captureBeyondViewport` photographs the
+right-sized hole. Measured on `coach-landing .finalcta`: rect 240 x 240, `naturalWidth: 0`,
+`complete: false`, and a plain dark rectangle where the mascot stands. **Nothing in the output says
+so** - the file is written and the dimensions printed, so the crop reads as a design decision.
+
+**The wrong version was a longer sleep.** 300ms fixed that one crop on this machine and answers
+nothing about a slower one: a wait that has to be guessed is the sign the question is wrong. The
+question is «is every picture in this document loaded», and `img.complete` plus the `load` event
+answers it with no threshold. The 3s race is a floor under a file that 404s rather than the mechanism,
+and `error` resolves the same promise, so a broken image costs one listener rather than three seconds.
+
+**What would turn it red again:** a picture painted by css (`background-image`) rather than by an
+`<img>` - `document.images` cannot see one, and the trust banners on `coach-landing` and the home page
+are exactly that. They are not lazy, so nothing is wrong today; a lazily-painted css background would
+reopen this hole under a different name.

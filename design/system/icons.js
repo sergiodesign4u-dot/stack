@@ -135,6 +135,34 @@ var UIV_P = {
   trending:'<path d="M4 16l5-5 3.5 3.5L20 7"/><path d="M15 7h5v5"/>',
   pulse:'<path d="M3.5 12h4l2-5 3 10 2.5-5H21"/>',
   /* footer trust strip */
+  /* SIX DRAWINGS FOR THE CONTENT PAGES, 26.08.2026, owner's call after «на
+     сторінці повернення є емодзі». These six meanings had NO glyph in the set at
+     all, so the pages typed an emoji and the machine's own font drew it. Each is
+     built from a neighbour's geometry rather than from scratch, the way `users`
+     was built out of `user`:
+
+       calendar  `mail`s box, portrait instead of landscape, plus the two hangers
+                 that are the whole difference between a calendar and a card
+       tools     one wrench, jaw open at the top right. A crossed pair reads as
+                 noise at 24; a single tool reads at a glance
+       handshake the hardest of the six and the one with the least room: two
+                 forearms in from the edges and a grip where they meet. Three
+                 paths, symmetric, because a hand with fingers turns to mud here
+       phone     the receiver, one closed contour - `chat` already owns the
+                 speech bubble, so the phone must be the handset and not a second
+                 bubble with a tail
+       map       the folded sheet with two creases. Deliberately NOT `pin`: a map
+                 is the sheet, a pin is a point on it, and `content-contacts`
+                 shows both in the same block
+       mobile    narrow and portrait, with a speaker slot and a home bar, so it
+                 cannot be read as `locker` (16.4 wide, two dividers) or as
+                 `card` (landscape) */
+  calendar:'<rect x="3.4" y="5.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 10.4h17.2"/><path d="M8.4 3.4v4"/><path d="M15.6 3.4v4"/>',
+  tools:'<path d="M16.9 4.6a4.6 4.6 0 0 0-5.5 6.1L4.7 17.4a2 2 0 0 0 2.8 2.8l6.7-6.7a4.6 4.6 0 0 0 6.1-5.5l-2.7 2.7-2.5-.7-.7-2.5z"/>',
+  handshake:'<path d="M3.4 13.2 6.9 9.7l3.1 3.1"/><path d="M20.6 13.2 17.1 9.7l-3.1 3.1"/><path d="M10 12.8l2 2a1.8 1.8 0 0 0 2.6 0l1.3-1.3"/>',
+  phone:'<path d="M7.9 4.2 5.2 5.6a2 2 0 0 0-1 2.3c1.2 5.3 6.6 10.7 11.9 11.9a2 2 0 0 0 2.3-1l1.4-2.7-4.2-2.3-2.1 2.1a13 13 0 0 1-5.1-5.1l2.1-2.1z"/>',
+  map:'<path d="M9 5.2 3.4 7.4v11.4L9 16.6l6 2.2 5.6-2.2V5.2L15 7.4z"/><path d="M9 5.2v11.4"/><path d="M15 7.4v11.4"/>',
+  mobile:'<rect x="6.8" y="3.4" width="10.4" height="17.2" rx="2.4"/><path d="M10.4 6.2h3.2"/><path d="M10.6 17.9h2.8"/>',
   truck:'<path d="M3 6.5h11v8.5H3z"/><path d="M14 9h3.6l2.9 3v3H14"/><circle cx="7" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/>',
   card:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><path d="M6 14.5h4"/>',
   /* «Поштомат Нової Пошти» - step 8.1. The address dialog offers three ways to

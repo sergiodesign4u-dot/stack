@@ -335,10 +335,36 @@ function uivSignMark(root){
    it. `UIV_EMOJI` had a `›` row and no `‹` - the pager needed one direction and
    nobody needed the other - so the catalogue overlay's own way back was the one
    place neither route reached. The row is added there, beside its mirror. */
+/* FIVE ROWS ADDED AT 12.16, and the reason they go HERE rather than into a new
+   scoped call inside `uivChrome()` is the shape of that function. `uivChrome`
+   is a hand-written list of addresses - six element ids, then `.ltool .ctrl`,
+   `.mtoolbar .mc`, `.pages`, `.oosbtn`, `.coachbox .cbh`, `.q-opt .ic` - and its
+   own comment counts what such a list costs: «seventeen marks that this map
+   KNOWS are still letters on EIGHT product screens». Adding a seventh address
+   would buy the coach landing its icons and buy the next screen nothing. A ROW
+   IN A MAP is reached by mechanism: `uivLeadMark` walks every leaf of the
+   document, so the row works wherever the character is typed next.
+
+   ALL FIVE ARE ALREADY IN `UIV_EMOJI`, so the DRAWING was decided long ago and
+   nothing new is invented here - this map only says «and it counts as a mark
+   that OPENS a label». The header above explains why the two maps are separate
+   and the argument holds for these five too, in the other direction: `→` could
+   not go in `UIV_EMOJI` because a sentence uses that character. A wallet, a
+   pair of people, a stopwatch, a truck and a shield are not characters a
+   sentence uses, and the `^` anchor plus «whitespace then a letter» guards them
+   anyway.
+
+   ASKED BOTH WAYS BEFORE WRITING IT: grep over `design/` for all five, in
+   `.html` and in `.js` - **0 occurrences each**. So no leaf in the product
+   changes behaviour today, and the only five that will are the ones written on
+   `coach-landing` in the same step. An addition stales its neighbours exactly as
+   a repair does; this one was measured to stale none. */
 var UIV_LEAD_MARK = { '＋':'plus', '🗑️':'trash', '🗑':'trash', '↻':'refresh',
                       '📍':'pin', '🎯':'target', '👤':'user', '✓':'check',
                       '🔎':'search', '🔍':'search', '🔔':'bell', '⚠️':'alert', '⚠':'alert',
-                      '←':'arrowLeft', '‹':'caretLeft' };
+                      '←':'arrowLeft', '‹':'caretLeft',
+                      '💰':'coin', '👥':'users', '⏱️':'clock', '⏱':'clock',
+                      '🚚':'truck', '🛡️':'shield', '🛡':'shield' };
 var UIV_LEAD_RE = new RegExp('^(\\s*)(' + Object.keys(UIV_LEAD_MARK)
   .sort(function(a, b){ return b.length - a.length; })   /* 🗑️ before 🗑, or FE0F is left behind */
   .join('|') + ')\\s+\\p{L}', 'u');

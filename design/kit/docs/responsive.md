@@ -86,11 +86,11 @@ Corpus: all 141 screens of `wireframes/`, read together with `research/docs/jtbd
 |---|---:|
 | THE SAME | 62 |
 | WIDER, grid | 24 |
-| WIDER, air | 16 |
-| NEW BEHAVIOUR | 39 |
+| WIDER, air | 13 |
+| NEW BEHAVIOUR | 42 |
 
-**39 is far past the three or four the method expects, and here is the honest reading.** 39 is a
-count of SCREENS. The count of BEHAVIOURS is **eight**, and after step 5 all eight stand in the code:
+**42 is far past the three or four the method expects, and here is the honest reading.** 42 is a
+count of SCREENS. The count of BEHAVIOURS is **nine**, and all nine stand in the code:
 
 1. the shell changes the carrier of its top-level navigation at 860 (4 screens)
 2. the catalogue rail opens from the home screen (1)
@@ -100,8 +100,19 @@ count of SCREENS. The count of BEHAVIOURS is **eight**, and after step 5 all eig
 6. the cart is a panel instead of a drawer at 620 (3)
 7. checkout puts form and summary side by side (3)
 8. **split view for the coach flow - built at step 5 (11 screens)**
+9. **the in-page index becomes a sticky rail at 860 - added at 12.11 (3 screens)**
 
-Only the eighth was new work, and its source is not a preference: the product's main job says
+**The ninth arrived after this stage closed, and the way it arrived is the entry.** The owner asked
+why the table of contents on `content-delivery` sits as a box at the top of the page instead of
+beside the text, and the answer was that no row of THIS table had ever been about it: the audit asked
+what the BODY does with width, and the furniture around the body was not a question it could hold.
+Three screens changed category as a result, which is why the counts above moved. The instrument under
+it is `tools/page-index.mjs`, and it asks the width question the audit could not: 686px of prose in a
+1064px frame leaves 362px empty on the right at 1280, and the index was on screen for the first fifth
+of a 2683px document. Recorded here rather than in the log of a step, because the audit table is the
+thing that was incomplete.
+
+Only the eighth was new work at the time, and its source is not a preference: the product's main job says
 literally «build a complete order for each client **in one session**», and on a phone the coach walks
 back and forth between the client list and that client's basket.
 
@@ -187,6 +198,7 @@ WIDER. Measured, not asserted: `.cs-grid` resolves `328px` at 360 and `320px 692
 | `coach-home-free` | looks over the coach cabinet | WIDER · grid | fluid (auto-fit) + container | – |
 | `coach-home-loading` | looks over the coach cabinet | WIDER · grid | fluid (auto-fit) + container | – |
 | `coach-landing` | reads the wholesale landing page | WIDER · grid | fluid + container | – |
+| `coach-landing-old` | reads the archived edition of that page | WIDER · grid | fluid + container | frozen 03.09.2026, not maintained |
 | `coach-order` | reads one coach order, client by client | WIDER · grid | fluid + container | – |
 | `coach-order-error` | reads an error and retries | THE SAME | container | – |
 | `coach-order-loading` | reads one coach order, client by client | WIDER · grid | fluid + container | – |
@@ -194,14 +206,14 @@ WIDER. Measured, not asserted: `.cs-grid` resolves `328px` at 360 and `320px 692
 | `coach-orders-empty` | sees an empty state and the one way out of it | THE SAME | container | – |
 | `coach-orders-error` | reads an error and retries | THE SAME | container | – |
 | `coach-orders-loading` | goes through the list of orders | WIDER · grid | fluid | – |
-| `coach-session` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, split view clients + that client basket | MAIN JOB, literally: build a complete order for each client in one session |
-| `coach-session-addclient` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, split view clients + that client basket | MAIN JOB, literally: build a complete order for each client in one session |
-| `coach-session-addempty` | sees an empty state and the one way out of it | NEW BEHAVIOUR · in the code | point 860, split view clients + that client basket | – |
-| `coach-session-empty` | sees an empty state and the one way out of it | NEW BEHAVIOUR · in the code | point 860, split view clients + that client basket | – |
-| `coach-session-loading` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, split view clients + that client basket | MAIN JOB, literally: build a complete order for each client in one session |
-| `coach-session-newclient` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, split view clients + that client basket | MAIN JOB, literally: build a complete order for each client in one session |
-| `coach-session-oos` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, split view clients + that client basket | MAIN JOB, literally: build a complete order for each client in one session |
-| `coach-session-priceblock` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, split view clients + that client basket | MAIN JOB, literally: build a complete order for each client in one session |
+| `coach-session` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, clients as blocks + the session total in its own column | MAIN JOB, literally: build a complete order for each client in one session. **12.13: the split view here was measured at TWO clients only.** At twenty the client rail was 2004px tall and pushed the total to y=2279 - 2.5 screens below the fold, where `position: sticky` cannot reach it. All eight states now carry the column of blocks; at 2 and at 20 clients the total starts at 255 |
+| `coach-session-addclient` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, clients as blocks + the session total in its own column | MAIN JOB, literally: build a complete order for each client in one session |
+| `coach-session-addempty` | sees an empty state and the one way out of it | NEW BEHAVIOUR · in the code | point 860, clients as blocks + the session total in its own column | – |
+| `coach-session-empty` | sees an empty state and the one way out of it | NEW BEHAVIOUR · in the code | point 860, clients as blocks + the session total in its own column | – |
+| `coach-session-loading` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, clients as blocks + the session total in its own column | MAIN JOB, literally: build a complete order for each client in one session |
+| `coach-session-newclient` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, clients as blocks + the session total in its own column | MAIN JOB, literally: build a complete order for each client in one session |
+| `coach-session-oos` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, clients as blocks + the session total in its own column | MAIN JOB, literally: build a complete order for each client in one session |
+| `coach-session-priceblock` | builds orders for several clients in one session | NEW BEHAVIOUR · in the code | point 860, clients as blocks + the session total in its own column | MAIN JOB, literally: build a complete order for each client in one session |
 | `coach-tariff` | compares the two tiers side by side | WIDER · grid | fluid (flex-wrap) | – |
 | `coach-tariff-cancel` | confirms cancelling the tier in a dialog | THE SAME | container | – |
 | `coach-tariff-free` | compares the two tiers side by side | WIDER · grid | fluid (flex-wrap) | – |
@@ -211,11 +223,11 @@ WIDER. Measured, not asserted: `.cs-grid` resolves `328px` at 360 and `320px 692
 | `coach-verify-loading` | applies for wholesale access, waits, reads the answer | THE SAME | container | – |
 | `coach-verify-tier` | applies for wholesale access, waits, reads the answer | THE SAME | container | – |
 | `coach-wishlist` | goes through the coach wishlist | WIDER · grid | fluid (auto-fit) | – |
-| `content-about` | reads continuous prose | WIDER · air | container + line measure in ch | – |
+| `content-about` | reads continuous prose | NEW BEHAVIOUR · in the code | point 860 (the index becomes a sticky rail) + container + line measure in ch | Job 4, the trust job: a service page answers a doubt, and the answer is one named section. The index used to leave the screen after the first fifth of the page |
 | `content-article` | reads continuous prose | WIDER · air | container + line measure in ch | – |
 | `content-blog` | reads continuous prose | WIDER · air | container + line measure in ch | – |
 | `content-contacts` | reads continuous prose | WIDER · air | container + line measure in ch | – |
-| `content-delivery` | reads continuous prose | WIDER · air | container + line measure in ch | – |
+| `content-delivery` | reads continuous prose | NEW BEHAVIOUR · in the code | point 860 (the index becomes a sticky rail) + container + line measure in ch | Job 4, the trust job: a service page answers a doubt, and the answer is one named section. The index used to leave the screen after the first fifth of the page |
 | `content-faq` | reads continuous prose | WIDER · air | container + line measure in ch | – |
 | `content-guarantee` | reads continuous prose | WIDER · air | container + line measure in ch | – |
 | `content-legal` | reads continuous prose | WIDER · air | container + line measure in ch | – |
@@ -223,7 +235,7 @@ WIDER. Measured, not asserted: `.cs-grid` resolves `328px` at 360 and `320px 692
 | `content-loyalty-buyer` | reads continuous prose | WIDER · air | container + line measure in ch | – |
 | `content-newsletter` | reads that the subscription is confirmed | THE SAME | container | – |
 | `content-promo` | reads continuous prose | WIDER · air | container + line measure in ch | – |
-| `content-returns` | reads continuous prose | WIDER · air | container + line measure in ch | – |
+| `content-returns` | reads continuous prose | NEW BEHAVIOUR · in the code | point 860 (the index becomes a sticky rail) + container + line measure in ch | Job 4, the trust job: a service page answers a doubt, and the answer is one named section. The index used to leave the screen after the first fifth of the page |
 | `content-reviews` | reads continuous prose | WIDER · air | container + line measure in ch | – |
 | `goal` | filters the results | NEW BEHAVIOUR · in the code | point 860 (permanent filter rail against a sheet) + fluid grid | Job 3, narrowing to a safe set. Barrier: the filter takes two taps, not seven |
 | `goal-empty` | sees an empty state and the one way out of it | THE SAME | container | – |
@@ -367,7 +379,7 @@ question «must this box change with its place», and that is answered by readin
 | organism | Клієнти тренера | `coach-clients.css` | 10 | NEW BEHAVIOUR | `@media` 520, 640, 860 · fluid · container |
 | organism | Замовлення тренера | `coach-order.css` | 9 | NEW BEHAVIOUR | `@media` 620 · fluid · container |
 | organism | Кабінет тренера | `coach-cabinet.css` | 8 | NEW BEHAVIOUR | `@media` 520, 720 · fluid · container |
-| organism | Сесія замовлення | `coach-session.css` | 8 | NEW BEHAVIOUR | `@media` 479, 859, 939, 940 · fluid · container |
+| organism | Сесія замовлення | `coach-session.css` | 8 | NEW BEHAVIOUR | `@media` 479, 859, 860 · fluid · container. **The 939/940 pair was already folded to 860/859 at stage 10 step 5** - the row above was stale, not the code; `tools/bp.mjs` has been green on this file since. 12.13 changed the composition inside that point, not the point |
 | organism | Вкладки товару | `pdp-tabs.css` | 8 | NEW BEHAVIOUR | `@media` 860, 1180 · fluid |
 | organism | Перевірка тренера | `coach-verify.css` | 5 | THE SAME | `@media` 520, 760 · fluid · container |
 | organism | Шухляда кошика | `cart-drawer.css` | 5 | NEW BEHAVIOUR | `@media` 620 · fluid · container |
@@ -378,7 +390,8 @@ question «must this box change with its place», and that is answered by readin
 | organism | Картка тарифу | `plan-card.css` | 3 | WIDER | `@media` 640 |
 | organism | Модалка відгуку | `review-modal.css` | 3 | NEW BEHAVIOUR | container |
 | organism | Панель Pro | `upsell.css` | 2 | NEW BEHAVIOUR | fluid |
-| organism | Лендинг тренера | `coach-landing.css` | 1 | WIDER | `@media` 559, 620, 860, 980 · fluid · container |
+| organism | Лендинг тренера | `coach-landing.css` | 1 | WIDER | `@media` 559, 620 (x2), 860 (x5), 980 · container · **12.15: a fourth 860, the ART slot swapping its ratio for a filled row; the unit is `px` because this file already says 860 that way.** **12.16: `fluid` is GONE from this row and the instrument said so before I did.** The five value labels were the file's only `flex-wrap`, and they wrapped because they were a chip row; as declared boxes they take 2 / 3 / 5 at 620 and 860. The page traded one undeclared behaviour for two declared ones, which is the direction this stage moves in. **12.17: a sixth 860 for the shot's mat, and the sweep caught the caption the hour it was written** - a `figcaption` is prose and it inherits the width of a full-bleed picture, peak **126ch at 677** against the token's 68. **12.18: the trust row is `.tbanners` now**, so this screen inherits that component's `auto-fit` and its 620 - and `.tband`, which was this file's own wrapping row, is deleted from `banner.css`. **12.19: `fluid` is BACK in this row and it does not mean what it meant.** It left at 12.16 when the value labels stopped being a `flex-wrap` row; it returns because the closing band's grid is `minmax(0, 1fr) 15rem`, and `minmax(` is one of the four strings the instrument reads as fluid. Here it is a MIN-WIDTH GUARD - «a grid item's automatic minimum size is its content, not zero» - not a track count the browser chooses. One word, two meanings, and the instrument cannot tell them apart cheaply. `backlog.md` | **12.20: a seventh 860 and the story's own row height.** The scroll story is a new file, `scrollstory.css`, and this row keeps only what stayed here - the five value labels are gone from this screen and live in that component now. What the sweep caught in the new file was the OPPOSITE of the usual defect: not a size that jumped at a point, but a section too SHORT to scroll - 570px against a 316px stage, 254px of travel for a whole film. The height is written as the relation it is, one beat per half a screen, `50vh` a row, which is the file's only viewport unit and its only `fluid` string.
+| organism | Скрол-історія | `scrollstory.css` | 1 | WIDER | `@media` 620 (x1), 860 (x1) · `prefers-reduced-motion` (x1) · **the 620 gives the claims a third column; the 860 turns the section into the screen** - the stage takes the full width of the product frame and pins at `100svh`, the claims move ON TOP of it in rows of one screen each, and the script is allowed to run at all. **Full bleed here is `.wf-canvas`, not the viewport**: measured at 1280 the product sits at x=216 with a width of 1049 because the stand rail takes real layout space, so `100vw` would reach under that rail and past the right edge and every screen would fail `accept` on horizontal scroll. The section escapes `.wf-page`'s own padding and nothing more. Below 860 there is no pinning and **neither of the two sheets is requested at all** - measured on the live page, zero requests, 1.9 MB not spent on a phone. **And the row lost `fluid` in the rebuild, which is the instrument reading the file correctly**: the first build's `minmax(min-content, 50vh)` matched one of the four strings that word is derived from, and `grid-auto-rows: 100svh` matches none. Same component, one build apart, and the column changed because the css did - which is the column working. **12.21: the row gains `ramp`, and the word is wrong in the same way `fluid` was wrong at 12.19.** The rebuild put `clamp(0, calc(var(--story-t) - .28) / .72, 1)` into the file - five of them, one per part of the title card - and `clamp(` is one of the strings the Width column reads as a fluid ramp. Here it clamps a UNITLESS NUMBER between 0 and 1: the envelope a script writes each frame, with no length in it and nothing that responds to width at all. Two meanings, one string, and the instrument cannot tell them apart cheaply - the same finding as `minmax(` two steps ago, recorded rather than suppressed. What DID change with width is the count of things laid on the film: from 860 the title card is pulled back over the stage by a whole stage, so the page's first screen and the story's first screen are one screen, and the claims take the five below it. **12.23: the claims stopped owning rows and started sharing one pinned BOARD.** Each arrives at its own point in the scroll and parks - odd left, even right, stacking upward from the foot of the screen - so by the end of the story all five stand at once. That took the section's height away from the claims (five 100svh rows had BEEN the scroll length) and made it a stated relation instead: `calc(var(--story-screens) * 100svh)`, one screen per layer, with the count published by the script and a fallback of `1`. The board clears the header with the offset the shell publishes; the film deliberately does not, because a photograph under a floating bar is a hero and type under it is unreadable. **And `fluid` is back in the Width column for the third time in this component's short life, meaning a third thing.** It arrived at 12.20 as `minmax(min-content, 50vh)`, left at the rebuild, and returns now as `minmax(0, 22rem)` on the board's two claim columns - a MIN-WIDTH GUARD again, not a track count the browser chooses: «a grid item's automatic minimum size is its content, not zero». One string, three meanings, and the instrument still cannot tell them apart cheaply. Recorded rather than suppressed, exactly as at 12.19 and 12.21. `backlog.md` |
 | organism | Обране тренера | `coach-wishlist.css` | 1 | WIDER | nothing |
 | organism | Оверлей каталогу | `cat-overlay.css` | 0 | not worn | `@media` 859 · fluid · container |
 | organism | Банер cookie | `cookie-banner.css` | 0 | not worn | `@media` 620 · fluid · container |
@@ -671,7 +684,7 @@ on 13 widths**, and every off-registry number lives in exactly four files: `trus
 | what happened | organisms |
 |---|---|
 | **two queries deleted because they never drew** | `product-grid`. See below - this is the round's largest finding |
-| **the query disappeared into a ramp** | `product-grid` and `skeleton` (the floor switch became `--grid-col-fluid`) · `hero` (`min-height` 130/164) · `checkout-form` (a `font-size`, a glyph and a side padding) |
+| **the query disappeared into a ramp** | `product-grid` and `skeleton` (the floor switch became `--grid-col-fluid`) · `hero` (`min-height` 130/164) · `checkout-form` (a `font-size`, a glyph and a side padding - **two of the three ended at 12.14**: the word and the glyph of `.co-city` are flat again, at the FIELD's 16 and the atom's 20, because the control took the form-row rung and the ramp had been carrying a size that disagreed with the field beside it at every width. The side padding ramp stands.) |
 | **the second shell folded onto the first** | `account-shell`: 960/959 -> 860/859, and 640 -> 620. `skeleton`'s owed 959 travelled with it |
 | **folded onto a registered point** | `auth-dialog` 720/719 -> 860/859 (eight blocks) · `coach-verify` 760 -> 860, 520 -> 620 · `footer` 479 -> 619, 720 -> 860 · `coach-landing` 980 -> 860, 559 -> 619 · `coach-clients` 640 -> 620, 520 -> 619 · `coach-cabinet` 720 -> 620, 520 -> 619 · `plan-card` 640 -> 620 · `system-page` 720 -> 620 · `buy-box` 479 -> 619 (five blocks) · `city-dialog`, `client-dialog`, `coach-session` 479 -> 619 · `checkout-form` 559 -> 619, 480 -> 620 |
 | **already on a registered point** | `header` · `nav-drawer` · `tabbar` · `mega-menu` · `filter-rail` · `filter-sheet` · `buy-bar` · `cart-drawer` · `coach-order` · `cat-overlay` · `cookie-banner` |

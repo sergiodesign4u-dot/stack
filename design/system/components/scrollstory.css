@@ -1,0 +1,376 @@
+/* scrollstory.css - a full-height film the page scrolls THROUGH, the title card
+   that opens on it and the claims that come and go over it (level 3). Built at
+   12.20 for node 5.0, the coach landing, on the owner's brief «нам надо
+   рассказать историю тренера, которая будет скроллиться... появляются блоки
+   разные, все появляется туда сюда». Rebuilt at 12.21 on the owner's second
+   brief: «хочу чтоб это было видео первым экраном... сейчас они смотрятся
+   рвано».
+
+   WHAT IT IS. One pinned stage the height of the viewport, films that hand over
+   to each other inside it, and a column of LAYERS that scroll over the top - the
+   page's own title card first, then each claim, arriving, holding, and leaving
+   again. Scroll position picks the frame, so the films do not PLAY, they are
+   SCRUBBED: ten seconds of footage cover a section of any height, and a person
+   who stops scrolling stops the box mid-fill rather than watching it run away.
+
+   12.21, ONE: THE FILM IS THE FIRST SCREEN, NOT THE SECOND. The hero used to be
+   a two-column block above the story - text left, a still photograph right - and
+   the story began underneath it. So the page opened on a picture OF the idea and
+   only then showed it. Now the title card is the first layer of the story and the
+   film is already running behind the H1. Nothing about the strings changed: the
+   kicker, the H1 and the lead paragraph are the same SEO copy from the IA node
+   they always were, moved rather than rewritten. What is gone is `.clh-art`, the
+   still - a photograph next to a film of the same box is the weaker of the two.
+
+   12.21, TWO: EVERY LAYER IS ON THE SCROLL'S CLOCK, AND THAT IS THE «РВАНО» FIX.
+   The first build ran two clocks on one screen. The film was scrubbed continuously
+   at frame rate; the claims were switched by an IntersectionObserver, which is a
+   BOOLEAN - it fires once when a box crosses a line and hands CSS a 330ms
+   transition to play on its own. So the film glided and the text snapped, and no
+   amount of easing on that transition could fix it, because the two were not
+   measuring the same thing. Now the script writes one number per layer and the
+   layer's whole appearance is a function of it:
+
+     --story-t   0..1   the envelope. 1 while the layer owns the screen, falling to
+                     0 as it leaves. Opacity is this, and the parts of the layer
+                     read it at DIFFERENT thresholds, which is the cascade: the
+                     kicker is up before the H1, the H1 before the lead, the lead
+                     before the buttons. One number, four arrivals, no timeline.
+     --story-u  -1..1   the signed position. 0 when the layer is centred, negative
+                     below the fold, positive above it. Travel is this, so a layer
+                     drifts THROUGH the screen in one direction instead of rising
+                     and then sinking back the way a symmetric transition makes it.
+
+   That is what a scroll-timeline library is for, and it is why there is not one
+   here: the arithmetic above is the whole of what GSAP's `scrub` would have been
+   asked to do, and a 70KB dependency loaded from a CDN would also have to survive
+   the clean-clone test, which is offline by design.
+
+   THE SCRIPT WRITES PROGRESS, NEVER APPEARANCE. `--story-t`, `--story-u` and `--story-q`
+   are unitless numbers with no opinion in them. How far a layer moves, how fast
+   it fades and what it fades to are decided in this file behind tokens, so the
+   theme, the reduced-motion override and `motion.md` all still reach them. The
+   script's only other vocabulary is one class name: `is-live` on the section.
+
+   THE HANDOVER IS AN OVERLAP, NOT A CUT. Each canvas declares the slice of the
+   section it owns as `data-from` / `data-to`, and consecutive slices overlap.
+   Inside the overlap BOTH are drawn and the later one's opacity ramps up across
+   it, so the box finishes filling while it is already being carried away. A cut at
+   one scroll position reads as a glitch; an overlap reads as one shot. Outside its
+   own slice a canvas is not drawn at all - drawing the clamped end frame would
+   freeze a still on screen that looks like a bug.
+
+   THE RAMP IS A CLAMP, NOT A TRANSITION, and that is a repair rather than a
+   style. The first build wrote `transition: opacity var(--dur-slow)` here, and the
+   crossfade is driven by SCROLL: the script rewrote the value every frame inside
+   the handover band, so every frame restarted a 330ms ramp and the value never
+   arrived. Measured at the handover: both reels sat at 0.008 while both were
+   drawing the right frames - a film that was working perfectly and was invisible.
+   A ramp between two moving ends is not a ramp. Scroll position is already
+   continuous; it needs no help, and none of the three numbers above is ever
+   handed to a `transition`.
+
+   FULL BLEED IS THE PRODUCT FRAME, NOT THE VIEWPORT. Measured at 1280: the product
+   lives in `.wf-canvas` at x=216 with a width of 1049, because the stand rail takes
+   real layout space to its left. `100vw` here is 1265 and would put the stage under
+   that rail and past the right edge - horizontal scroll, which `accept.mjs` fails on
+   every screen. So the section escapes `.wf-page`'s own padding and nothing more.
+
+   THE LAYERS ARE INK PLATES, NOT TEXT ON THE PHOTOGRAPH, and that is a contrast
+   decision rather than a taste. White type over a gradient veil laid on a moving
+   photograph cannot be measured by `theme.mjs` at all - the tool reads computed
+   colours, and there is no computed colour for «white over whatever frame 27
+   happens to be». `--bg-inverse` with `--text-oninverse` is a pair the system
+   already guarantees in BOTH themes, so the story inherits a measured contrast
+   instead of asking for a new exception. It is also why a title card is the right
+   form for a hero laid on film: a card is what cinema puts type on.
+
+   THEY ALTERNATE SIDES, and that is layout rather than motion. The owner asked for
+   «все появляется туда сюда»; a column of plates all pinned to the left edge is a
+   list, and a list is what the page had before. Odd claims sit left, even claims
+   sit right, so the film is uncovered on the opposite side each time.
+
+   THE MOMENT HAS A JOB, AND THE JOB IS «CONNECTION». `motion.md` admits three -
+   connection, status, response - and refuses a moment that carries none. This one
+   answers «where did this claim come from»: the box fills BECAUSE the coach adds
+   another client, and each claim is on screen only while the frame that earns it
+   is. Design principle 4 still holds - no spring, no bounce, no particles, no
+   counter running up. Opacity and one `--move-lg` of travel, and nothing else.
+
+   WITHOUT JAVASCRIPT THE PAGE IS FINISHED, NOT DEGRADED. The stage carries a real
+   <img> poster of the first frame; the canvases sit on top of it at opacity 0 and
+   only become visible once the script has a frame drawn on them. The layers are
+   opaque and stacked normally until the script says otherwise: the resting state is
+   written under `.story.is-live`, a class only the script adds. Written the other way
+   round, a page whose script failed would show its own H1 at zero opacity for ever,
+   and no instrument would notice, because the CSS would be doing what it says.
+
+   360 IS NOT A SMALL DESKTOP. Below `--bp-shell-wide` there is no pinning, no
+   canvas and no sheet - neither sheet is even requested. The order there is the
+   order a landing page has always had: the title card as a plain hero, one 16:9
+   picture under it, then the claims as a grid of boxes. A pinned full-height film
+   is where these pages die on a phone, and the cheapest way not to die is not to
+   be there.
+
+   REDUCED MOTION KILLS THE DRIFT, NOT THE CLAIM. `--move-lg` collapses to zero
+   under the token override in `tokens.css`, which handles the travel. What the
+   token cannot reach is the envelope, because an opacity of 0.3 is a STATE and not
+   a duration - so the block at the foot of this file lifts every layer back to
+   opaque by hand. A claim that stopped appearing at all would be a worse defect
+   than any animation. */
+
+.story{ margin: var(--space-32) 0; display: flex; flex-direction: column;
+     gap: var(--space-24); }
+
+/* NARROW ORDER IS NOT DOM ORDER. The stage has to come first in the markup so
+   that it can be the sticky ancestor of everything that scrolls over it at 860;
+   on a phone a landing page opens on its own H1, never on a picture. One
+   `order` fixes the difference and neither reading loses. */
+.story-lead { order: 1; }
+.story-stage{ order: 2; }
+.story-beats{ order: 3; }
+
+.story-stage{ position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+           border: 1px solid var(--line-hair); border-radius: var(--radius-16);
+           background: var(--bg-sunken); }
+
+.story-poster,
+.story-film{ position: absolute; inset: 0; display: block;
+          width: 100%; height: 100%; object-fit: cover; }
+
+/* the fade band is the first eighth of a reel's own slice, and it lives here
+   rather than in the script because it is an appearance and not a position. */
+.story-film{ opacity: clamp(0, calc(var(--story-q, 0) / .12), 1); }
+
+/* ---- the title card ------------------------------------------------------ */
+.story-card{ display: flex; flex-direction: column; align-items: flex-start; }
+.story-card .kicker{ font-size: var(--fs-12); font-weight: var(--fw-black);
+                  letter-spacing: var(--ls-caps); text-transform: uppercase;
+                  color: var(--text-muted); }
+/* h1 ON THE PAGE, h2 ON THE STAND, and the pair is the reason. A title card
+   carries the heading of the surface it opens, and on `coach-landing` that is the
+   page's own H1 - the same SEO string the IA node owns. The kit stand already has
+   an H1 of its own, so its live demo carries an H2; a stand that showed the card
+   with no heading in it would be showing a different component. */
+.story-card h1,
+.story-card h2{ font-family: var(--font-display); font-size: var(--fs-24);
+             font-weight: var(--fw-semibold); line-height: var(--lh-snug);
+             letter-spacing: var(--ls-display); color: var(--text-primary);
+             margin: var(--space-12) 0 0; }
+.story-card .sub{ font-size: var(--fs-16); line-height: var(--lh-airy);
+               color: var(--text-secondary); margin: var(--space-12) 0 0;
+               max-width: var(--container-text); }
+.story-card .sub b{ color: var(--text-primary); font-weight: var(--fw-bold); }
+.story-card .actions{ margin-top: var(--space-24); }
+.story-note{ font-size: var(--fs-12); line-height: var(--lh-airy);
+          color: var(--text-muted); margin: var(--space-12) 0 0;
+          max-width: var(--container-text); }
+
+/* ---- the claims ---------------------------------------------------------- */
+.story-beats{ display: grid; grid-template-columns: repeat(2, 1fr);
+           gap: var(--space-12); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 620px) { .story-beats{ grid-template-columns: repeat(3, 1fr); } }
+
+.story-beat{ display: flex; flex-direction: column; gap: var(--space-8);
+          border: 1px solid var(--line-hair); border-radius: var(--radius-12);
+          background: var(--bg-page); padding: var(--space-16); }
+.story-beat b{ font-size: var(--fs-14); font-weight: var(--fw-bold);
+            color: var(--text-primary); line-height: var(--lh-snug); }
+.story-beat i{ font-style: normal; font-size: var(--fs-12);
+            color: var(--text-secondary); line-height: var(--lh-airy); }
+
+/* ---- from 860 the section stops being a picture with captions and becomes the
+   screen the page scrolls through ------------------------------------------- */
+@media (min-width: 860px) {
+  /* FULL BLEED IS THE CANVAS, AND THE CANVAS IS MEASURED RATHER THAN GUESSED.
+     The first build escaped `.wf-page`'s own 16px padding and stopped there,
+     which is only full bleed while the page column is as wide as the canvas.
+     Measured: at 1280 the canvas is 1064 and the column is 1064, so there was
+     nothing to see - but the column caps at `--container-page`, so at 1440 two
+     12px strips of page opened either side of the film, at 1600 they were 92px
+     and at 1920 they were **252px each**. White bars down both sides of a
+     full-height photograph, and they grew with the screen.
+
+     `100vw` is the usual answer and it is the wrong one here: it counts a classic
+     scrollbar that the canvas does not have, so on a machine that draws one the
+     film would be some 15px too wide and every screen would fail `accept` on
+     horizontal scroll. So the width is READ from `.wf-canvas` by the script and
+     published as `--story-bleed` - the same kind of thing `uivStickyHeader()` has
+     done for `--shell-header-h` since 12.10, a measurement rather than an
+     opinion. The fallback is `100%`, which is the section staying inside its
+     column: a page whose script never ran looks exactly like it did before. */
+  .story{ position: relative; display: block; margin-block: 0;
+       width: var(--story-bleed, 100%);
+       margin-inline: calc((100% - var(--story-bleed, 100%)) / 2);
+       height: calc(var(--story-screens, 1) * 100svh); }
+
+  .story-stage{ position: sticky; top: 0; height: 100svh; aspect-ratio: auto;
+             border: 0; border-radius: 0; }
+
+  /* THE CLAIMS STOPPED LEAVING AND STARTED PARKING - 12.23, and it is the third
+     shape this section has had. The owner watched the built version and said the
+     cards should not come one at a time and go: «одна доскроллилась и такая оп
+     остановилась, потом другая подтянулась». So they no longer own a screen each
+     and hand it back. They own a PLACE.
+
+     The board is one pinned screen, and the claims are laid on it in two columns
+     against the two edges - odd left, even right - so the film keeps the middle.
+     Each one arrives at its own point in the scroll and then STAYS: by the end of
+     the story all five stand together, which is what a page that sells wants at
+     the moment the box leaves. Nothing is ever taken away.
+
+     THE HEIGHT IS NO LONGER A SIDE EFFECT OF THE CLAIMS. When each claim owned a
+     100svh row, the rows WERE the scroll length; parked on one board they are all
+     one screen tall, so the section would have collapsed to a single screen and
+     the film would have had nothing to scrub through. The length is now stated as
+     the relation it always was - one screen per layer - and the count comes from
+     the script, which can see how many layers there are. A page whose script never
+     ran falls back to `1`, which is a section exactly as tall as its own stage:
+     no film, no pinning, and nothing broken.
+
+     The title card is the one layer that still LEAVES, and it leaves by not being
+     sticky at all - it scrolls off the top the way a hero does. That also settles
+     a hit-testing question the pinned version would have had: an invisible title
+     card pinned over the whole screen would still have caught clicks. It is not
+     there to catch them. The board above it takes no pointer events either, and
+     gives them back to nothing, because a claim is not a control. */
+  .story-lead{ height: 100svh; margin-top: -100svh; position: relative; z-index: 1;
+            display: grid; align-content: center; justify-items: start;
+            padding-inline: var(--space-40); }
+
+  .story-beats{ position: sticky; top: 0; z-index: 2; pointer-events: none;
+             height: 100svh; margin-top: -100svh;
+             grid-template-columns: minmax(0, 22rem) 1fr minmax(0, 22rem);
+             grid-auto-rows: min-content; align-content: end;
+             gap: var(--space-12); padding: var(--space-40);
+             /* THE BOARD CLEARS THE HEADER, THE FILM DOES NOT, and that is the
+                difference between a picture and a paragraph. The stage is pinned
+                at `top: 0` on purpose: a photograph running under a floating bar
+                is what a full-bleed hero looks like. Type under the same bar is
+                just type you cannot read - measured, the first row of claims sat
+                behind the header and lost its rule and half its first line. The
+                offset is the one the shell publishes and four components already
+                read, so it follows the header instead of guessing at it.
+
+                THE STACK GROWS FROM THE BOTTOM, which is the second half of the
+                same repair. `align-content: end` puts the whole block against the
+                foot of the screen, so the claims accumulate UPWARD, away from the
+                bar, and the film keeps the top of the frame where the box is. The
+                header offset above is then a floor rather than a start: it is what
+                the block can never rise past on a screen too short to hold it. */
+             padding-top: calc(var(--shell-top-live, 0px) + var(--shell-header-h, 57px)); }
+  .story-beat:nth-child(odd){ grid-column: 1; }
+  .story-beat:nth-child(even){ grid-column: 3; }
+
+  .story-card{ max-width: 30rem; }
+  .story-card,
+  .story-beat{ padding: var(--space-32);
+            border: 1px solid var(--line-oninverse-soft);
+            border-radius: var(--radius-16);
+            background: var(--bg-inverse); }
+
+  .story-card h1,
+  .story-card h2{ font-size: var(--fs-34); font-weight: var(--fw-black);
+               color: var(--text-oninverse); }
+  .story-card .kicker{ color: var(--text-oninverse-muted); }
+  .story-card .sub{ color: var(--text-oninverse-muted); }
+  .story-card .sub b{ color: var(--text-oninverse); }
+  .story-note{ color: var(--text-oninverse-muted); }
+
+  /* THE SECOND ACTION HAD TO LEARN THE SURFACE IT STANDS ON, and this is where
+     that belongs rather than in `button.css`. `.btn--outline` reads `--text-body`
+     and `--line-strong`, which are ink FOR THE PAGE: laid on `--bg-inverse` the
+     label came out near-black on near-black, and the first screenshot of the
+     title card showed an empty box where «Увійти» should have been. A modifier
+     class in the markup could not have fixed it, because the plate itself only
+     exists from 860 - below that the card sits on `--bg-page` and the button is
+     already right, and a class on the element would have been wrong there. So
+     the rule lives inside the query that creates the surface. Two roles and no
+     third: `--text-oninverse` on `--bg-inverse` is a pair the system guarantees
+     in BOTH themes. Hover and press answer on the EDGE rather than with a ground,
+     because the system has no `--bg-oninverse-soft` and inventing one to fill a
+     button would be a token created by a hover state. The accent button needs
+     nothing - `--bg-action` does not invert. */
+  .story-card .btn--outline{ border-color: var(--line-oninverse-soft);
+                          color: var(--text-oninverse); }
+  .story-card .btn--outline:hover,
+  .story-card .btn--outline:active{ border-color: var(--text-oninverse);
+                                 color: var(--text-oninverse);
+                                 background: transparent; }
+
+  .story-beat{ gap: var(--space-12); }
+  .story-beat b{ font-size: var(--fs-24); font-weight: var(--fw-black);
+              color: var(--text-oninverse); }
+  .story-beat i{ font-size: var(--fs-16); color: var(--text-oninverse-muted); }
+
+  /* THE RESTING STATE IS UNDER `.is-live`, WHICH ONLY THE SCRIPT WRITES - see the
+     note at the head of this file. Two properties and no others: they are the two
+     a browser can move without touching layout, and `motion.md` allows no third.
+     Neither is a transition: both are read straight off the scroll. */
+  .story.is-live .story-lead,
+  .story.is-live .story-beat{ opacity: var(--story-t, 1);
+                        transform: translate3d(0, calc(var(--story-u, 0) * var(--move-lg) * -1), 0); }
+
+  /* THE CASCADE IS ONE FORMULA ON AN INDEX, and 12.22 replaced four hand-typed
+     thresholds with it. The old block named `.kicker`, `h1`, `.sub` and
+     `.actions` one at a time with a number each - which meant a fifth line in a
+     card had no place in the sequence, and every beat's two lines needed their
+     own copy of the same arithmetic. Now the script writes `--i` (the child's
+     position inside its plate) and `--w` (the word's position inside a heading),
+     and the step is written ONCE. Add a line, it takes its turn; remove one, the
+     rest close up.
+
+     `--story-s` is the child's own share of its layer's envelope: the layer arrives,
+     and each part of it starts a little later than the part above. It drives both
+     properties, so a part that is half-faded is also half-travelled - one number,
+     never two clocks. This is the same rule as the layer itself, one level down. */
+  .story.is-live .story-card > *,
+  .story.is-live .story-beat > *{
+    --story-s: clamp(0, calc((var(--story-t, 1) - var(--i, 0) * .08) / .55), 1);
+    opacity: var(--story-s);
+    transform: translate3d(0, calc((1 - var(--story-s)) * var(--move-md)), 0);
+  }
+
+  /* THE HEADLINE ARRIVES WORD BY WORD, and this is the one place the story is
+     allowed to be showy. The heading itself stops fading - its words carry it -
+     and each word waits `--w` steps longer than the one before. The step is
+     SHORTER than the block step, because words are read in one breath and a long
+     wait between them reads as a stutter rather than as a sentence. */
+  .story.is-live .story-card h1,
+  .story.is-live .story-card h2{ opacity: 1; transform: none; }
+  .story.is-live .story-card h1 span,
+  .story.is-live .story-card h2 span{
+    --story-s: clamp(0, calc((var(--story-t, 1) - var(--i, 0) * .08 - var(--w, 0) * .045) / .5), 1);
+    display: inline-block;
+    opacity: var(--story-s);
+    transform: translate3d(0, calc((1 - var(--story-s)) * var(--move-md)), 0);
+  }
+
+  /* AND ONE THING THAT DRAWS RATHER THAN FADES. Every layer so far arrives the
+     same way, and six identical arrivals over six screens is a list again. The
+     rule grows from the edge the plate is anchored to, which is why its origin
+     follows the side the plate sits on - it reads as the claim being underlined
+     as it lands. `scaleX` is a transform, so `motion.md`'s two properties still
+     cover everything that moves here. */
+  .story-card::before,
+  .story-beat::before{ content: ''; display: block;
+                    width: var(--space-40); height: var(--space-2);
+                    margin-bottom: var(--space-16);
+                    background: var(--bg-action);
+                    transform-origin: left center; }
+  .story-beat:nth-child(even)::before{ transform-origin: right center;
+                                    margin-left: auto; }
+  .story.is-live .story-card::before,
+  .story.is-live .story-beat::before{ transform: scaleX(clamp(0, calc(var(--story-t, 1) / .45), 1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story.is-live .story-lead,
+  .story.is-live .story-beat,
+  .story.is-live .story-card > *,
+  .story.is-live .story-beat > *,
+  .story.is-live .story-card h1 span,
+  .story.is-live .story-card h2 span{ opacity: 1; transform: none; }
+  .story.is-live .story-card::before,
+  .story.is-live .story-beat::before{ transform: none; }
+}

@@ -95,16 +95,16 @@ the unscoped base form, not the component.
 
 | Component | css file | Anchors | Рух | Width | Screens | Lines |
 |---|---|---|---|---|---|---|
-| Кнопка | `button.css` | `.btn` | відповідь | ramp | 138 | 621 |
-| Меню вибору | `menu.css` | `.menu`, `.menu-trig`, `.menu-val` | відповідь · зв'язок | 620 | 14 | 190 |
+| Кнопка | `button.css` | `.btn` | відповідь | ramp | 138 | 683 |
+| Меню вибору | `menu.css` | `.menu`, `.menu-trig`, `.menu-val` | відповідь · зв'язок | 620 | 14 | 199 |
 | Ціна | `price.css` | `.pnew`, `.pold` | немає: стану немає | – | 60 | 418 |
-| Чип | `chip.css` | `.mgchip`, `.dr-chip`, `.dr-chips` | відповідь | 860 · fluid | 134 | 397 |
+| Чип | `chip.css` | `.mgchip`, `.dr-chip`, `.dr-chips` | відповідь | 860 · fluid | 134 | 402 |
 | Рядок посилань | `link-row.css` | `.linkrow`, `.seolink` | відповідь | fluid | 133 | 270 |
 | Скелетон | `skeleton.css` | `.skline`, `.skcard`, `.skbtn` | статус | 860 · fluid | 15 | 355 |
 | Поле | `field.css` | `.fld`, `.cef` | відповідь | – | 137 | 286 |
 | Дія стовпчиком | `stack-action.css` | `.btn--stack`, `.ti`, `.tbadge` | відповідь | – | 134 | 218 |
 | Чекбокс | `checkbox.css` | `.cb`, `.optin` | відповідь | – | 15 | 236 |
-| Радіо | `radio.css` | `.co-radio`, `.co-opt` | відповідь | fluid | 14 | 217 |
+| Радіо | `radio.css` | `.co-radio`, `.co-opt` | відповідь | fluid | 14 | 229 |
 | Статус-пілюля | `status-pill.css` | `.oh-status`, `.aord-status` | немає: стану немає | – | 14 | 190 |
 | Бейдж | `badge.css` | `.tag` | немає: стану немає | – | 23 | 197 |
 | Бейдж знижки | `discount.css` | `.pcut`, `.wtag` | немає: стану немає | – | 23 | 168 |
@@ -124,14 +124,14 @@ the unscoped base form, not the component.
 > так - у `consolidation.md`.
 
 
-**23 files, 4783 lines.**
+**23 files, 4871 lines.**
 
 ## Molecules (level 2)
 
 | Component | css file | Anchors | Рух | Width | Screens | Lines |
 |---|---|---|---|---|---|---|
 | Картка товару | `product-card.css` | `.pcard` | відповідь | 620 · 860 · fluid | 32 | 431 |
-| Банер | `banner.css` | `.tbanners` | відповідь | 620 · ramp · fluid | 11 | 269 |
+| Банер | `banner.css` | `.tbanners` | відповідь | 620 · ramp · fluid | 11 | 291 |
 | Рядок замовлення | `order-row.css` | `.oh`, `.aord` | відповідь · зв'язок | 620 · @container · fluid | 2 | 277 |
 | Смуга довіри | `trust-strip.css` | `.trustsec`, `.truststrip`, `.tsx` | відповідь | 620 · 860 · ramp · fluid | 5 | 238 |
 | Таблиця складу | `spec-table.css` | `.spectbl`, `.ctable` | немає: стану немає | 620 · fluid | 2 | 195 |
@@ -160,20 +160,21 @@ the unscoped base form, not the component.
 | Логотип бренду | `brand-logo.css` | `.brandbox`, `.brandrow` | відповідь | 620 | 5 | 34 |
 | Схожі товари | `related.css` | `.relbox`, `.relrow` | відповідь | fluid | 9 | 14 |
 
-**29 files, 4263 lines.**
+**29 files, 4285 lines.**
 
 ## Organisms (level 3)
 
 | Component | css file | Anchors | Рух | Width | Screens | Lines |
 |---|---|---|---|---|---|---|
 | Кабінет тренера | `coach-cabinet.css` | `.cstat`, `.cnote`, `.csub` | немає: стану немає | 620 · fluid | 8 | 1027 |
-| Перевірка тренера | `coach-verify.css` | `.cv-wrap`, `.cv-steps`, `.cv-step` | немає: open тут перемикає КРОК майстра всередині сторінки, а не поверхню; крок не приходить нізвідки | 620 · 860 · fluid | 5 | 952 |
-| Сесія замовлення | `coach-session.css` | `.cs-wrap`, `.cs-top`, `.cs-meta` | немає: open розкриває секцію кошика сесії; висоту не анімуємо (розкладка щокадру в списку), а проявлення без зсуву тут нічого не повідомляє | 620 · 860 · fluid | 8 | 951 |
-| Клієнти тренера | `coach-clients.css` | `.cl-top`, `.cl-h1`, `.ch-name` | зв'язок | 620 · 860 · fluid · @container | 13 | 892 |
-| Лендинг тренера | `coach-landing.css` | `.clh`, `.kicker`, `.clh-cta` | немає: стану немає | 620 · 860 · fluid | 1 | 590 |
+| Перевірка тренера | `coach-verify.css` | `.cv-wrap`, `.cv-steps`, `.cv-step` | немає: open тут перемикає КРОК майстра всередині сторінки, а не поверхню; крок не приходить нізвідки | 620 · 860 · fluid | 5 | 972 |
+| Сесія замовлення | `coach-session.css` | `.cs-wrap`, `.cs-top`, `.cs-meta` | немає: open розкриває секцію кошика сесії; висоту не анімуємо (розкладка щокадру в списку), а проявлення без зсуву тут нічого не повідомляє | 620 · 860 · fluid | 8 | 1052 |
+| Клієнти тренера | `coach-clients.css` | `.cl-top`, `.cl-h1`, `.ch-name` | зв'язок | 620 · 860 · fluid · @container | 13 | 908 |
+| Лендинг тренера | `coach-landing.css` | `.clh`, `.kicker`, `.clh-cta` | немає: стану немає | 620 · 860 · fluid | 1 | 769 |
+| Скрол-історія | `scrollstory.css` | `.story`, `.story-stage`, `.story-poster`, `.story-film`, `.story-lead`, `.story-card`, `.story-note`, `.story-beats`, `.story-beat` | зв'язок | 620 · 860 · ramp · fluid | 1 | 377 |
 | Тариф тренера | `coach-tariff.css` | `.tf-lead`, `.tf-cur`, `.tf-cur-h` | немає: стану немає | fluid | 3 | 443 |
 | Замовлення тренера | `coach-order.css` | `.od-wrap`, `.od-head`, `.od-head-t` | немає: стану немає | 620 · fluid | 3 | 448 |
-| Форма чекауту | `checkout-form.css` | `.co`, `.pf` | відповідь · статус | 620 · 860 · ramp · fluid | 40 | 459 |
+| Форма чекауту | `checkout-form.css` | `.co`, `.pf` | відповідь · статус | 620 · 860 · ramp · fluid | 40 | 510 |
 | Хедер | `header.css` | `.wfh` | відповідь · зв'язок | 860 · @container · fluid | 134 | 435 |
 | Блок покупки | `buy-box.css` | `.bb` | немає: hover належить кнопкам усередині (button.css), сам блок нерухомий - він не контрол, а місце | 620 · fluid | 4 | 306 |
 | Картка тарифу | `plan-card.css` | `.tier`, `.tf-col`, `.tiers`, `.tf-compare` | немає: open це вибір тарифу, тобто СТАН вибору; його несе рамка й колір, і рух додав би святкування, якого забороняє Принцип 4 | 620 | 3 | 261 |
@@ -181,12 +182,12 @@ the unscoped base form, not the component.
 | Оболонка кабінету | `account-shell.css` | `.acc`, `.acard`, `.abonus` | відповідь | 620 · 860 · fluid | 46 | 368 |
 | Шухляда кошика | `cart-drawer.css` | `.cart-drawer`, `.cart-behind`, `.cd` | немає: hover і focus-vis належать рядкам усередині; сама шухляда їде transform-ом на власному рівні і тому не має тут другого запису | 620 | 5 | 269 |
 | Діалог входу | `auth-dialog.css` | `.auth-modal`, `.auth` | зв'язок · статус | 860 | 5 | 248 |
-| Діалог клієнта | `client-dialog.css` | `.cemodal`, `.cedlg`, `.ce` | немає: стану немає | 620 | 26 | 115 |
+| Діалог клієнта | `client-dialog.css` | `.cemodal`, `.cedlg`, `.ce` | немає: стану немає | 620 | 26 | 117 |
 | Оверлей каталогу | `cat-overlay.css` | `.wf-catov`, `.wf-catov-h`, `.ctitle` | зв'язок | 860 | 0 | 121 |
 | Смуга покупки | `buy-bar.css` | `.mbuybar` | немає: стану немає | 860 | 3 | 96 |
-| Вкладки товару | `pdp-tabs.css` | `.pdp`, `.ptabs` | відповідь | 860 · ramp · fluid | 8 | 95 |
+| Вкладки товару | `pdp-tabs.css` | `.pdp`, `.ptabs` | відповідь | 860 · ramp · fluid | 8 | 103 |
 | Шит фільтрів | `filter-sheet.css` | `.fsheet` | зв'язок | 860 | 13 | 94 |
-| Футер | `footer.css` | `.wff` | відповідь | 620 · 860 · fluid | 129 | 84 |
+| Футер | `footer.css` | `.wff` | відповідь | 620 · 860 · fluid | 129 | 101 |
 | Шухляда меню | `nav-drawer.css` | `.wf-drawer`, `.dr-lock`, `.dr-b` | зв'язок | 860 | 134 | 99 |
 | Таб-бар | `tabbar.css` | `.wf-tab`, `.wf-tabbar` | немає: selected це мітка сторінки, на якій ви стоїте; вона не приходить і не йде, вона просто є | 860 | 134 | 80 |
 | Модалка відгуку | `review-modal.css` | `.pm` | зв'язок · відповідь | – | 3 | 88 |
@@ -197,7 +198,7 @@ the unscoped base form, not the component.
 | Діалог міста | `city-dialog.css` | `.wf-city`, `.city` | зв'язок | 620 · fluid | 134 | 65 |
 | Системна сторінка | `system-page.css` | `.sys`, `.syscard`, `.sysdemo` | немає: стану немає | 620 · fluid | 5 | 127 |
 | Блок контактів | `contacts-block.css` | `.cnt-grid`, `.cnt-row`, `.cnt-block` | відповідь | 860 · fluid | 1 | 92 |
-| Сторінка інформації | `info-page.css` | `.info-body`, `.info-card`, `.info-updated` | відповідь: посилання в прозі | fluid | 6 | 281 |
+| Сторінка інформації | `info-page.css` | `.info-body`, `.info-card`, `.info-updated` | відповідь: посилання в прозі | 860 · fluid | 6 | 387 |
 | Замовлення оформлено | `order-placed.css` | `.op-hero`, `.op-card`, `.op-item` | немає: стану немає | 860 | 2 | 182 |
 | Панель підказок пошуку | `search-overlay.css` | `.ov-panel`, `.ov-row`, `.ov-cb` | відповідь | 620 · fluid | 1 | 129 |
 | Квіз | `quiz.css` | `.q-card`, `.q-step`, `.q-opts`, `.q-res-grid` | статус · відповідь | 620 · fluid | 1 | 233 |
@@ -209,7 +210,7 @@ the unscoped base form, not the component.
 | Оверлей | `overlay.css` | `.wf-ov`, `.ceov` | зв'язок | – | 134 | 58 |
 | Панель Pro | `upsell.css` | `.upsell`, `.ubar`, `.ulist`, `.uacts` | немає: стану немає | – | 2 | 133 |
 
-**42 files, 10762 lines.**
+**43 files, 11639 lines.**
 
 ### Three things this table did not say, found at 8.29 and closed at 8.37
 
@@ -250,7 +251,7 @@ composition only and no colour, and it imports after every component in `index.c
 
 | Патерн | css | Сторінка стенда | З чого зібраний | Екрани `design/` | Сірих екранів | Правил |
 |---|---|---|---|---|---|---|
-| Ряд дій | `patterns/action-row.css` | `kit/action-row.html` | – | `button.css` + `--space-12` | 15 | 70 | 4 |
+| Ряд дій | `patterns/action-row.css` | `kit/action-row.html` | – | `button.css` + `--space-12` | 15 | 70 | 669 |
 
 **Where the 15 coloured screens are**, and the list is the pattern's proof of existence rather than
 an illustration: `account` · `account-addresses` · `cart` · `cart-coach` · `cart-oos` ·
@@ -285,7 +286,7 @@ of the product**, so they are now `system-page.css` at level 3.
 
 ## What the inventory says about the product
 
-- **94 components: 23 atoms, 29 molecules, 42 organisms.** Every one has a css file in
+- **95 components: 23 atoms, 29 molecules, 43 organisms.** Every one has a css file in
   `design/system/components/`, and `tools/inventory.mjs` fails if that stops being true. The number
   read 70 from step 5 until 2026-08-16, which is fourteen components of drift in one column.
 - **The heaviest file is `checkout-form.css`.** Checkout is a quarter of the product's CSS and had

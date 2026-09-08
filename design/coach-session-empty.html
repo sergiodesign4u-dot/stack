@@ -40,13 +40,18 @@
   </div>
 
   <div class="cs-grid">
-    <!-- CLIENT TABS - none yet, only the add-tab -->
-    <div class="ctabs" role="tablist" aria-label="Клієнти сесії">
-      <a class="ctab add" href="coach-session-addclient.html">＋ Клієнт</a>
-    </div>
-
-    <!-- EMPTY-SESSION PROMPT -->
-    <section class="cs-panel" aria-label="Порожня сесія">
+    <!-- NO CLIENTS YET, so the column of blocks holds only the prompt and the add
+         row. 12.13: the tab strip is gone from this state with the rest of them;
+         `.cb-add` is NOT drawn here, because the empty box's own «＋ Додати
+         першого клієнта» is the one main action of the screen and a dashed row
+         saying almost the same thing directly under it would be a second. -->
+    <div class="cs-clients">
+    <!-- EMPTY-SESSION PROMPT. `.cs-panel` is NOT here and that is the point:
+         that box was drawn as the BODY OF THE TAB STRIP - `border-top: 0` and a
+         square top - so standing alone it renders open along its whole top edge.
+         `.emptybox` has its own complete box (solid hairline, 12 radius, surface
+         ground) and needs no wrapper. -->
+    <section aria-label="Порожня сесія">
       <!-- `.emptybox`, not a sixth private edition of it - step 8.30. The `<h3>` keeps
            its element and takes the component's class: `.emptybox .et` is a class
            selector and does not care what tag carries it, so the heading level
@@ -60,6 +65,7 @@
         <div class="hint">Клієнти зі списку підтягуються автоматично - можна вибрати збереженого.</div>
       </div>
     </section>
+    </div>
 
     <!-- SESSION SUMMARY (empty) -->
     <aside class="cs-summ" aria-label="Сесія - разом">
@@ -80,7 +86,7 @@
 <!-- sticky mobile action bar -->
 <div class="cs-bar">
   <div class="bt">Разом<b>0 ₴</b></div>
-  <a class="btn--accent btn--l btn" href="coach-session-addclient.html">＋ Клієнт</a>
+  <a class="btn--accent btn--l btn" href="coach-session-addclient.html">＋ Додати клієнта в сесію</a>
 </div>
 
 <script src="../wireframes/_nav.js"></script>
@@ -89,7 +95,7 @@
 <script src="system/marks.js"></script>
 <script src="system/fields.js"></script>
 <script src="_nav.js"></script>
-<script>wfHeader('coach'); wfFooter(); wfBar('coach-session.html', 'empty'); wfSessionTabs();  uivFixLinks(); uivBar(); uivChrome(); uivInert();
+<script>wfHeader('coach'); wfFooter(); wfBar('coach-session.html', 'empty'); wfSessionClients();  uivFixLinks(); uivBar(); uivChrome(); uivInert();
 </script>
 </body>
 </html>

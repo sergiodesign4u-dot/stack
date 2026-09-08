@@ -94,6 +94,31 @@
    frame of every coloured screen since stage 07. `.co-wrap` and `.cc-wrap` still
    write their own number and move onto it at step 4. */
 .wf-page{ max-width: var(--container-page); margin: 0 auto; padding: 0 var(--space-16) var(--space-40); }
+/* 12.11 - A DOCUMENT PAGE IS A NARROWER PAGE, and the frame is where that has to
+   be said. The three service screens grew an index rail beside their prose, and
+   the pair - 68ch of text, a gap, a 16rem rail - comes to about 1014 inside a
+   1200 frame: the block sat at the left with 186px of air after it. Centring the
+   LAYOUT alone would have been wrong in a way that is easy to miss - the H1, the
+   dateline, the breadcrumb and the «Далі» row are its SIBLINGS, so the prose
+   would have stepped right while the title it belongs to stayed put. The whole
+   column moves or nothing does.
+
+   WRITTEN AS THE RELATION, never as 1014: the same three tokens the layout reads,
+   plus this rule's own horizontal padding. Change the rail and the frame follows.
+   `ch` is a unit of the font it lands on, and both this element and `.info-body`
+   are drawn at `--fs-16`, so 68ch means one number on both - the trap this file's
+   neighbour `info-page.css` paid for at 12.7 and names in full.
+
+   AND IT LIVES HERE BECAUSE THE FRAME LIVES HERE, which is a debt rather than a
+   preference: `--container-page`'s own comment in `tokens.css` says the page
+   frame has been `design/_stand.css .wf-page` since stage 07. The system loads
+   before this file, so a `:has()` rule of equal specificity written in
+   `info-page.css` would lose the tie on source order - the same tie, broken the
+   same way, that ate four focus rings at 10.6. When the frame moves into the
+   system, this rule moves with it. */
+.wf-page:has(> .info-layout){
+  max-width: calc(var(--container-text) + var(--space-40) + var(--container-index)
+    + 2 * var(--space-16)); }
 /* checkout is the one flow with no `.wf-canvas` - it draws its own bare header -
    so the margin above cannot reach it and the page is offset directly. The rule
    came out of checkout-form.css at 7.26: whether a harness is there is this

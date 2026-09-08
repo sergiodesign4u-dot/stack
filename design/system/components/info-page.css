@@ -224,8 +224,13 @@
    document has a section title AND a numbered sub-heading under it, so it needs
    two. `.sech--rule` is not it - that rule puts the hairline UNDER the heading;
    here the hairline closes the section. */
-.legal-sec{ padding: var(--space-24) 0; border-bottom: 1px solid var(--line-hair);
-  scroll-margin-top: 120px; }        /* [?] until the header height is published */
+/* THE 120 IS GONE AND IT WAS THE SAME DEBT `chip.css` PAID AT 12.10. This rule
+   carried `scroll-margin-top: 120px` with «[?] until the header height is
+   published» beside it; the header publishes `--shell-header-h` now, and the
+   landing offset is not this section's business anyway - it belongs to the
+   scrollport, where `base.css` sets `scroll-padding-top` for every anchor on
+   every screen. A per-target margin here would be a second edition of it. */
+.legal-sec{ padding: var(--space-24) 0; border-bottom: 1px solid var(--line-hair); }
 .legal-sec:last-of-type{ border-bottom: none; }
 .legal-sec h2{ font-size: var(--fs-20); font-weight: var(--fw-bold);
   color: var(--text-primary); margin: 0; }
@@ -278,3 +283,104 @@
 .info-body li{ max-width: var(--container-text); }      /* measured peak 77.7ch */
 .info-fact .l, .info-fact .ts{ max-width: var(--container-text); }   /* peak 68.8ch */
 .info-steps .ss{ max-width: var(--container-text); }    /* measured peak 73.2ch */
+
+
+/* ============================================================================
+   THE INDEX BESIDE THE PROSE, AND WHY IT WAS A BOX AT THE TOP - the owner asked,
+   and the honest answer is that nobody ever decided it. `wireframes/content-
+   delivery.html` carries this exact `nav.info-toc` since stage 04, the rollout's
+   own rule is that a screen renders the grey and invents nothing, and stage 10's
+   width audit gave this screen one line - «reads continuous prose · WIDER · air ·
+   container + line measure in ch · –». That audit asked about the BODY. The
+   furniture around the body was never a row in it, so it inherited a shape that
+   was right when the whole product was a phone.
+
+   MEASURED BEFORE IT WAS MOVED. `content-delivery` at 1280: the prose column is
+   686px wide and the page frame is 1064, so 362px stand empty to the RIGHT of
+   every line - at 1600 it is 498. The index is 221px tall, it sits at y=342, and
+   the document is 2683: it is on screen for the first fifth of the page and
+   absent for the rest, which is the part where «where am I» is actually asked.
+
+   THE POINT IS `--bp-shell-wide` AND NO THIRD POINT WAS ADDED. 860 is already in
+   the registry as «the shell changes the carrier», and a page growing a second
+   column is exactly that. Measured against the line measure, which is what the
+   ladder protects: at 860 the grid leaves the prose 532px (about 60ch, the floor
+   of the 60-75 band), at 820 it would leave 508 (57ch) - which is why the box
+   stays in flow below the point rather than the rail being squeezed.
+
+   THE RAIL IS THE WIDE CARRIER, THE BOX IS THE NARROW ONE, AND `content-legal`
+   KEEPS A THIRD. Its `.chips--sticky` strip is a decision of 12.10 with the
+   header arithmetic measured under it, and replacing a carrier is the owner's
+   call, not a side effect of this one. What legal DOES take is the mechanism
+   below: the current section is marked by one pass for every page that carries an
+   index, because a thing written twice is the defect this file already has a
+   chapter about. */
+
+/* the wrapper the SCREEN places, because the placer owns the layout - the same
+   rule that puts `container-type` on `.acc-main` rather than on the card. Below
+   the point it declares nothing at all: the box and the prose are two blocks in
+   a column, exactly as they were. */
+@media (min-width: 53.75rem){          /* --bp-shell-wide, 860px */
+  .info-layout{ display: grid;
+    grid-template-columns: minmax(0, var(--container-text)) minmax(0, var(--container-index));
+    gap: var(--space-40); align-items: start; }
+  /* placed explicitly rather than by source order: the index comes FIRST in the
+     markup, because that is its reading order on a phone and the order a screen
+     reader takes on both. */
+  /* THE FIRST TRACK WAS `1fr` AND THE OWNER OVERRULED IT BY LOOKING - and the
+     judgement written here first was wrong, so it is corrected rather than
+     quietly swapped. It said the slack was the price of a rail on the frame's
+     edge and that pulling the rail in would leave «a page that lost its right
+     half». Measured on `content-delivery` after the owner said the distance was
+     too big: the track ran to the leftover width while `--container-text` capped
+     the prose at 686, so the space between the last word and the rail was 40px
+     at 880 and 1000 - where the prose fills its track - and then **90 at 1280 and
+     226 from 1440 up**. A gap that triples with the window is not a decision, it
+     is a track sized by what was left over.
+
+     The track IS THE MEASURE now, so the gap is `--space-40` at every width. That
+     moved the air from between the two columns to after them, and the owner
+     looked again and said centre the pair - which is a FRAME decision and not
+     this file's, because the H1, the dateline, the breadcrumb and the «Далі» row
+     are the layout's SIBLINGS: centring the grid alone would step the prose right
+     while the title it belongs to stayed put. `design/_stand.css` narrows
+     `.wf-page` to exactly this pair when it holds one, so the whole column moves
+     together. Measured at 1600: breadcrumb, H1, lead, prose and the related row
+     all start at 417 and the rail closes at the frame's right edge.
+
+     `ch` RESOLVES ON THE ELEMENT THAT USES IT, which this file learned the hard
+     way at 12.7 and is why the token is repeated here rather than inherited: the
+     ceiling now sits on `.info-layout` as well as on `.info-body`, and both are
+     drawn at `--fs-16`, so 68ch means the same 686px on both. A future rule that
+     sets a font-size on the wrapper would move the track without moving the text
+     - `tools/width-sweep.mjs` is what would say so, on the line-measure row. */
+  .info-layout > .info-body{ grid-area: 1 / 1; }
+  .info-layout > .info-toc{ grid-area: 1 / 2; max-width: none;
+    margin: var(--space-24) 0 0;
+    position: sticky;
+    top: calc(var(--shell-top-live, 0px) + var(--shell-header-h, 57px) + var(--space-16));
+    /* a longer index than the viewport scrolls inside itself instead of losing
+       its own tail behind the fold - `.acc-nav` and `.us-nav` both do this. */
+    max-height: calc(100vh - var(--shell-top-live, 0px) - var(--shell-header-h, 57px) - var(--space-40));
+    overflow-y: auto; }
+  .info-layout > .info-toc li{ padding-inline-start: var(--space-12); }
+  .info-layout > .info-toc li::before{ content: ''; position: absolute;
+    inset-block: 0; inset-inline-start: 0; width: 2px; border-radius: 1px;
+    background: transparent; }
+  .info-layout > .info-toc li:has(a[aria-current])::before{ background: var(--line-action); }
+}
+
+/* ---------- the current section, and it is NOT drawn in the accent -----------
+   `.acc-link[aria-current="page"]` marks the page you are on with accent INK,
+   and it can: that link is `--fs-14` bold on a filled ground built for it. Here
+   the rule of `DESIGN-artifacts.md` §3 bites - Signal Orange is 3.13:1 on white,
+   which is AA for large text only, and an index entry is 14px. So the accent
+   appears as a LINE (the 3:1 surface, the same threshold `--line-action` is used
+   at everywhere else) and the difference in the text itself is ink, not hue.
+   AND IT MOVES NOTHING. The resting entry is secondary ink and the current one
+   is primary; the weight is identical in both, because a bolder current entry
+   re-wraps its own label and the whole column jumps by a line as you scroll. */
+.info-toc li{ position: relative; }
+.info-toc a{ color: var(--text-secondary); }
+.info-toc a[aria-current]{ color: var(--text-primary); }
+.info-toc a:hover{ color: var(--text-primary); }

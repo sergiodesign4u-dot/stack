@@ -554,9 +554,29 @@
    margin written from the wrong side. */
 .coach .city-chip .ch{ display: inline; margin: 0; font-size: var(--fs-12); color: var(--text-muted); font-weight: var(--fw-bold); }
 
-/* type-of-coach segmented options */
-/* [?] 9px has no rung; the ladder is 8/12. */
-.coach .opt-tiles{ display: grid; grid-template-columns: 1fr; gap: 9px; }
+/* 12.12 - THE CONTROL STANDS IN A FORM ROW, AND UNTIL NOW IT STOOD LIKE A BUTTON.
+   The owner said the block did not look right; measured against `#cvname`, the
+   text input directly above it in the same form: **52 tall against 44, an 8px
+   corner against 12, and its content centred while every other row in this form
+   reads from the left**. Three of the four rungs of a field, all wrong, and the
+   fourth - the border - only agreed by accident.
+
+   NOTHING IS WRITTEN BACK INTO THIS FILE. 7.96 deleted this control's private
+   box for the right reason and the block above still holds its table; the repair
+   is that the atom gained the rung it was missing. `.btn--field` in button.css
+   carries the four declarations `menu.css` had been writing since stage 07 under
+   `.menu--field` - «a form row must not change height because the kind of
+   control changed» - plus the field's corner and its left edge. The markup adds
+   one class. This file only says where the change affordance goes, because that
+   IS this screen's: pushed to the far end of the row, the way a value and its
+   action stand in every other row of this product. */
+.coach .city-chip{ gap: var(--space-8); }
+.coach .city-chip .ch{ margin-inline-start: auto; }
+
+/* type-of-coach segmented options. 12.12: `gap: 9px` carried a `[?]` and is now
+   `--space-8`, the rung the note itself named. One pixel, and the reason to spend
+   an edit on it is that it sat in the block the owner asked to look at. */
+.coach .opt-tiles{ display: grid; grid-template-columns: 1fr; gap: var(--space-8); }
 /* 520 IS NOT IN THE SET, and it is the only boundary in either screen that is
    not. tokens.css lists eleven, measured over 76 stylesheets: 420, 480, 560,
    620, 640, 720, 760, 860, 960, 1040, 1180. 520 stands 40px from 480 (7 files)

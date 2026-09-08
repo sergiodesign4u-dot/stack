@@ -27,7 +27,11 @@
               'wfToasts','uivFixLinks','uivChrome','uivCurrency','uivPriceSlider','uivCheckboxes',
               'uivSwitches','uivSegments','uivRadioGroups','uivDisclosures','uivFav','uivCrumbs',
               'uivCart','uivCheckout','uivPdp','uivPdpTabs','uivStickyHeader','uivPatchMenus',
-              'uivToastMarks','uivDeadLinks','uivFooterIcons','uivMascot','uivAnchorScroll'];
+              'uivToastMarks','uivDeadLinks','uivFooterIcons','uivMascot','uivAnchorScroll',
+              /* 12.13: the session's client accordion. Every name in this list is a pass
+                 that returns early when its own markup is absent, so a demo that does not
+                 carry `.cs-clients` pays nothing for the entry. */
+              'wfSessionClients'];
   init.forEach(function(n){ try{ if (typeof window[n] === 'function') window[n](); }catch(e){} });
   if (typeof FRAME_STATE === 'function') { try { FRAME_STATE(); } catch(e) {} }
   /* 7.87: `uivIcons` walks six named ids and nothing else, so a demo that has none of

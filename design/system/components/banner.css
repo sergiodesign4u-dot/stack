@@ -12,7 +12,7 @@
      .pstrip                                the «sign in» strip
      .tbanners .tbn x5                      five trust banners
      .promo                                 a wide block under a photo veil
-     .tband                                 0 instances in colour, see below
+     .tband                                 DELETED at 12.18 - see the block below
 
    THE DEAL IS A THIRD PRODUCT CARD. Its parts map one for one onto `.pcard`:
    `.hd-tag` a badge, `.hd-ph` a photograph, `.hd-brand`, `.hd-nm`, `.hd-av`
@@ -99,14 +99,36 @@
    contains a thumbnail: the strip is a sentence, a spacer and a button. The two
    rules describe a variant of it that has no markup in either layer. The grey
    `_wf.css` carries the same two dead rules and keeps them: it is frozen. */
-/* `.tband` STAYS AND THE FINDING IS WITHDRAWN. The census said 0 instances and
-   that is true of the COLOURED layer only: it is live in
-   `wireframes/coach-landing.html`, with its structure in `_wf.css`, and this is
-   the colour half of it waiting for a coloured twin. The coach flow is 102 of the
-   142 grey screens that do not have one yet - Крок 6 - and deleting the colour now
-   would mean re-deriving it from the grey layer then. Not dead. Waiting. */
-.tband{ display: flex; flex-wrap: wrap; gap: var(--space-12) var(--space-24); padding: var(--space-12) var(--space-16); border: 1px solid var(--line-hair); border-radius: var(--radius-12); background: var(--bg-surface); font-size: var(--fs-14); color: var(--text-secondary); margin: var(--space-24) 0; }
-.tband span b{ color: var(--text-primary); }
+/* `.tband` IS DELETED AT 12.18, AND 7.44's WITHDRAWAL WAS RIGHT UNTIL THE DAY IT
+   WASN'T. That step read the census's «0 instances», checked which layer the
+   count was taken on, and kept the rule with a reason: «it is live in
+   `wireframes/coach-landing.html`... this is the colour half of it WAITING for a
+   coloured twin. The coach flow is 102 of the 142 grey screens that do not have
+   one yet. Not dead. Waiting.» Exactly the right call on the day it was made.
+
+   THE TWIN ARRIVED AT STAGE 12 AND HAS NOW DECLINED THE CLASS. `coach-landing`
+   is in colour, and its trust row is `.tbanners` - the same component the home
+   page uses, four picture-cards, each a real link into the page that proves its
+   promise. So the reason «waiting for a twin» is not merely stale, it is
+   ANSWERED, and a keep-reason that has been answered is an exception covering
+   nothing. This project fails those as loudly as an undeclared case, so the rule
+   goes rather than moving to `KEPT_ON_PURPOSE` in `tools/dead-sel.mjs` with a
+   sentence nobody would ever re-check.
+
+   WHY THE TWIN DECLINED IT, measured rather than preferred. `.tband` carried
+   five claims and **three of them were already on the same page**, 1400px above,
+   as `.clv` value boxes: «Гуртові ціни», «Надійний склад і постачання»,
+   «Історія по кожному клієнту». Two rows saying the same thing twice is not a
+   band that needs pictures, it is a band that needs to stop. And its first
+   claim, «Оригінал і сертифікати на кожен товар», is the PRE-VOICE edition of a
+   string stage 05 rewrote on the home page to «Склад, походження, сертифікат» -
+   a retired wording still shipping on the public front door of the primary
+   business model. The four claims that stay are the store's own, in the exact
+   words home uses, so no product string now exists in two editions.
+
+   `wireframes/coach-landing.html` still has the grey `.tband`, and it stays: the
+   folder is frozen, and «a mistake found in the grey is named out loud and fixed
+   in the coloured copy». This is the naming. */
 /* 10.4: THE QUERY IS GONE. Five banners, and unlike the six goal tiles this row
    never insisted on a balanced arrangement - it already shipped 2+2+1 on a phone -
    so `auto-fit` is free to fill. The floor is 8rem and it is a LITERAL rather than

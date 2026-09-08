@@ -204,7 +204,19 @@
 .co-opt .op{ font-size: var(--fs-14); white-space: nowrap;
   font-family: var(--font-mono); font-weight: var(--fw-semibold); color: var(--text-secondary); word-spacing: -.1em; }
 /* the tile names itself on the first line and explains itself on the second */
-.opt-tile{ flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+/* 12.12 - `text-align: start` COMPLETES THE DECLARATION ABOVE IT, and the half
+   that was missing had been invisible for a stage. The family is built on
+   `<button>`, whose UA stylesheet sets `text-align: center`; with
+   `align-items: flex-start` every child box shrinks to its own text, so a
+   one-line label LOOKS left-aligned and nothing gives the centring away. Then
+   `coach-verify`'s middle tile - «Зал / власник / менеджер» - reached 116px of
+   sub-label inside 118px of room at 860 and above, wrapped to two lines, and
+   those two lines centred inside their box while every other label in the form
+   read from the left. One tile out of three, at two widths out of three.
+   `start` and not `left`: the product is one language today and the rule is not
+   about this one. */
+.opt-tile{ flex-direction: column; align-items: flex-start; text-align: start;
+  gap: var(--space-2); }
 .opt-tile small{ display: block; font-size: var(--fs-12); font-weight: var(--fw-medium);
   color: var(--text-secondary); }
 .opt-tile.on small{ color: var(--text-secondary); }

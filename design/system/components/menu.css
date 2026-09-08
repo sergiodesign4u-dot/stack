@@ -66,14 +66,23 @@
   padding: var(--space-8);
 }
 .menu--right .menu-pop{ left: auto; right: 0; }
-/* A menu built FROM a field keeps the FIELD's rung, not the button's. It
-   replaced a select, and a form row must not change height because the kind of
-   control changed: 44, 16px, and medium - the weight the select carried before
-   (`font: 500 15px/1.2`). A button's bold would shout a value. */
+/* A menu built FROM a field keeps the FIELD's rung, not the button's. It replaced
+   a select, and a form row must not change height because the kind of control
+   changed: 44, 16px, and medium - the weight the select carried before
+   (`font: 500 15px/1.2`). A button's bold would shout a value. With 12/16 the box
+   measured 48 and the form row grew by 4 for no reason anybody chose.
+
+   12.12: THESE FOUR NOW EXIST TWICE, and that is recorded rather than hidden.
+   `button.css` gained `.btn--field` for the city picker on `coach-verify`, which
+   needed this exact rung and could not find it because it had no name. Joining
+   one selector across the two files was tried first and withdrawn within the
+   hour: `tools/idle.mjs` failed `button.html`, because a class named in a file
+   must be shown on that file's stand page and the button page cannot show a
+   menu. The copy that ends this is a markup change - the trigger wearing
+   `btn--field` - and it moves this control's corner and alignment, so it is the
+   owner's call and sits in `backlog.md`. */
 .menu--field .menu-trig{
   min-height: var(--size-44);
-  /* the field's padding, not the button's: with 12/16 the box measured 48 and
-     the form row grew by 4 for no reason anybody chose */
   padding: var(--space-8) var(--space-12);
   font-size: var(--fs-16);
   font-weight: var(--fw-medium);

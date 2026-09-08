@@ -150,6 +150,7 @@ var DESIGN_NAV = [
   'coach-clients-empty.html',
   'coach-clients-error.html',
   'coach-clients-loading.html',
+  'coach-landing-old.html',
   'coach-home-empty.html',
   'coach-home-error.html',
   'coach-home-free.html',
@@ -268,9 +269,73 @@ var UIV_EMOJI = {
   '✈️':'telegram','✈':'telegram','📲':'viber',
   /* account (7.x) */
   '📦':'box','↻':'refresh','⎋':'logout','✎':'pen','⭳':'download','⌄':'chevron',
-  '⚠️':'alert','⚠':'alert','✓':'check','🗑️':'trash','🗑':'trash'
+  '⚠️':'alert','⚠':'alert','✓':'check','🗑️':'trash','🗑':'trash',
+  /* THE CONTENT PAGES, 26.08.2026. Owner, with a screenshot of `content-returns`:
+     «на сторінці повернення є емодзі». The body sweep added the same day makes a
+     row here enough to close a mark EVERYWHERE, so what had been eleven separate
+     screens is one list.
+
+     NOTHING IS INVENTED IN THESE ROWS. Each takes the drawing the set already
+     carries under that meaning - `truck` for the lorry, `card` for the bank card,
+     `mail` for the envelope, `ret` for the return arrow - which is reading the
+     set, not choosing for it. Both spellings get a row, bare and with U+FE0F, the
+     way the paper plane, the warning and the bin already do above: one page types
+     one, another page types the other.
+
+     `coin` takes both money marks because the set has ONE money drawing, not two,
+     and the product already sends the lozenge there. Six pictographs on these
+     pages have no drawing in the set at all and are NOT guessed into the nearest
+     shape here - they are a decision, and they are in `backlog.md`. */
+  '🕘':'clock','⏱️':'clock','⏱':'clock','💳':'card',
+  '💬':'chat','↩️':'ret','↩':'ret','✉️':'mail','✉':'mail',
+  '🚚':'truck','📄':'doc','🔄':'refresh','💰':'coin',
+  '💵':'coin','🔗':'link','🔒':'lock',
+  /* THE SIX THE SET DID NOT HAVE - drawn the same day in `design/system/icons.js`
+     on the owner's call, so these rows follow their drawings rather than reaching
+     for the nearest neighbour. Both spellings again, bare and with U+FE0F: the
+     product types the plain calendar on `content-promo` and the selector form of
+     the spanner on `content-returns`, and one row each would have closed half of
+     each pair. */
+  '🗓️':'calendar','🗓':'calendar','📅':'calendar',
+  '🛠️':'tools','🛠':'tools','🤝':'handshake',
+  '📞':'phone','🗺️':'map','🗺':'map','📱':'mobile'
 };
+/* THE SIGNS AMONG THE MAP'S OWN KEYS.
+
+   NAMED `UIV_EMOJI_SCOPED` AND NOT `UIV_SIGN_ONLY`, and the near-miss is worth
+   keeping: the first writing of this block called it `UIV_SIGN_ONLY`, on the
+   evidence that three comments in this file point at that name and `grep` found
+   no `var` for it here. It does exist - `design/system/marks.js:177` - holding
+   something else entirely, the signs that ARE controls (`✕ × ✖ ⨯` -> close). Both
+   files load on every coloured screen, `_nav.js` second, so a `var` of that name
+   here would have quietly overwritten the other and taken the close mark off
+   every dialog in the product. A name checked in ONE file is not checked.
+
+   A key is here when the character is TYPOGRAPHY as well as a mark: `›` between
+   crumbs, `★` in a rating, `✓` in a sentence, `☰` on a view toggle that must draw
+   `list` and not `burger`. Those are swapped only where a named region says they
+   are chrome, because a global pass would also redraw them where the text means
+   them. Everything NOT here is a pictograph - no Ukrainian sentence contains 🛡️ -
+   and pictographs are now swapped anywhere on the page.
+
+   THIS IS THE EIGHTH ARRIVAL OF THE STEP-7.22 SHAPE, and the seven before it were
+   all repaired the same wrong way: a region was added to a hand-kept list, and the
+   next screen built outside that list carried its emoji to the owner. Measured the
+   day this was written, over 345 pages: ELEVEN marks this map knows were still
+   letters on eight content screens. The list was never going to be finished by
+   adding to it. */
+var UIV_EMOJI_SCOPED = { '♡':1,'♥':1,'☆':1,'★':1,'◉':1,'☰':1,'▦':1,'▾':1,'▲':1,'›':1,'‹':1,
+  '✦':1,'◈':1,'↻':1,'⎋':1,'✎':1,'⭳':1,'⌄':1,'✓':1 };
+
 var UIV_RE = new RegExp('(' + Object.keys(UIV_EMOJI)
+  .sort(function(a,b){ return b.length - a.length; })
+  .join('|') + ')');
+/* DERIVED, never typed twice: a row added to `UIV_EMOJI` next month is swept by
+   the body pass the same day unless it is declared a sign. The two lists are
+   asked BOTH ways by `tools/glyphs.mjs` - a sign that is not a key of the map
+   fails as loudly as a key that is neither sign nor pictograph. */
+var UIV_PICTO_RE = new RegExp('(' + Object.keys(UIV_EMOJI)
+  .filter(function(k){ return !UIV_EMOJI_SCOPED[k]; })
   .sort(function(a,b){ return b.length - a.length; })
   .join('|') + ')');
 
@@ -547,13 +612,34 @@ function uivCurrency(root){
   });
 }
 /* walk text nodes under root, swap any mapped emoji for its SVG icon */
-function uivIcons(root){
+function uivIcons(root, re){
   if(!root) return;
-  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  /* `re && re.test` AND NOT `re ||`, and this is not defensive habit - it is a
+     real trap this file is full of. Six call sites are `.forEach(uivIcons)`, and
+     `forEach` hands the callback (element, INDEX, array). A plain `re || UIV_RE`
+     works on the first element, where the index is 0 and falsy, and throws on the
+     second, where `re` is the number 1 and `1.test` does not exist. A default
+     that is right exactly once is worse than no default. */
+  re = (re && re.test) ? re : UIV_RE;
+  /* SCRIPT AND STYLE ARE TEXT NODES TOO, and until the pass covered only named
+     regions that never mattered. Sweeping the whole body does: `account`,
+     `account-empty` and `account-loyalty-max` carry an emoji inside an inline
+     `<script>`, and replacing a character there rewrites the source of a script
+     with an element node. It would not re-execute anything - the scripts have run
+     by the time this walks - but it corrupts what `_idle.js` and its neighbours
+     read back out of script text, and it is the kind of damage that shows up
+     three steps away from its cause. Measured, not guessed: three screens. */
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, TEMPLATE: 1 };
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      return (n.parentNode && SKIP[n.parentNode.nodeName])
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }
+  });
   var hits = [], n;
-  while((n = walker.nextNode())){ if(UIV_RE.test(n.nodeValue)) hits.push(n); }
+  while((n = walker.nextNode())){ if(re.test(n.nodeValue)) hits.push(n); }
   hits.forEach(function(tn){
-    var parts = tn.nodeValue.split(UIV_RE);
+    var parts = tn.nodeValue.split(re);
     var frag = document.createDocumentFragment();
     parts.forEach(function(p){
       if(!p) return;
@@ -835,6 +921,45 @@ function uivChrome(){
      right to: a per-screen line is the defect this session has now repaired
      twice. The grid answers instead. */
   document.querySelectorAll('.ntiles').forEach(uivIcons);
+
+  /* AND THEN THE WHOLE PAGE, FOR PICTOGRAPHS ONLY - 26.08.2026, owner with a
+     screenshot of `content-returns`: «на сторінці повернення є емодзі».
+
+     Everything above this line is a region: an id, a selector, a block somebody
+     remembered to name. That list has been extended seven times and has been
+     wrong every time, because the thing it must cover is «wherever a person
+     typed an emoji», which no list can enumerate in advance. Measured over 345
+     pages the day this was written: ELEVEN marks this map knows were still drawn
+     by the font, on eight content screens - the exact screens a comment forty
+     lines above had listed as «still open» and offered to do one by one.
+
+     So the regions stay for the SIGNS, where scope is the whole point (`☰` must
+     draw `list` on a view toggle and `burger` in a header, `★` belongs to
+     `uivStarify`, `›` between crumbs is not the `›` in a sentence), and the
+     pictographs are swept off the whole body. A pictograph is unambiguous by
+     definition - no Ukrainian sentence contains 🛡️ - so there is nothing for a
+     region to protect.
+
+     LAST, DELIBERATELY. Every scoped pass above has already replaced its own
+     text nodes, so this walk cannot reach them and cannot second-guess a
+     decision one of them made. What it finds is only what nobody claimed. */
+  uivIcons(document.body, UIV_PICTO_RE);
+
+  /* THE ONE RATING IN THE PRODUCT DRAWN BY THE FONT - owner's call the same day.
+     `content-reviews` writes `★★★★★` into `.rvbig .s`, and the star is a SIGN, so
+     the body sweep above deliberately does not touch it. Every other rating here
+     - the product card, the buy box, the review row - takes ONE gold star from
+     the set plus the figure, which is the «one rating look» this file decided at
+     step 7.x; five characters on one page was the last place that disagreed. */
+  document.querySelectorAll('.rvbig .s, .rvmeta .rstars').forEach(function(el){ uivStarify(el, 1); });
+  /* `.rvmeta .rstars` IS ALREADY WIRED - inside `uivPdp()`, which does not run on
+     a content page. Fixing `.rvbig` uncovered it: the summary went to the set and
+     the four review rows underneath it stayed letters, on the same screen, two
+     blocks apart. A selector that lives inside the function for ONE screen kind
+     is a region by another name, and this is the ninth time that shape has cost
+     something. `uivStarify` returns early on an element it has already drawn, so
+     the PDP keeps its own call and nothing is drawn twice. */
+
   uivChromePaint();
 }
 
@@ -1465,6 +1590,14 @@ function uivPdpTabs(){
        the same edge in viewport coordinates plus the strip's own height */
     tabs.style.setProperty('--shelf-top', top + 'px');
     tabs.style.setProperty('--shelf-h', tabs.offsetHeight + 'px');
+    /* 12.11 - THE SCROLLPORT NEEDS THIS HEIGHT TOO and it is NOT published here.
+       `--shelf-h` above sits on the strip, which is right for the strip's own
+       fixed backdrop and unreadable from `html`. `scroll-padding-top` in
+       `base.css` reads `--shell-shelf-h`, and the publisher is
+       `system/page-index.js`: the shelf is one of five in-page index carriers in
+       this product, `content-legal` has the same problem with a strip this
+       function never sees, and two publishers of one number is the drift this
+       repository has a rule against. */
     var stuck = Math.round(tabs.getBoundingClientRect().top) <= top + 1;
     tabs.classList.toggle('stuck', stuck);
     document.body.classList.toggle('pdp-stuck', stuck);
@@ -2471,39 +2604,60 @@ function keepPlace(box, key, sel){
    new screen STATE, which is stage 12's work and not a critique repair. A link to the
    session focused on a client is honest about that; a tablist that switches nothing
    was not. */
-function wfSessionTabs() {
-  var strip = document.querySelector('.ctabs');
-  if (!strip) return;
-  strip.removeAttribute('role');
+/* wfSessionClients - THE SESSION'S CLIENTS AS AN ACCORDION, one open at a time.
+   12.13, and it replaced `wfSessionTabs()` on all eight session screens. That
+   function is gone from below - see the note where it stood.
 
-  var tabs = [].slice.call(strip.querySelectorAll('.ctab[data-client]'));
-  if (!tabs.length) return;
+   ONE OPEN AT A TIME IS THE SCREEN'S GUARANTEE, NOT A CONVENIENCE. «Швидке
+   додавання» ends in a button reading «Додати клієнту», and with two bodies open
+   that button has two possible addressees. So opening one closes the rest, and the
+   guarantee is written here rather than trusted to the person clicking.
 
-  tabs.forEach(function (t) {
-    var id = t.getAttribute('data-client');
-    var on = t.classList.contains('on');
-    var a = document.createElement('a');
-    a.className = t.className;
-    a.setAttribute('data-client', id);
-    a.setAttribute('href', 'coach-session.html?client=' + encodeURIComponent(id));
-    if (on) a.setAttribute('aria-current', 'true');
-    a.innerHTML = t.innerHTML;
-    t.parentNode.replaceChild(a, t);
+   IT DEGRADES TO NOTHING RATHER THAN TO A BROKEN SCREEN. Without this pass every
+   block renders as its header plus whichever body is not `hidden` in the markup -
+   which is exactly the state the file ships, one client open. No pass, no toggle,
+   still readable.
+
+   THE HEADER IS A `<button>` IN THE MARKUP, not a div with a click handler, so the
+   keyboard and the accessibility tree work before this file loads a line. All this
+   adds is `aria-expanded`, the body's `hidden`, and the class the edge reads. */
+function wfSessionClients() {
+  var wrap = document.querySelector('.cs-clients');
+  if (!wrap) return 0;
+  var blocks = [].slice.call(wrap.querySelectorAll('.cbasket'));
+  if (!blocks.length) return 0;
+
+  var set = function (block, open) {
+    var hd = block.querySelector('.cb-hd');
+    var bd = block.querySelector('.cb-bd');
+    if (!hd || !bd) return;
+    block.classList.toggle('open', open);
+    hd.setAttribute('aria-expanded', open ? 'true' : 'false');
+    bd.hidden = !open;
+  };
+
+  blocks.forEach(function (block) {
+    var hd = block.querySelector('.cb-hd');
+    if (!hd) return;
+    /* the markup is the source of the opening state, not this pass: whichever
+       block ships `.open` is the one the screen means to show */
+    set(block, block.classList.contains('open'));
+    hd.addEventListener('click', function () {
+      var willOpen = !block.classList.contains('open');
+      blocks.forEach(function (b) { set(b, false); });
+      set(block, willOpen);
+    });
   });
-
-  /* arrows walk the strip, because a rail of destinations is still a rail */
-  strip.addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp'
-      && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var all = [].slice.call(strip.querySelectorAll('.ctab'));
-    var i = all.indexOf(e.target.closest('.ctab'));
-    if (i < 0) return;
-    e.preventDefault();
-    var next = all[i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1)];
-    if (next) next.focus();
-  });
+  return blocks.length;
 }
 
+/* wfSessionTabs() IS DELETED - 12.13. It turned the session's client tabs into
+   links, walked them with the arrows and set `aria-current`, and it had a caller
+   on all eight session screens until this step. None now: the tab strip is a
+   column of `.cbasket` blocks and `wfSessionClients()` above owns it. Removed
+   rather than left as a pass that returns on its first line - a function nobody
+   calls is the JavaScript half of a dead selector, and this repository deletes
+   those instead of correcting them. */
 function wfClientSplit() {
   var list = document.querySelector('.clist');
   if (!list) return;

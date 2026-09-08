@@ -116,7 +116,7 @@ if (!r) {
   l.stop(); srv.stop(); process.exit(1);
 }
 /* THE FREEZE IS RIGHT FOR A CENSUS AND WRONG FOR A PHOTOGRAPH, and this is the
-   third separate cause of a blank crop found in one session.
+   third separate cause of a blank crop found in one session (a FOURTH is below).
    `cdp.mjs` pins every animation at its FIRST FRAME on purpose - a before/after
    pass otherwise returns 56 rows of skeleton pulse, and its header explains why.
    But a page that fades its sections in has `opacity: 0` at frame zero, so the
@@ -133,6 +133,47 @@ await conn.send('Runtime.evaluate', { expression:
      st.textContent = '*, *::before, *::after { animation: none !important; }';
      document.head.appendChild(st); })()`, returnByValue: true }, s.sessionId);
 await new Promise(r => setTimeout(r, 60));
+/* THE FOURTH CAUSE OF A BLANK CROP, and this one photographs a picture that IS
+   THERE. `loading="lazy"` starts its fetch when the element nears the viewport -
+   which is the `scrollIntoView` in the expression above, i.e. AFTER `visit()`
+   has already declared the network idle and handed control back. Sixty
+   milliseconds later the bytes are still on the wire, and `captureBeyondViewport`
+   obligingly photographs an empty box: the right size, in the right place, with
+   `naturalWidth` 0. Measured on `coach-landing .finalcta` - rect 240 x 240,
+   `complete: false`, and a dark rectangle where the mascot stands. Nothing in
+   the output said so; the file was written, the dimensions printed, and the
+   crop looked like a design decision.
+
+   THE WRONG VERSION WAS A LONGER SLEEP. 300ms fixed this one crop on this
+   machine and says nothing about a slower one - **a wait that has to be guessed
+   is the sign the question is wrong.** The question is «is every picture in this
+   document loaded», and `img.complete` plus the `load` event answers it with no
+   threshold at all. The 3s race is a floor under a file that 404s, not the
+   mechanism: `error` resolves the same promise, so a broken image costs one
+   listener rather than three seconds.
+
+   AND WAITING WAS ONLY HALF OF IT - the first writing of this block still
+   photographed a hole, one scroll position later. Cropping `.finalcta` worked,
+   because centring that element puts it in the viewport and the lazy fetch
+   starts; cropping `main` centres a 3119px column, so the same picture sits
+   1500px below the fold, **never enters the threshold, and never starts**. The
+   wait is then correct and useless: no `load` event is coming, so the race runs
+   its full 3 seconds and the shot is taken of an empty box anyway. **A wait
+   answers «has it finished»; it cannot answer «has it begun».**
+   `i.loading = 'eager'` is what begins it - setting the property on an image
+   that has not loaded starts the fetch immediately - so the two lines together
+   say «start every picture, then wait for every picture». This is a change to
+   the page, and it belongs beside the animation removal above for the same
+   reason: a photograph wants the settled page, and `lazy` is a decision about a
+   VISIT rather than about the picture. */
+await conn.send('Runtime.evaluate', { expression:
+  `Promise.race([
+     Promise.all([].map.call(document.images, i => { i.loading = 'eager'; return i; })
+       .map(i => i.complete ? Promise.resolve()
+       : new Promise(res => { i.addEventListener('load', res, { once: true });
+                              i.addEventListener('error', res, { once: true }); }))),
+     new Promise(res => setTimeout(res, 3000))
+   ]).then(() => 1)`, awaitPromise: true, returnByValue: true }, s.sessionId);
 const shot = await conn.send('Page.captureScreenshot',
   { format: 'png', captureBeyondViewport: true, clip: { ...r, scale: 2 } }, s.sessionId);
 writeFileSync(out, Buffer.from(shot.data, 'base64'));

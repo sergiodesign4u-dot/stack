@@ -64,6 +64,58 @@ const semantic = (() => {
    derive, so a new one is appended LAST and that is said out loud rather than
    dressed as a derivation. Moving it is one cut and paste; not having it is a
    page that documents a component without saying what the component reads. */
+/* 12.21 - A THIRD KIND, AND THE INSTRUMENT COULD NOT SEE IT. Until this step the
+   set of names a component reads was split in two, «semantic role» or
+   «primitive», and the split was decided by ONE question: does the semantic half
+   of `tokens.css` name it. Every name that failed that question fell into
+   «primitive» by default, including a name that is in NEITHER half of
+   `tokens.css` and is not a token at all.
+
+   `scrollstory.css` produced three of them at once - `--story-t`, `--story-u` and
+   `--story-q` - because `scrollstory.js` writes them onto the element every frame
+   and the css reads them. They are RUNTIME variables: a channel between a script
+   and a stylesheet, with no value in the token file, no theme pair and nothing
+   for `map.mjs` to invert into. Filed as primitives they would have sat in the
+   stand's token table looking exactly like `--space-16`, and the first person to
+   go looking for `--story-t` in `tokens.css` would have found nothing and believed
+   the file was wrong.
+
+   So the question is asked in the other direction too, which is the rule this
+   repository already runs on: a name is a TOKEN if `tokens.css` declares it, in
+   either half. What is left is named out loud as its own list rather than
+   absorbed into a neighbouring one - and it is checked, because a declared list
+   is asked BOTH ways: a runtime variable that no script in `design/system/`
+   writes is a channel with nothing on the other end, and that is a defect the
+   old two-bucket split could never have reported. */
+const declared = new Set([...strip(TOKENS)
+  .matchAll(/(?:^|[{;])\s*(--[a-z0-9-]+)\s*:/gm)].map(m => m[1]));
+
+/* AND A FOURTH, WHICH THE FIRST RUN ALSO FOUND. `--shell-left` is not a token and
+   it is not written by any script either: `design/_stand.css` declares it, at
+   `:root`, 0px narrow and 216px wide. It is a variable that belongs to ANOTHER
+   STYLESHEET, and reporting it as «nobody writes this» would have sent whoever
+   read that line looking for a script that was never supposed to exist. So the
+   sheets are read too, and the leftover - read by a component, declared in no
+   stylesheet at all - is the only list that owes a writer. */
+const SHEETS = (function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+    e.isDirectory() ? walk(join(dir, e.name))
+      : e.name.endsWith('.css') ? [readFileSync(join(dir, e.name), 'utf8')] : []);
+})(join(ROOT, 'design')).join('\n');
+const inSheets = new Set([...strip(SHEETS)
+  .matchAll(/(?:^|[{;])\s*(--[a-z0-9-]+)\s*:/gm)].map(m => m[1]));
+/* THE CORPUS OF WRITERS IS EVERY SCRIPT THE PRODUCT LOADS, not `design/system/`
+   alone, and the first run of this check proved why: it reported that nobody
+   writes `--shell-top-live`, which four components read and which
+   `uivStickyHeader()` has published since 12.10 - from `design/_nav.js`, one
+   directory up. A checker whose corpus is narrower than the thing it checks
+   reports absence and means «I did not look there». */
+const SCRIPTS = (function walk(dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+    e.isDirectory() ? walk(join(dir, e.name))
+      : e.name.endsWith('.js') ? [readFileSync(join(dir, e.name), 'utf8')] : []);
+})(join(ROOT, 'design')).join('\n');
+
 const APPLY = process.argv.includes('--apply');
 const want = process.argv.slice(2).filter(a => !a.startsWith('-'));
 const files = readdirSync(CDIR).filter(f => f.endsWith('.css'))
@@ -71,7 +123,7 @@ const files = readdirSync(CDIR).filter(f => f.endsWith('.css'))
   .filter(n => !want.length || want.includes(n))
   .sort();
 
-let bad = 0, noPage = [], noTable = [];
+let bad = 0, orphaned = 0, noPage = [], noTable = [], runtimeRows = [];
 
 for (const name of files) {
   const page = join(KDIR, name + '.html');
@@ -89,8 +141,24 @@ for (const name of files) {
      believed the page over the checker and went to look. A declaration begins
      after `{` or `;` or a line start; that is the whole rule. */
   const own = new Set([...body.matchAll(/(?:^|[{;])\s*(--[a-z0-9-]+)\s*:/gm)].map(m => m[1]));
-  const reads = new Set([...body.matchAll(/var\(\s*(--[a-z0-9-]+)/g)]
-    .map(m => m[1]).filter(t => !own.has(t)));
+  const asked = [...body.matchAll(/var\(\s*(--[a-z0-9-]+)/g)]
+    .map(m => m[1]).filter(t => !own.has(t));
+  /* see «A THIRD KIND» at the head of this file */
+  const outside = [...new Set(asked)].filter(t => !declared.has(t)).sort();
+  const reads = new Set(asked.filter(t => declared.has(t)));
+  /* declared by another stylesheet -> it has an owner and owes no script */
+  const sheet = outside.filter(t => inSheets.has(t));
+  const runtime = outside.filter(t => !sheet.includes(t));
+  const orphan = runtime.filter(t => !SCRIPTS.includes(t));
+  /* THE TWO COUNTERS ARE SEPARATE ON PURPOSE. «The stand's table drifted from the
+     file» and «this stylesheet waits on a value nobody supplies» are different
+     defects with different repairs, and one number covering both would report a
+     drift that is not there the day the orphan is fixed, and hide the orphan
+     every day the tables are clean. */
+  if (runtime.length || sheet.length) {
+    runtimeRows.push([name, runtime, orphan, sheet]);
+    if (orphan.length) orphaned++;
+  }
 
   const html = readFileSync(page, 'utf8');
   const tbl = html.match(/Семантичні ролі[\s\S]*?<\/table>/);
@@ -142,7 +210,23 @@ for (const name of files) {
   console.log('   -> переписано: ' + rolesList.length + ' ролей, ' + primList.length + ' примітивів');
 }
 
-console.log('\n' + files.length + ' компонентів  ·  розійшлось: ' + bad);
+console.log('\n' + files.length + ' компонентів  ·  таблиця розійшлась: ' + bad +
+  '  ·  змінна без письменника: ' + orphaned);
+
+/* THE THIRD KIND, NAMED OUT LOUD. Zero here is a number too: it says no
+   stylesheet in the system is waiting on a value a script has to supply. */
+if (!runtimeRows.length) {
+  console.log('змінна поза tokens.css (час виконання або чужий аркуш): 0');
+} else {
+  console.log('змінна поза tokens.css (час виконання або чужий аркуш):');
+  for (const [name, list, orphan, sheet] of runtimeRows) {
+    const bits = [];
+    if (list.length) bits.push(list.join(' ') +
+      (orphan.length ? '   НІХТО НЕ ПИШЕ: ' + orphan.join(' ') : ' (скрипт пише)'));
+    if (sheet.length) bits.push(sheet.join(' ') + ' (оголошено в іншому аркуші)');
+    console.log('   ' + name + '.css  ' + bits.join('  ·  '));
+  }
+}
 /* THE IDLE CONTROL. A component with no page and a page with no table are both
    holes this check would otherwise pass over in silence, and silence is what it
    exists to end. */

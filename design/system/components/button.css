@@ -222,6 +222,67 @@
   padding-inline: clamp(1rem, 0.64rem + 1.6vw, 1.5rem);
   font-size: clamp(1rem, 0.91rem + 0.4vw, 1.125rem); }
 
+/* ---- the rung of a button that STANDS IN A FORM ROW - 12.12 ----------------
+   `menu.css` has said this since stage 07 and said it well: «A menu built FROM a
+   field keeps the FIELD's rung, not the button's. It replaced a select, and a
+   form row must not change height because the kind of control changed: 44, 16px,
+   and medium. A button's bold would shout a value.» What it did not do is give
+   the rung a name, so the second control that needed it did not find it.
+
+   THE SECOND CONTROL IS THE CITY PICKER ON `coach-verify`. It wears
+   `btn--outline btn--full` - the same three classes `checkout.html` puts on
+   `.co-city`, and 7.96 was right to delete its private box in favour of the atom.
+   Measured against `#cvname` in that same form: **52 tall against 44, an 8px
+   corner against 12, 12/16 of padding against 8/12, and content centred while
+   every other row in the form reads from the left.** Four differences, all of
+   them saying «I am a button» inside a stack that is not made of buttons.
+
+   AND THE THIRD CONTROL WAS THE FIRST ONE ALL ALONG - 12.14. This block used to
+   read, right here, that «the two instances stand in different PLACES: on
+   checkout the control sits among BUTTONS and takes `align-self: flex-start`; on
+   coach-verify it stands in a column of fields». That was written from the class
+   list and never measured, and it is wrong. `.co-sub` on `checkout` is a flex
+   COLUMN holding exactly two controls - `.co-city` and the `.field` that takes
+   the branch number - so the checkout twin stood in a column of fields too, with
+   the same four rungs wrong and a fifth of its own (a 14.5px word at 390 against
+   the field's 16, left over from a 10.4 ramp). The owner found it one screen
+   later, which is the only reason it is here rather than shipped. `.co-city`
+   wears `btn--field` now; the numbers are in `checkout-form.css`.
+
+   A sentence that explains why a rule does NOT apply somewhere is a claim about
+   that place, and it is owed the same measurement as the rule itself. This one
+   bought the atom an exception it never needed.
+
+   THE FIRST WRITING SHARED ONE SELECTOR WITH `menu.css` AND THE INSTRUMENTS SAID
+   NO - which is worth more than the tidiness it was chasing. The block read
+   `.btn--field, .menu--field .menu-trig{...}`, so the four declarations lived in
+   one place. Then `tools/idle.mjs` failed `button.html`: a class named in this
+   file has to be SHOWN on this file's stand page, and the button page cannot
+   show a menu - the control belongs to `menu.html`. A selector list is not a
+   free way to share a decision; it moves ownership too.
+
+   So the four are written twice, on purpose and said out loud. They are ONE
+   decision - `menu.css` wrote it first and wrote it well - and the repair that
+   actually removes the second copy is a MARKUP one: `uivMenuFromSelect` emits
+   `btn--outline menu-trig`, and emitting `btn--outline btn--field menu-trig`
+   instead would leave menu.css with nothing to say about the rung. That also
+   moves the trigger's corner from 8 to 12 and its content to the left on every
+   screen a select-menu stands on, which is a visible change and therefore the
+   owner's, not a side effect of this one. It is in `backlog.md` with the count. */
+.btn--field{
+  min-height: var(--size-44);
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-medium);
+}
+/* `text-align` as well as `justify-content`, and the second one is the latent
+   half: the family is built on `<button>`, whose UA sheet centres text, and that
+   only shows when something WRAPS. `radio.css` paid for exactly this on the same
+   screen the same day - one tile in three wrapped its sub-label and centred it
+   inside a form that reads from the left. A city name is one word today. */
+.btn--field{ border-radius: var(--radius-12); justify-content: flex-start;
+  text-align: start; }
+
 /* ---- width --------------------------------------------------------------- */
 /* Width is not a size: it never changes which finish a button has. Measured at
    step 6.1 - 47 forms are auto and 7 are full, so full is the named exception. */
@@ -334,6 +395,7 @@
 }
 .btn--outline:hover{ border-color: var(--line-action); color: var(--text-action); }
 .btn--outline:active{ background: var(--bg-action-soft); }
+
 
 /* ---- finish: ghost -------------------------------------------------------
    Nothing at rest, a warm ground under the cursor. The reference is the header

@@ -2511,3 +2511,291 @@ size.
 **Zero looks like:** four `<a class="wff-tc">` with the node's own destinations, `focus-visible` from
 the system, and `a11y.md` gaining the row. **Measured today:** `document.querySelectorAll('.wff-tc a')`
 returns 0 on every coloured screen.
+
+
+## Six glyphs put paint outside the safe area - open, and none of them is new
+
+`design/kit/icons.html` measures the live set on open and names them: `spark`, `bell`, `card`,
+`cart`, `sun`, `cap`. Paint runs past `2..22` - `spark` and `sun` by a full module on both axes,
+`bell` and `cart` on one.
+
+**Found on 26.08.2026 while adding six drawings**, by asking that page whether the NEW ones cross the
+line. They do not; these six already did. Nothing was changed about them in that step, because a
+glyph's geometry is a drawing decision and six of them is not a side effect of adding a seventh.
+
+**Zero looks like:** `n-safe` reads 0 on `design/kit/icons.html`. **Today it reads 6**, and the page
+prints the exact overrun per axis for each.
+
+## `content-legal` keeps a third carrier for its index - open, owner's call
+
+**Measured 01.09.2026, when the owner asked why the table of contents on `content-delivery` sits as
+a box at the top of the page instead of beside the text.** The honest answer was that nobody had
+decided it: the grey layer drew that box at stage 04, the rollout renders the grey and invents
+nothing, and stage 10's width audit gave the screen one line about its BODY - the furniture around
+the body was never a row in that table. Three service screens now grow a sticky rail at 860 and one
+pass marks the section you are reading on every carrier in the product.
+
+**What was NOT taken.** `content-legal` keeps `.chips--sticky` - a pinned horizontal strip of pills -
+on every width, so on a wide screen the product answers «where am I in this document» in two shapes:
+a vertical rail on three service pages and a horizontal strip on the fourth. That is not an oversight.
+The strip is a decision of 12.10 with measured arithmetic under it (the header publishes its height,
+and eight pixels of every pill used to sit behind it), and swapping a carrier that works is the
+owner's call rather than a side effect of a step about a different page.
+
+**The numbers if it is taken.** Three sections, the longest label «Політика конфіденційності» at 190px,
+so it fits `--container-index` (256) with room. The strip is 65px tall and stands at y=319; the rail
+would return those 65px to the prose and put the index beside 2814px of document instead of above it.
+The cost is the phone: the strip is the only in-page index in this product that stays with you while
+you scroll, and a vertical box of three entries is about 116px, which sticks acceptably where
+`content-delivery`'s five entries at 221px do not.
+
+**Zero looks like:** `tools/page-index.mjs --census` prints one carrier shape for every service page.
+**Today it prints two** - `Зміст сторінки` on three pages and `Розділи` on `content-legal`.
+
+## The in-page index does not stay with you on a phone - open, and it is the same question
+
+Below 860 every carrier except `content-legal`'s strip scrolls away with the page. On
+`content-delivery` that is 221px of index over 4236px of document: it is on screen for the first
+eighth of the page and absent for the rest, which is where «where am I» is actually asked. A vertical
+list of five entries cannot stick - it would take a quarter of a phone screen - so the answer, if
+there is one, is the shape `content-legal` already uses, and that makes this entry and the one above
+it two halves of one decision.
+
+**Zero looks like:** a carrier that is pinned on narrow widths on every service page. **Today one of
+five is.**
+
+
+## The six service pages now sit in two frames - open, and it is the tail of one decision
+
+**01.09.2026.** `content-about`, `content-delivery` and `content-returns` carry an index rail, so
+`.wf-page` narrows to the pair - 1014px - and the whole column centres. `content-contacts`,
+`content-guarantee` and `content-legal` carry no rail, so they keep the 1200 frame with their prose
+against the left edge and about 480px of air beside it at 1600.
+
+**This is not a defect of either rule and it is not invisible either.** Two service pages of the same
+product, opened one after the other, put their first line in two different places. The three fixes
+are all real decisions and none of them is free: give the other three a rail (needs an index each,
+and `content-contacts` has no sections at all); narrow every service page to the document frame
+whether or not it has a rail; or accept that a page with a rail is a different shape from a page
+without one. **The third is what stands today, unchosen.**
+
+**Zero looks like:** one frame width across the six. **Today it is two** - 1014 on three pages and
+1200 on three.
+
+## The form-row rung is written twice, and the copy ends in the markup - open, owner's call
+
+**02.09.2026.** `menu.css` has carried the sentence since stage 07: «a menu built FROM a field keeps
+the FIELD's rung, not the button's - a form row must not change height because the kind of control
+changed: 44, 16px, medium». It was right, and it had no NAME, so when the city picker on
+`coach-verify` needed the same rung a stage later it could not find it and stood there at the
+button's 52.
+
+`button.css` names it `.btn--field` now, and the four declarations exist in both files. Sharing one
+selector across them was tried and withdrawn inside the hour: `tools/idle.mjs` failed `button.html`,
+because a class named in a file has to be shown on that file's stand page and the button page cannot
+show a menu. **A selector list is not a free way to share a decision - it moves ownership too.**
+
+**What actually removes the copy is a markup change:** `uivMenuFromSelect` emits
+`btn--outline menu-trig`, and emitting `btn--outline btn--field menu-trig` would leave `menu.css`
+with nothing to say about the rung. It also moves the trigger's corner from 8 to 12 and its content
+from centred to the left on every screen a select-menu stands on. That is a visible change, so it is
+the owner's and not a side effect of a step about a different screen.
+
+**Zero looks like:** `tools/dupe.mjs` finding no group that is `min-height + padding + font-size +
+font-weight` in two files. **Today it is one group of four declarations**, which sits in the idiom
+range and does not fail the run - which is exactly why it needs a line here instead.
+
+## `.ccard` still pads at 15px - open, and it is the last of the coach flow's off-ladder three
+
+`coach-clients.css` carried three numbers on no rung, each with its own `[?]`: `.cl-tools` at
+`gap: 9px; margin: 18px 0 4px`, `.clist` at `margin-top: 14px`, and `.ccard` at `padding: 15px 16px`.
+**The first two were closed on 02.09.2026 because they were causing the defect the owner pointed
+at** - the 14 sat on one column of a two-column split, so the panel beside the list began 14px higher
+than the first card. The 15 causes nothing: it is a card's inner padding, and moving it to 16 changes
+the height of every client card on four screens for no reason anybody has asked for yet.
+
+**Zero looks like:** no literal length in `coach-clients.css` outside a query. **Today it is one.**
+
+## The two city pickers now agree on everything but one weight - open, owner's call
+
+**02.09.2026.** `checkout`'s `.co-city` and `coach-verify`'s `.city-chip` are the same control on two
+screens, and after 12.14 they measure the same: 44 tall, a 12px corner, 8/12 of padding, content read
+from the left, a 16px value, a 20px place mark, and a `--fs-12` muted change word pushed to the far
+end of the row. **One declaration is still different: the change word's weight.**
+`.city-chip .ch` is `--fw-bold`, `.co-city .note` is `--fw-semibold`. A third instance,
+`.co-saved .ch` in this same file, is `--fw-semibold` - so it is two against one and the odd one out
+is the coach's.
+
+**It was not changed here on purpose.** The step was about `checkout`, and moving `coach-verify`'s
+weight is an edit to a screen the owner has already looked at and accepted, for a difference of one
+step at 12px in muted grey. Measured, the two words come out 66.23 and 67.16 wide - under a pixel
+apart - which is why nothing on either screen looks wrong today and why this is a line here rather
+than an edit.
+
+**Zero looks like:** one weight for «the change word beside a city value», in one place. **Today it
+is two weights over three instances.**
+
+## A media query's unit: 86 in px against 9 in rem - open, owner's call
+
+**02.09.2026.** Counted across `design/system/`: **86 `min-width` queries written in px and 9 written
+in rem.** Both forms pass `tools/bp.mjs`, because it asks whether the number is in the registry and
+`53.75rem` resolves to the registered 860. Neither form is wrong; having both is.
+
+**The argument for rem is not taste.** A px query does not move when a person sets a larger default
+text size; a rem one does, so the layout changes shape at the same POINT IN THE TEXT rather than at
+the same point in the glass. Stage 10 already moved the type ramp from px to rem value for value for
+exactly this reason, and `tools/accept.mjs --text200` exists to ask the question. Nothing has ever
+asked it of the queries.
+
+**The argument against changing is the count.** 86 rules across 95 files, each of which would need
+its own measurement at 200% text before anyone could say the move improved anything - and a bulk
+sed over that set is the hand fix this project forbids, wearing a script.
+
+**What is settled here and now:** `coach-landing.css` writes the 860 boundary FOUR times and all four
+say `860px`. One file stating one boundary in two units is the same defect 10.4 round 3 found in this
+very file (479 against 480) and it does not ship, whatever the system-wide answer turns out to be.
+
+**Zero looks like:** one unit for every `min-width` in `design/system/`, and a measured reason for
+which one. **Today it is two units, 86 against 9.**
+
+## `microcopy.md` has no membership check against the corpus - open, and it is an INSTRUMENT gap
+
+**02.09.2026.** Every declared list in this project is asked BOTH ways: membership («is each thing on
+the list really in the product?») and existence («is each thing in the product really on the list?»).
+`tools/inventory.mjs` asks both of a component. `tools/dead-sel.mjs` asks both of a selector.
+`design/visuals/README.md` states the rule for images in one sentence - «an image with no row here, or
+a row with no screen, is the same defect in two directions» - and `tools/glyphs.mjs` asks both of a
+mark.
+
+**Nothing asks it of a product string.** `voice/docs/microcopy.md` is 3220 rows naming what every
+screen says, and there is no check that a row still has a screen, or that a screen's string still has
+a row.
+
+**It cost a defect the same afternoon it was noticed.** 12.15 deleted the hero's hatch and the label
+printed inside it; the row `| Hero | підпис поля | Мультиклієнтська сесія замовлення | art
+placeholder |` stayed. One hour, one file away, and the only reason it was found is that 12.16 edited
+the five rows directly beneath it. A row nobody deletes reads as a string the product still says.
+
+**What the check would ask.** For each row, does its text appear on any screen of its zone's page
+(after the icon and mark passes have run, since a leading emoji is a mark and not a word)? And for
+each visible product string on a screen, is there a row? Both counts printed, both zeros named. The
+hard part is not the walk, it is the MATCH: strings carry `{placeholders}`, `[?]` markers, `[UGC]`
+values and dynamic numbers, so a naive equality test would report hundreds of false rows and be
+switched off within a day. The wrong versions have to be written beside it.
+
+**Zero looks like:** a row in `tools/` that reads `microcopy N rows · без екрана: 0 · рядок без
+екрана: 0`. **Today there is no such row, and the number is unknown** - which is worse than a number
+that is wrong, because nobody is arguing with it.
+
+## `fluid` means two things in the Width column - open, and it is an INSTRUMENT question
+
+**02.09.2026.** `tools/inventory.mjs` labels a component `fluid` when its css matches
+`auto-fit|auto-fill|minmax\(|flex-wrap`. Three of those four say the same thing - **the browser
+chooses how many tracks there are**. The fourth does not: `minmax(0, 1fr)` is the min-width guard this
+project writes everywhere, because *a grid item's automatic minimum size is its CONTENT, not zero*,
+and a single long word in a `1fr` track blows the whole row.
+
+`coach-landing.css` demonstrated both inside one afternoon. At 12.16 the row lost `fluid` because the
+five value labels stopped being a wrapping chip row - a true reading. At 12.19 it regained `fluid`
+because the closing band's grid is `minmax(0, 1fr) 15rem` - a guard, not a choice. **The same word,
+the same column, two different facts, and nothing in the output distinguishes them.**
+
+**Why it is not fixed here.** Splitting the label costs a second word in a column that 94 rows carry,
+and every row would have to be re-read to know which of the two it meant all along - some files hold
+both. That is a corpus pass, not an edit, and the wrong version is obvious enough to write down now:
+**matching `minmax\(` and calling the result «not fluid» would be wrong too**, because
+`repeat(auto-fit, minmax(8rem, 1fr))` contains it and is the fluid case exactly.
+
+**Zero looks like:** two words - say `fluid` for a browser-chosen track count and `guard` for a
+min-width floor - and a row that carries whichever it actually has. **Today it is one word over 94
+rows, and nobody knows how many of them mean which.**
+
+---
+
+## OPEN 12.20 - our own tub is labelled with another company's product name
+
+**Where.** `design/_nav.js:783`. The mega-menu's product placeholder injects
+`visuals/product-whey.png` with `alt="Gold Standard 100% Whey"`.
+
+**Why it is a defect now and was only a smell before.** That render is the **Stack** pack: black tub,
+white Stack wordmark, orange S. The alt text names a product of Optimum Nutrition. Until 03.09.2026 it
+was possible to read the file as a placeholder standing in for a catalogue item; on that date the
+owner ruled that **Stack has its own line**, and a placeholder cannot stand in for a competitor's
+product while wearing our mark. The string also reaches a screen reader, which is the one reader who
+gets the wrong brand and nothing else.
+
+**Why it is not fixed here.** The alt is one line, but the question under it is not: if the shop
+carries its own line AND the brands `brands/` shows, then the mega-menu placeholder has to decide
+which it is showing, and that decision belongs with whoever writes the catalogue. Renaming the alt
+without that decision just moves the guess.
+
+**Zero looks like:** the placeholder names what the picture actually is, and no product string in the
+repository names a brand the picture does not carry. **Today it is one line, and it says the opposite
+of the pack it points at.**
+
+**Related, and outside this repository:** the UGC voiceover for the same shop says «Тут немає власної
+марки. Тільки бренди, які ти й так знаєш із залу». After the ruling that sentence is false. It lives
+in the Ad AI project, not here, and it is written down here only because the contradiction was found
+here and would otherwise be found by an audience.
+
+---
+
+## CLOSED 12.21 - the sheet is one image, and one image is one point of failure
+
+**Closed by the rebuild rather than by a repair, and the difference is worth the line.** The item
+below was written against a build in which the claims and the film shared a fate: the beats' resting
+state came on with `is-live`, `is-live` came on with the section, and only the film could lift them
+again. The 12.21 rewrite separated the two by accident of a better structure - `run()` builds the
+layer painter and the reels independently, and the painter runs every frame whether or not a single
+sheet ever decodes. So a sheet that 404s now leaves exactly what the item asked for: the poster on
+the stage, the title card and every claim arriving and leaving normally, and nothing on screen that
+looks broken. Measured, not assumed: both sheet URLs blocked at the network layer
+(`Network.setBlockedURLs`), page reloaded, and the section read back `is-live` on, both canvases at
+opacity 0, the poster loaded at its natural 1280 and painted, and the layers still arriving one at a
+time - the title card alone at p=0, the fourth claim alone at p=0.6.
+
+**What is still true:** there is no `error` handler and no second attempt, so a person on a bad
+connection sees a still photograph where a film was meant to be and is never told. That is a smaller
+defect than the one below and it is the same owner's call - a poster is a finished page, and saying
+«video failed» on a page that sells may be worse than saying nothing.
+
+## OPEN 12.21 - a stylesheet waiting on a value nobody in `design/` supplies
+
+**Where.** `design/system/components/nav-drawer.css:33` and `search-overlay.css:42` and `:44`, all
+three reading `var(--dr-top, 56px)`.
+
+**Who found it.** `tools/roles.mjs`, at 12.21, on the run that taught it a class it could not see
+before: a `var()` name that is in NEITHER half of `tokens.css`. Splitting those out immediately
+answered a question nobody had asked - who writes them - and two came back with no writer at all.
+
+**What is true today.** `wfDrawerTop()` exists and publishes `--dr-top`, and it lives in
+`wireframes/_nav.js`. The coloured product loads `design/_nav.js`, which has no such function, so on
+every coloured page the drawer and the search panel take the literal fallback instead of the measured
+header. 56px against the 57px the shell actually publishes as `--shell-header-h`: one pixel, and the
+point is not the pixel. The channel has nothing on the other end, and the fallback is what hid it.
+
+**Why it is not fixed here.** It is the shell, not this component, and 12.21 is a step about one
+page's film. Touching `design/_nav.js` puts every screen back through acceptance.
+
+**Zero looks like:** `roles.mjs` reports «змінна без письменника: 0». **Today it reports 2.**
+
+## OPEN 12.20 - superseded, see CLOSED 12.21 above
+
+**Where.** `design/system/scrollstory.js`, and `visuals/coach-box-fill.jpg` behind it.
+
+**What is true today.** The film loads as a single 1006 KB jpg, and the canvas fades in only in that
+image's own `load` handler - so a failed or slow sheet leaves a real poster on screen and the page is
+finished rather than broken. That half is done and measured.
+
+**What is not.** There is no `error` handler and no second attempt. A sheet that 404s or dies mid-
+transfer leaves `is-live` on the section for ever, which means the five claims sit at 35% opacity
+with nothing ever raising them - the beats' observer is independent of the film, so they do get
+`is-in`, but a person on a bad connection watches a poster and a dimmed list and has no idea anything
+was meant to happen.
+
+**Why it is not fixed here.** The honest fix is not a retry, it is a decision about what the section
+IS when its film cannot arrive: a poster with an undimmed list, or no story at all. That is the
+owner's call about a page that sells, not a script's.
+
+**Zero looks like:** a sheet that fails takes `is-live` off with it, and the section falls back to
+exactly what a phone gets. **Today a failed sheet leaves a state that only success can clear.**

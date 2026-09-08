@@ -23,7 +23,7 @@
 <div class="kp-eyebrow">Компонент · рівень 2</div>
 <h1 class="kp-h1">Банер</h1>
 <p class="kp-lead">Шість непов'язаних блоків під одним ім'ям файлу, і всі шість живуть рівно на чотирьох екранах - головній у чотирьох станах. Це не компонент, це стилевий лист головної сторінки.</p>
-<div class="kp-meta"><span class="kp-tag">рівень 2</span><span class="kp-tag">design/system/components/banner.css</span><span class="kp-tag">269 рядків</span><span class="kp-tag">75 селекторів</span><span class="kp-tag">6 блоків</span><span class="kp-tag">11 екранів</span></div>
+<div class="kp-meta"><span class="kp-tag">рівень 2</span><span class="kp-tag">design/system/components/banner.css</span><span class="kp-tag">291 рядок</span><span class="kp-tag">73 селектори</span><span class="kp-tag">6 блоків</span><span class="kp-tag">11 екранів</span></div>
 
 <section class="kp-sec"><div class="kp-sh">Шість блоків, чотири екрани</div>
 <p class="kp-p">Заміряно в браузері на 390, 720 і 1280 по всіх 39 кольорових екранах. Кожен блок цього файлу рендериться на <code>home-buyer</code>, <code>home-cart</code>, <code>home-coach</code> і <code>index</code> - і більше ніде.</p>
@@ -33,7 +33,7 @@
 <tr><td><code>.pstrip</code></td><td>1</td><td>смуга «увійдіть» з кнопкою</td></tr>
 <tr><td><code>.tbanners</code> <code>.tbn</code></td><td>1 · <b>5</b></td><td>п'ять банерів довіри</td></tr>
 <tr><td><code>.promo</code></td><td>1</td><td>широкий блок під фотовуаллю</td></tr>
-<tr><td><code>.tband</code></td><td><b>0</b></td><td>смуга довіри - жива в сірому шарі, чекає кольорового двійника</td></tr>
+
 </tbody></table></div>
 <p class="kp-p"><b>Розбити файл на шість - не робота цього кроку.</b> Від імені файлу залежать реєстр, вітрина і рахунок молекул, а звести імена угоди до імен картки - це підмітання розмітки. І те, і те - Крок 6, після етапу 09. Цей крок робить інше: перестає давати файлу брехати про свій вміст і бере два факти, які не просто тісні, а неправильні.</p></section>
 
@@ -86,10 +86,8 @@
   </div>
   <div class="kp-lbl">широкий промо · .promo</div>
   <div class="promo"><div class="pt">Знижки тижня - до −25% на протеїн і креатин</div><div class="ps">Спокійно, без таймерів. <a href="#">Усі акції →</a></div></div>
-  <div class="kp-lbl">смуга довіри · .tband - перший кольоровий екземпляр</div>
-  <div class="tband"><span>Сертифікат на <b>кожну</b> партію</span><span>Доставка <b>1-2 дні</b></span><span>Повернення <b>14 днів</b></span></div>
 </div>
-<div class="kp-cap">останній блок - <code>.tband</code> - у продукті поки не рендериться ніде: він живий у <code>wireframes/coach-landing.html</code>, а кольорового двійника коучівський потік ще не має. Тут видно, як він виглядатиме, коли з'явиться</div>
+<div class="kp-cap"><b>Тут стояв четвертий блок, <code>.tband</code>, і на 12.18 його видалено.</b> 7.44 залишив правило з причиною «кольоровий двійник ще не приїхав - це його половина, яка чекає», і на той день це було правильно. Двійник приїхав на етапі 12 і <b>відмовився від класу</b>: смуга довіри на <code>coach-landing</code> - це <code>.tbanners</code>, ті самі чотири картки-посилання, що на головній. Причина «чекає» не застаріла, вона <b>відповіджена</b>, а відповіджена причина - це виняток, який нічого не покриває</div>
 <div class="kp-gap" style="margin-top:16px"><h4>Перший слайд - інший компонент, і вирішує це його позиція</h4>
 <p class="kp-p">Порівняйте два демо вгорі. Сам по собі слайд білий, заголовок 24, надзаголовок і підпис приглушені - це те, що оголошує <code>banner.css</code>. У стрічці <b>перший</b> стає чорнильним, заголовок росте до <b>38px</b>, напис іде в акцент, підпис - у <code>--text-oninverse-muted</code>. Дає це не банер:</p>
 <div class="kp-code">/* hero.css - організм, рівень 3 */
@@ -158,7 +156,7 @@
 <section class="kp-sec"><div class="kp-sh">Холостий контроль</div>
 <p class="kp-p">Сторінка звіряє себе з файлом: <b>30</b> власних класів і <b>3</b> стани оголошено в <code>banner.css</code>. Нижче - ті, яких на цій сторінці немає ні в демо, ні в розмітці.</p>
 <div id="idle"></div>
-<script>var KIT_CLS=["hbanners","hslider","hside","hpromo","hptag","hph","hps","hdots","on","hdeal","hd-tag","hd-ph","hd-brand","hd-nm","hd-price","hd-oldline","hd-old","hd-new","hd-meta","hd-cta","pstrip","pt","psp","tband","tbanners","tbn","tbim","tbx","promo","ps","recbanner","rbear"], KIT_STS=[":hover", ".on", "--elevation-2"];</script></section>
+<script>var KIT_CLS=["hbanners","hslider","hside","hpromo","hptag","hph","hps","hdots","on","hdeal","hd-tag","hd-ph","hd-brand","hd-nm","hd-price","hd-oldline","hd-old","hd-new","hd-meta","hd-cta","pstrip","pt","psp","tbanners","tbn","tbim","tbx","promo","ps","recbanner","rbear"], KIT_STS=[":hover", ".on", "--elevation-2"];</script></section>
 
 <div class="kp-gap"><h4>ПОВЕДІНКА НА ШИРИНІ - етап 10, крок 4</h4>
 <b>Три різні відповіді в одному файлі, і це навмисно.</b> <b>1)</b> <code>.tbanners</code> - <b>запит зник</b>: п'ять смуг довіри заповнюють ряд через <code>auto-fit</code> з підлогою <code>8rem</code>. На 360 обидві редакції дають 2 x 158, на 720 - 5 x 128; між ними ряд тепер стає трьома на 440 і чотирма на 580 замість того, щоб тримати дві колонки 360 пікселів поспіль. <b>2)</b> <code>.hbanners</code> і <code>.hpromo</code> - <b>720 -> 620</b>: <code>2fr 1fr</code> з явним розміщенням це композиція, і <code>auto-fit</code> її не вміє. Зміряно: на 620 колонка акції виходить 192px, а на 860, де <code>.hero-wrap</code> бере собі компаньйона і тисне цю сітку до 562, та сама картка вже 183px. <b>3)</b> <code>.recbanner</code> - <b>запит зник</b>: гап, портрет і кегль стрибали на 559, тепер це три пандуси, кожен кінчається тим числом, яке там і стояло. <code>.hpromo</code> <code>min-height</code> пішла тим самим шляхом: 300 на 360, 340 від 620.</div>
@@ -183,7 +181,7 @@
 <p class="kp-p">Кожен із шести блоків - одне посилання цілком, а не картка з кнопкою всередині. Тому <code>.hd-cta</code> це <code>&lt;span&gt;</code>, а не <code>&lt;button&gt;</code>: вкладена кнопка в посиланні дала б дві цілі там, де дія одна.</p></section>
 
 <section class="kp-sec"><div class="kp-sh">Де вживається</div>
-<p class="kp-p">Якорі: <code>.hbanners</code> <code>.hdeal</code> <code>.pstrip</code> <code>.tbanners</code> <code>.promo</code> <code>.tband</code></p>
+<p class="kp-p">Якорі: <code>.hbanners</code> <code>.hdeal</code> <code>.pstrip</code> <code>.tbanners</code> <code>.promo</code></p>
 <p class="kp-p">Заміряно в браузері на 390, 720 і 1280: усі шість блоків на <b>чотирьох</b> кольорових екранах з 39, і на жодному іншому.</p></section>
 
 <section class="kp-sec"><div class="kp-sh">Немає в коді <b>-&gt; етап 09</b></div>

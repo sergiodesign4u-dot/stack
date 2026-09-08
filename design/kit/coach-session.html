@@ -23,7 +23,7 @@
 <div class="kp-eyebrow">Компонент · рівень 3</div>
 <h1 class="kp-h1">Сесія замовлення</h1>
 <p class="kp-lead">Вузол 5.5, і це <b>первинна робота всього продукту</b>: один тренер, кілька клієнтів, кілька цілей, одне сидіння. Вкладки клієнтів, кожна зі своїм підсумком; панель активного клієнта з його цілями; швидке додавання, що шукає <b>всередині цілі</b>, а не по каталогу; рядки замовлення за гуртовою ціною проти закресленої роздрібної; звід, який складає клієнтів.</p>
-<div class="kp-meta"><span class="kp-tag">рівень 3</span><span class="kp-tag">design/system/components/coach-session.css</span><span class="kp-tag">951 рядок</span><span class="kp-tag">84 селектори</span><span class="kp-tag">291 оголошення</span><span class="kp-tag">8 екранів</span></div>
+<div class="kp-meta"><span class="kp-tag">рівень 3</span><span class="kp-tag">design/system/components/coach-session.css</span><span class="kp-tag">1052 рядки</span><span class="kp-tag">88 селекторів</span><span class="kp-tag">288 оголошень</span><span class="kp-tag">8 екранів</span></div>
 
 <section class="kp-sec"><div class="kp-sh">Найширша сторінка продукту, і вона це заробила</div>
 <p class="kp-p">Ліва колонка тримає рядки замовлення, права - звід, який має лишатись видимим, поки тренер додає товари. Це єдиний екран, де дві колонки не декорація: <b>сума, заради якої тренер прийшов, мусить бути на очах у мить, коли він її змінює</b>.</p>
@@ -33,10 +33,10 @@
 <p class="kp-p">Розмітку знято з кольорових екранів через <code>tools/demo.mjs</code>. Рамки на <b>1280</b>, бо дві колонки вмикаються від 940, а нижче - одна.</p>
 
 <div class="kp-frame-wrap"><iframe class="kp-frame" src="demo/coach-session.html" style="width:1280px" data-w="1280" title="Сесія замовлення - робота"></iframe></div>
-<div class="kp-cap">Первинна робота цілком: <code>.cs-top</code> · <code>.ctabs</code> з <code>.ctab</code> і <code>.add</code> · <code>.cs-grid</code> з <code>.cs-panel</code> ліворуч і <code>.cs-summ</code> праворуч</div>
+<div class="kp-cap">Первинна робота цілком: <code>.cs-top</code> · <code>.cs-grid</code> з колонкою <code>.cs-clients</code> ліворуч і <code>.cs-summ</code> праворуч. <b>Вкладок <code>.ctabs</code> більше немає ніде</b> - усі вісім станів на новій композиції</div>
 <div class="kp-anat"><div class="a"><i>1</i><span><b>Шапка</b> <code>.cs-top</code> з <code>.cs-meta</code> і <code>.tierchip</code> - «Pro» тут <b>не прикраса</b>: від нього залежить кожна ціна на екрані</span></div>
-<div class="a"><i>2</i><span><b>Вкладки клієнтів</b> <code>.ctabs</code> / <code>.ctab</code> з <code>.ctn</code>, <code>.cts</code>, <code>.ctg</code> - ім'я, підсумок, ціль. Вкладка стоїть <b>на 1px нижче</b> своєї смуги, щоб власний нижній край обраної перекрив лінію смуги</span></div>
-<div class="a"><i>3</i><span><b>Панель клієнта</b> <code>.cs-panel</code> - намальована як <b>тіло смуги вкладок і не торкається її</b>. Усередині <code>.cs-client</code>, <code>.cc-name</code>, <code>.cc-goal</code> і <code>.cc-goals</code> - перемикач цілей, який <code>chip.css</code> тримає дев'ятим ім'ям</span></div>
+<div class="a"><i>2</i><span><b>Клієнти сесії</b> <code>.cs-clients</code> з блоками <code>.cbasket</code>: шапка <code>.cb-hd</code> (<code>.cb-nm</code>, <code>.cb-meta</code>, <code>.cb-sum</code>, каретка <code>.chev</code> з <code>icon.css</code>) і тіло <code>.cb-bd</code>. <b>Відкритий рівно один</b>, і це гарантія екрана, а не зручність: «Швидке додавання» закінчується кнопкою «Додати клієнту», і при двох відкритих тілах у неї два можливі адресати. <b>Чому не рейка вкладок, яка тут стояла до 12.13:</b> заміряно клонуванням власного рядка цього екрана до двадцяти - рейка виходила <b>2004px</b> заввишки і зсувала підсумок сесії на <b>y=2279</b>, тобто на 2.5 екрана нижче згину, куди <code>position: sticky</code> не дістає, бо липкий блок прилипає лише після того, як прокрутка до нього дійшла. Тепер підсумок стоїть у власній колонці: при 2 і при 20 клієнтах він починається на <b>255</b>. <code>.cb-add</code> - пунктирний рядок «Додати клієнта в сесію», і слово «в сесію» тут не прикраса: ціль завжди була <code>coach-session-addclient</code>, добірка з уже наявних клієнтів</span></div>
+<div class="a"><i>3</i><span><b>Тіло блока</b> <code>.cb-bd</code> - робоче місце одного клієнта: <code>.cc-goals</code>, <code>.qadd</code>, рядок <code>.cs-client</code> із заголовком і «Повторити замовлення», <code>.cline</code> і <code>.cline-sub</code>. <b>Імені клієнта тут немає</b> - воно в шапці, у рядку, який ви натиснули; <code>.cc-name</code> і <code>.cc-goal</code> малювали його доти й видалені разом із панеллю. <code>.cs-panel</code> теж видалено: вона була намальована як <b>тіло смуги вкладок</b> - <code>border-top: 0</code> і квадратний верх - тож без смуги рендерилась коробка, відкрита по всьому верхньому краю</span></div>
 <div class="a"><i>4</i><span><b>Швидке додавання</b> <code>.qadd</code> з <code>.qadd-h</code>, <code>.qa-add</code>, <code>.qa-row</code>, <code>.qa-ph</code>, <code>.qa-nm</code>, <code>.qa-bd</code>, <code>.qa-av</code>, <code>.qadd-res</code>. Шукає <b>в межах цілі</b>, і саме це відрізняє його від каталогу</span></div>
 <div class="a"><i>5</i><span><b>Рядки замовлення</b> <code>.cline</code> з <code>.cl-ph</code>, <code>.cl-nm</code>, <code>.cl-var</code>, <code>.cl-ctrls</code>, <code>.cl-tag</code>, <code>.cl-right</code>, і <code>.cline-sub</code> - підсумок по клієнту</span></div>
 <div class="a"><i>6</i><span><b>Звід</b> <code>.cs-summ</code> з <code>.cs-summ-h</code>, <code>.cs-cli</code>, <code>.cs-tot</code>, <code>.cs-note</code>, <code>.cs-go</code>, <code>.cs-save</code>. <code>.cs-tot b</code> - <b>та єдина цифра, по яку тренер прийшов</b></span></div></div>
@@ -99,7 +99,7 @@ color: rgb(0,0,0)</div>
 <p class="kp-p"><b>Нуль</b> <code>:hover</code>, нуль <code>:active</code>, нуль <code>:focus-visible</code>. Кожен інтерактивний елемент екрана - кнопка, чип, поле, лічильник - приносить свої стани зі свого файлу.</p>
 <p class="kp-p">Стани тут <b>класи процесу</b>, і їх п'ять:</p>
 <div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Клас</th><th>Що каже</th></tr></thead><tbody>
-<tr><td><code>.ctab.on</code></td><td>цей клієнт відкритий. У сірому це було <code>--dark</code>, у кольорі - <code>--line-action</code>, ті самі токени, що читає <code>.btn--accent</code></td></tr>
+<tr><td><code>.cbasket.open</code></td><td>кошик цього клієнта розгорнутий, і відкритий рівно один. Край іде в <code>--line-strong</code>, <b>не в акцент</b>: відкритий блок каже це тим, що його тіло - єдине тіло на екрані, а Signal Orange у цьому продукті означає дію. До 12.13 це був <code>.ctab.on</code> з <code>--line-action</code></td></tr>
 <tr><td><code>.cline.oos</code></td><td>товару в рядку немає - ім'я спільне з <code>cart-row.css</code></td></tr>
 <tr><td><code>.cs-cli.zero</code></td><td>у клієнта поки нуль товарів. Цифра йде в <code>--text-muted</code>: <b>та сама роль, якою <code>.cs-tot</code> і <code>.cprice.pend</code> позначають нефінальну суму</b></td></tr>
 <tr><td><code>.cs-warn</code>, <code>.cs-blocknote</code></td><td>сесію не можна оформити, і чому саме</td></tr>
@@ -114,7 +114,7 @@ color: rgb(0,0,0)</div>
 <tr><td><code>(max-width: 859px)</code></td><td>3</td><td>вузька сторона 860</td><td>дві з трьох були <code>859</code>, третя <code>939</code></td></tr>
 <tr><td><code>(max-width: 619px)</code></td><td>1</td><td>ряди контролів у рядку замовлення переносяться</td><td><code>479</code></td></tr>
 </tbody></table></div>
-<p class="kp-p"><b>Смуга клієнтів більше не заявляє <code>tablist</code>.</b> Кожен <code>.ctab</code> ніс <code>role="tab"</code> і <code>aria-selected</code>, а обробника не існувало у файлі взагалі: клік не міняв нічого, стрілок не було, і жоден файл стану не малював іншого активного клієнта. Після критики таб - це справжнє місце призначення з <code>?client=</code>, а поточний помічено <code>aria-current</code>, <b>тим самим знаком, що й поточна картка в списку клієнтів</b>. Один акт вибору - одна модель на обох екранах.</p>
+<p class="kp-p"><b>Смуга клієнтів більше не існує - 12.13.</b> Вона заявляла <code>tablist</code>, кожен <code>.ctab</code> ніс <code>role="tab"</code> і <code>aria-selected</code>, а обробника у файлі не було взагалі; після критики таб став справжнім місцем призначення з <code>?client=</code>. Тепер це <b>колонка блоків</b>: шапка - справжній <code>&lt;button&gt;</code> з <code>aria-expanded</code>, тіло - <code>hidden</code>, і клавіатура з деревом доступності працюють до того, як завантажиться хоч рядок JavaScript. <b>Чому не рейка:</b> заміряно клонуванням власного рядка цього екрана до двадцяти - рейка виходила <b>2004px</b> і зсувала підсумок сесії на <b>y=2279</b>. Тепер при 2 і при 20 клієнтах підсумок починається на <b>255</b>.</p>
 <p class="kp-p"><b>26 позначок <code>[?]</code></b>, усі про геометрію. Пара <code>940</code> / <code>939</code> була останньою в системі, що стояла поза реєстром, і крок 5 етапу 10 її витратив: смуга клієнтів переїхала <b>всередину</b> <code>.cs-grid</code> і від 860 стає рейкою в лівій колонці <code>20rem</code> зі зведенням сесії під нею, а кошик активного клієнта бере решту. Заміряно: 860 дає <code>320 | 488</code>, 1440 - <code>320 | 828</code>.</p></section>
 
 <section class="kp-sec"><div class="kp-sh">Уточнення біля числа</div>
@@ -127,32 +127,29 @@ color: rgb(0,0,0)</div>
 <section class="kp-sec"><div class="kp-sh">Холостий контроль</div>
 <p class="kp-p">Сторінка звіряє себе з файлом: <b>52</b> класи і <b>0</b> станів оголошено в <code>coach-session.css</code>. <code>.coach</code> не рахується - це скоуп.</p>
 <div id="idle"></div>
-<script>var KIT_CLS=["add", "bt", "cc-goal", "cc-goals", "cc-name", "cl-ctrls", "cl-nm", "cl-ph", "cl-right", "cl-tag", "cl-var", "cline", "cline-sub", "cprice", "cs-banner", "cs-bar", "cs-blocknote", "cs-cli", "cs-client", "cs-go", "cs-grid", "cs-lines-h", "cs-meta", "cs-note", "cs-panel", "cs-save", "cs-summ", "cs-summ-empty", "cs-summ-h", "cs-top", "cs-tot", "cs-warn", "cs-wrap", "ctab", "ctabs", "ctg", "ctn", "cts", "on", "oos", "qa-add", "qa-av", "qa-bd", "qa-nm", "qa-ph", "qa-row", "qadd", "qadd-h", "qadd-res", "tierchip", "wa", "ws", "wt", "zero","qual"], KIT_STS=[];</script></section>
+<script>var KIT_CLS=["bt", "cc-goals", "cl-ctrls", "cl-nm", "cl-ph", "cl-right", "cl-tag", "cl-var", "cline", "cline-sub", "cprice", "cs-banner", "cs-bar", "cs-blocknote", "cs-cli", "cs-client", "cs-go", "cs-grid", "cs-lines-h", "cs-meta", "cs-note", "cs-save", "cs-clients", "cs-summ", "cs-summ-empty", "cs-summ-h", "cs-top", "cs-tot", "cs-warn", "cs-wrap", "cbasket", "cb-add", "cb-bd", "cb-hd", "cb-meta", "cb-nm", "cb-sum", "chev", "on", "oos", "qa-add", "qa-av", "qa-bd", "qa-nm", "qa-ph", "qa-row", "qadd", "qadd-h", "qadd-res", "tierchip", "wa", "ws", "wt", "zero","qual"], KIT_STS=[];</script></section>
 
 <div class="kp-gap"><h4>ПОВЕДІНКА НА ШИРИНІ - етап 10, крок 4</h4>
 <b>Від якого порогу:</b> <code>619</code>, дзеркало <code>--bp-grid-2col</code>, для перекладання рядка питання. <b>Було 479</b>. <b>А ДРУГА ПАРА ФАЙЛУ, 939/940, НЕ ЧІПАНА НАВМИСНО:</b> це і є коуч-спліт-в'ю - сесія дістає колонку підсумку 320px і ховає липку смугу - а аудит ширини назвав його <b>єдиною справді новою поведінкою цього етапу</b>, тобто предметом кроку 5. Скласти число тут означало б вирішити в раунді компонентів те, заради чого існує окремий крок.</div>
 
 <section class="kp-sec"><div class="kp-sh">Токени</div>
 <p class="kp-p">Прочитані з <code>coach-session.css</code>, не переписані руками. Ці два екрани ніколи не проходили через <code>kit.css</code>, тож переклад сірих імен - і є вся колірна робота: кожне з них перекладено за <b>роботою</b>, яку воно виконувало в <code>wireframes/_wf.css</code>.</p>
-<div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Семантичні ролі (11)</th><th>Примітиви (26)</th></tr></thead><tbody><tr><td><code>--bg-page</code> <code>--bg-sunken</code> <code>--bg-surface</code> <code>--line-action</code> <code>--line-hair</code> <code>--line-inverse</code> <code>--line-strong</code> <code>--text-body</code> <code>--text-muted</code> <code>--text-primary</code> <code>--text-secondary</code></td><td><code>--container-page</code> <code>--container-text</code> <code>--font-display</code> <code>--fs-12</code> <code>--fs-14</code> <code>--fs-16</code> <code>--fs-18</code> <code>--fs-24</code> <code>--fs-8</code> <code>--fw-black</code> <code>--fw-bold</code> <code>--fw-semibold</code> <code>--lh-airy</code> <code>--lh-snug</code> <code>--ls-lead</code> <code>--radius-12</code> <code>--radius-8</code> <code>--radius-pill</code> <code>--size-44</code> <code>--size-52</code> <code>--space-12</code> <code>--space-16</code> <code>--space-2</code> <code>--space-24</code> <code>--space-4</code> <code>--space-8</code></td></tr></tbody></table></div>
+<div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Семантичні ролі (12)</th><th>Примітиви (28)</th></tr></thead><tbody><tr><td><code>--bg-page</code> <code>--bg-sunken</code> <code>--bg-surface</code> <code>--line-action</code> <code>--line-hair</code> <code>--line-inverse</code> <code>--line-strong</code> <code>--text-action</code> <code>--text-body</code> <code>--text-muted</code> <code>--text-primary</code> <code>--text-secondary</code></td><td><code>--container-page</code> <code>--container-text</code> <code>--dur-fast</code> <code>--ease-standard</code> <code>--font-display</code> <code>--fs-12</code> <code>--fs-14</code> <code>--fs-16</code> <code>--fs-18</code> <code>--fs-24</code> <code>--fs-8</code> <code>--fw-black</code> <code>--fw-bold</code> <code>--fw-semibold</code> <code>--lh-airy</code> <code>--lh-snug</code> <code>--ls-lead</code> <code>--radius-12</code> <code>--radius-8</code> <code>--radius-pill</code> <code>--size-24</code> <code>--size-44</code> <code>--size-52</code> <code>--space-12</code> <code>--space-16</code> <code>--space-2</code> <code>--space-4</code> <code>--space-8</code></td></tr></tbody></table></div>
 <p class="kp-p"><b>Одне сіре ім'я розійшлось надвоє за роботою</b>, і це найцікавіший рядок перекладу. <code>--dark</code> сірий прототип сам називав «єдиним темним акцентом: вибране / первинне (у сірому)». У кольорі ці дві роботи розходяться в ту мить, коли з'являється тон: на темній поверхні це <code>--line-inverse</code>, а там, де воно каже «оце обране», - <code>--line-action</code>, тобто <b>помаранчевий</b>. Обрана вкладка клієнта - другий випадок.</p></section>
 
 <section class="kp-sec"><div class="kp-sh">Розмітка</div>
 <div class="kp-code">&lt;main class="wf-page cs-wrap"&gt;
   &lt;div class="cs-top"&gt;…&lt;span class="tierchip"&gt;Pro&lt;/span&gt;&lt;div class="cs-meta"&gt;…&lt;/div&gt;&lt;/div&gt;
 
-  &lt;div class="ctabs"&gt;
-    &lt;button class="ctab on"&gt;&lt;span class="ctn"&gt;Андрій&lt;/span&gt;
-      &lt;span class="cts"&gt;2 320 ₴&lt;/span&gt;&lt;span class="ctg"&gt;Набір маси&lt;/span&gt;&lt;/button&gt;
-    &lt;button class="ctab"&gt;…&lt;/button&gt;
-    &lt;button class="add"&gt;+ Клієнт&lt;/button&gt;
-  &lt;/div&gt;
-
   &lt;div class="cs-grid"&gt;
-    &lt;div class="cs-panel"&gt;
-      &lt;div class="cs-client"&gt;&lt;span class="cc-name"&gt;Андрій&lt;/span&gt;
-        &lt;span class="cc-goal"&gt;ціль: Набір маси&lt;/span&gt;
-        &lt;a class="btn--text ci-lnk"&gt;Повторити замовлення&lt;/a&gt;&lt;/div&gt;
+    &lt;div class="cs-clients"&gt;
+      &lt;section class="cbasket open"&gt;
+        &lt;button class="cb-hd" aria-expanded="true" aria-controls="cb-andriy"&gt;
+          &lt;span class="cb-nm"&gt;Андрій&lt;/span&gt;
+          &lt;span class="cb-meta"&gt;Набір маси · 2 товари&lt;/span&gt;
+          &lt;span class="cb-sum"&gt;2 320 ₴&lt;/span&gt;
+          &lt;span class="chev"&gt;▾&lt;/span&gt;&lt;/button&gt;
+        &lt;div class="cb-bd" id="cb-andriy"&gt;
       &lt;div class="cc-goals"&gt;&lt;a class="on"&gt;Набір маси&lt;/a&gt;…&lt;/div&gt;
 
       &lt;div class="qadd"&gt;&lt;div class="qadd-h"&gt;…&lt;/div&gt;
@@ -170,6 +167,10 @@ color: rgb(0,0,0)</div>
             &lt;a class="btn--text ci-lnk"&gt;Видалити&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
         &lt;div class="cl-right"&gt;…&lt;/div&gt;&lt;/div&gt;
       &lt;div class="cline-sub"&gt;Підсумок по клієнту Андрій …&lt;/div&gt;
+        &lt;/div&gt;&lt;!-- /cb-bd --&gt;
+      &lt;/section&gt;
+      &lt;section class="cbasket"&gt;… &lt;div class="cb-bd" hidden&gt;…&lt;/div&gt;&lt;/section&gt;
+      &lt;a class="cb-add"&gt;＋ Додати клієнта в сесію&lt;/a&gt;
     &lt;/div&gt;
 
     &lt;aside class="cs-summ"&gt;&lt;div class="cs-summ-h"&gt;Сесія - разом&lt;/div&gt;
@@ -181,7 +182,7 @@ color: rgb(0,0,0)</div>
 <p class="kp-p"><code>btn--text ci-lnk</code> у трьох місцях - це і є та правка, яка звела три фініші в один. Ім'я <code>ci-lnk</code> на тренерському екрані хибне і чекає на Крок 6.</p></section>
 
 <section class="kp-sec"><div class="kp-sh">Де вживається</div>
-<p class="kp-p">Якорі: <code>.cs-wrap</code> <code>.ctabs</code> <code>.ctab</code> <code>.cline</code> <code>.qadd</code></p>
+<p class="kp-p">Якорі: <code>.cs-wrap</code> <code>.cs-clients</code> <code>.cbasket</code> <code>.cline</code> <code>.qadd</code>. <code>.ctabs</code> / <code>.ctab</code> / <code>.cs-panel</code> <b>видалені</b> - жодного носія на жодному з восьми екранів</p>
 <p class="kp-p"><b>8 кольорових екранів</b>: <code>coach-session</code> · <code>-empty</code> · <code>-loading</code> · <code>-oos</code> · <code>-priceblock</code> · <code>-newclient</code> · <code>-addclient</code> · <code>-addempty</code>. Усі сім, крім першого, - <b>стани того самого екрана</b>.</p></section>
 
 <section class="kp-sec"><div class="kp-sh">Немає в коді <b>-&gt; етап 09</b></div>
@@ -190,7 +191,7 @@ color: rgb(0,0,0)</div>
 <li><b><code>.ci-lnk</code> на тренерському екрані</b> - один атом під двома іменами. Крок 6, той самий, що для <code>.ci-qty</code> / <code>.co-qty</code></li>
 <li><b><code>.qa-row</code> ділить ім'я зі <code>skeleton.css</code></b>, а <code>.qa-av</code> - з <code>availability.css</code>. Сьогодні не заважає, завтра - як пощастить</li>
 <li><b>26 геометричних літералів</b> під <code>[?]</code></li>
-<li><b>Немає станів наведення й натиску в самого файлу</b>, і це правильно: усе, що натискають, - чужі атоми. Але <code>.ctab</code> - <b>власна кнопка</b> цього файлу, і в неї немає ні наведення, ні фокусу</li>
+<li><b>Стани наведення й натиску</b>: майже все, що натискають тут, - чужі атоми. Власна кнопка файлу тепер одна, <code>.cb-hd</code>, і в неї є наведення (<code>--bg-sunken</code>); фокус їй дає <code>button.css</code>, бо це справжній <code>&lt;button&gt;</code>. Порожнеча, яку <code>.ctab</code> лишав відкритою два етапи, закрита разом із ним</li>
 </ul><p style="margin-top:8px">Не домальовано наперед і не замовчано: етап 09 стартує з цього списку, зведеного в <code>design/kit/docs/architecture.md</code>.</p></div></section>
 
 <script src="_idle.js"></script>

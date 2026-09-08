@@ -51,6 +51,9 @@
     </div>
   </div>
 
+  <!-- the index and the prose are ONE layout: a box above the text below the
+       shell point, a sticky rail beside it above. info-page.css owns the switch. -->
+  <div class="info-layout">
   <!-- TOC -->
   <nav class="info-toc" aria-label="Зміст сторінки">
     <div class="tt">Зміст</div>
@@ -99,6 +102,7 @@
     <p>Якщо товар виявився бракованим або прийшов пошкодженим - ми замінимо його або повернемо
       кошти повністю, включно з вартістю доставки. Просто зв'яжіться з нами й додайте фото.</p>
   </div>
+  </div><!-- /info-layout -->
 
   <!-- Related internal links -->
   <p class="relh">Далі</p>
@@ -119,7 +123,8 @@
 <script src="system/icons.js"></script>
 <script src="system/marks.js"></script>
 <script src="system/fields.js"></script>
+<script src="system/page-index.js"></script>
 <script src="_nav.js"></script>
-<script>wfHeader(); wfFooter(); wfBar('content-returns.html'); uivFixLinks(); uivBar(); uivChrome(); uivInert();</script>
+<script>wfHeader(); wfFooter(); wfBar('content-returns.html'); uivFixLinks(); uivBar(); uivChrome(); uivInert(); uivPageIndex();</script>
 </body>
 </html>

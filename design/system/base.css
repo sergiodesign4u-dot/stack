@@ -79,7 +79,28 @@ html{ overflow-x: hidden; }
 
 /* ---------- colour (from design/kit/kit.css) ---------- */
 body{ font-family:var(--font-body); }
-html{ scroll-padding-top:100px; }
+/* 12.11 - THE 100 WAS A GUESS AND IT WAS WRONG ON A PHONE. Every in-page anchor
+   in this product lands through this one declaration, and 100px was carried over
+   from the flat sheet of stage 07 with nothing measured under it. Measured now:
+   on `content-legal` at 390 the sticky header ends at 113 and at 1280 it ends at
+   77, so the same number was 13px too small on the width where the header is
+   TALLEST and 23px too generous where it is shortest. The header has published
+   its own height since 12.10 (`--shell-header-h` plus what the harness above it
+   has taken), `chip.css` already sticks to that relation, and this is the second
+   reader. The literal survives only as the fallback for a page that renders no
+   header at all - the same fallback, for the same reason, as `.chips--sticky`.
+
+   AND A HEADER IS NOT THE ONLY THING PINNED. `--shell-shelf-h` is the third term
+   and it was added the same day, because the first version of this relation knew
+   about the header and nothing else: on `product` at 1280 it cleared 137px while
+   the tab shelf's bottom edge sat at 171, so every tab of the product page parked
+   its own heading 34px behind the strip that took you there, and all three
+   sections of `content-legal` did the same under its strip of pills. The
+   publisher is `system/page-index.js`, which knows every in-page index carrier in
+   the product and can tell a BAR standing over the text from a RAIL standing
+   beside it; a page with neither leaves the term at 0. */
+html{ scroll-padding-top: calc(var(--shell-top-live, 0px) + var(--shell-header-h, 57px)
+  + var(--shell-shelf-h, 0px) + var(--space-24)); }
 body{ overflow-anchor:none; }
 input[type="checkbox"], input[type="radio"]{ accent-color:var(--bg-action); }
 /* THE SAFETY NET WAS HERE, AND ITS REMOVAL IS THE WHOLE OF STEP 5 - 11.5.

@@ -23,7 +23,7 @@
 <div class="kp-eyebrow">Компонент · рівень 3</div>
 <h1 class="kp-h1">Лендинг тренера</h1>
 <p class="kp-lead">Публічні вхідні двері первинної бізнес-моделі: вузол 5.0 «Для тренерів». Єдина сторінка продукту, яку індексує пошук і яка продає, а не обслуговує. Чотири блоки, яких немає більше ніде, - шапка, стрічка переваг, пояснення в чотири кроки і таблиця Free / Pro.</p>
-<div class="kp-meta"><span class="kp-tag">рівень 3</span><span class="kp-tag">design/system/components/coach-landing.css</span><span class="kp-tag">590 рядків</span><span class="kp-tag">41 селектор</span><span class="kp-tag">137 оголошень</span><span class="kp-tag">1 екран</span></div>
+<div class="kp-meta"><span class="kp-tag">рівень 3</span><span class="kp-tag">design/system/components/coach-landing.css</span><span class="kp-tag">769 рядків</span><span class="kp-tag">55 селекторів</span><span class="kp-tag">180 оголошень</span><span class="kp-tag">1 екран</span></div>
 
 <section class="kp-sec"><div class="kp-sh">Анатомія</div>
 <p class="kp-p">Розмітка тут <b>не переписана від руки</b>. Її знято з <code>design/coach-landing.html</code> у цій же сесії інструментом <code>tools/demo.mjs</code>: обробники зняті, посилання підняті на два рівні, <b>клас <code>coach</code> на <code>&lt;body&gt;</code> перенесено разом із розміткою</b>. Останнє тут не дрібниця - усі 38 селекторів файлу починаються з <code>.coach</code>, тож у рамці без цього класу не намалювалося б нічого.</p>
@@ -34,8 +34,8 @@
 <div class="kp-anat"><div class="a"><i>1</i><span><b>Надзаголовок</b> <code>.kicker</code> - <b>п'ятнадцятий eyebrow системи і єдиний, що обводить себе рамкою</b>. Решта чотирнадцять - це 12px <code>--fw-black</code> з <code>--ls-caps</code>, підпис НАД блоком; цей має пігулку з <code>--line-inverse</code>, тож він мітка на сторінці, а не підпис</span></div>
 <div class="a"><i>2</i><span><b>Заголовок</b> <code>.clh h1</code> - <code>--font-display</code> / <code>--fw-semibold</code> / <code>--ls-lead</code>, 26px, від 860 <code>--fs-34</code></span></div>
 <div class="a"><i>3</i><span><b>Дії</b> <code>.clh-cta</code> - тільки ряд і проміжок. Розмір кнопок належить <code>button.css</code>: локальні <code>padding: 13px 24px</code> видалено, вони будували руками контрол 46px, а драбина кнопки це 40 / 52 / 64</span></div>
-<div class="a"><i>4</i><span><b>Слот під ілюстрацію</b> <code>.clh-art</code> - штрихування 45°, 10px / 10px, період 20. Це <b>домашня редакція</b>, узята байт у байт із <code>auth-dialog.css</code> і <code>coach-verify.css</code>, три проти одного</span></div>
-<div class="a"><i>5</i><span><b>Стрічка переваг</b> <code>.clv</code> - <b>тільки ряд</b>. Саму пігулку малює <code>chip.css</code>; цей файл тримає контейнер, як той файл і вимагає</span></div></div>
+<div class="a"><i>4</i><span><b>Рамка ілюстрації</b> <code>.clh-art</code> - <b>на 12.15 штрихування пішло, у слоті стоїть картинка</b> <code>visuals/coach-hero.jpg</code>. Чотири етапи сперечались, ЯКЕ штрихування (7.96 узяв домашню редакцію байт у байт із <code>auth-dialog.css</code> і <code>coach-verify.css</code>, три проти одного) і жоден не спитав, чи має сторінка, що продає первинну бізнес-модель, відкриватись малюнком відсутньої картинки. <code>overflow: hidden</code> + <code>object-fit: cover</code> - пара, без якої радіус рамки не дістає до самої картинки. На телефоні рамку тримає <code>aspect-ratio: 4/3</code>, від 860 - <code>height: 100%</code> у розтягнутому рядку</span></div>
+<div class="a"><i>5</i><span><b>П'ять цінностей</b> <code>.clv</code> - <b>на 12.16 більше не пігулки</b>. Сітка 2 / 3 / 5 і бокс зі знаком та підписом, цілком у цьому файлі: <code>chip.css</code> тут більше нічого не малює. Знак приходить з <code>uivLeadMark</code> за емодзі в розмітці, чорнилом, а не помаранчевим - «один помаранчевий на ділянку» це те, де натискають, а тут не натискають ніде</span></div><div class="a"><i>6</i><span><b>Знімок продукту</b> <code>.cl-shot</code> - 12.17. Не малюнок і не генерація: <code>tools/crop.mjs 1440 coach-session .cs-grid</code>, зрізано до верхніх 2:1. Кожне число в ньому - власне число екрана. Лежить на <b>килимку</b> <code>--bg-sunken</code>, а не в рамці: волосяна грань навколо картинки, у якої всередині волосяні картки, дала б дві однакові грані за 12px одна від одної, і око не читає жодної. <code>height: auto</code> плюс intrinsic <code>width</code>/<code>height</code> у тегу, без <code>aspect-ratio</code>: у файлу одна пропорція, і коробку тут визначає картинка, а не рядок сітки</span></div></div>
 
 <div class="kp-frame-wrap"><iframe class="kp-frame" src="demo/coach-landing-steps.html" style="width:1180px" data-w="1180" title="Лендинг тренера - чотири кроки"></iframe></div>
 <div class="kp-cap"><code>.steps</code> - 1 колонка · від 620 дві · від 980 чотири. Цифра <code>.step .n</code> - диск <code>--bg-inverse</code>, чорнило <code>--text-oninverse</code>, 17.0:1</div>
@@ -55,7 +55,7 @@
 <section class="kp-sec"><div class="kp-sh">Що цей файл віддав атомам</div>
 <p class="kp-p">Організм тим і вимірюється, чого він <b>не</b> малює. Тут це видно точно, бо блок прийшов зі сторінки етапу 04 і ніколи не проходив через <code>kit.css</code>: усе, що нижче, було локальним правилом і пішло до власника.</p>
 <div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Що було локальним</th><th>Кому віддано</th><th>Що з цього вийшло</th></tr></thead><tbody>
-<tr><td><code>.clv span</code> - пігулка переваги</td><td><code>chip.css</code></td><td>Друга редакція атома під приватним іменем: та сама рамка, той самий радіус, той самий ґрунт - і 38.4 проти 40.4 у висоту та 700 проти 600 у вазі. Тепер це <b>десяте ім'я</b> у списку форми <code>chip.css</code></td></tr>
+<tr><td><code>.clv span</code> - пігулка переваги</td><td><code>chip.css</code>, <b>до 12.16</b></td><td>Друга редакція атома під приватним іменем: та сама рамка, той самий радіус, той самий ґрунт - і 38.4 проти 40.4 у висоту та 700 проти 600 у вазі. 7.96 склеїв її з атомом і мав рацію; <b>12.16 роз'єднав</b>, бо власник відповів на питання, яке 7.96 записав і лишив: п'ять підписів, які ніхто не натискає, не мусять мати форму контрола. Список форми <code>chip.css</code> має тепер дев'ять імен, і ординал у тому файлі рухається разом із цим</td></tr>
 <tr><td><code>.badge</code> - пігулка біля назви тарифу</td><td><code>badge.css</code></td><td>Перепис 8.10 знайшов <b>чотири</b> редакції цієї пігулки в чотирьох файлах, і ця не була найстаршою. Тут лишилось те, що справді про це місце: колір рамки й лівий відступ</td></tr>
 <tr><td><code>.clh-cta .btn</code> і <code>.finalcta .btn</code></td><td><code>button.css</code></td><td>Двічі надрукований намір, що дав <b>дві різні коробки</b>: 13px 24px і 13px 26px. Обидві будували контрол 46px, якого немає на драбині 40 / 52 / 64</td></tr>
 <tr><td><code>.cmp-head .price b</code> - число ціни</td><td><code>price.css</code></td><td>Ціна рендерилась Inter 16/700, без <code>tabular-nums</code> і без кернінгу ₴, тоді як <code>price.css</code> тримає 21 ім'я, що слухається моно. Закрито двома половинами, друга - рішення власника</td></tr>
@@ -68,7 +68,7 @@
 <div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Клас</th><th>Сірий</th><th>Стало</th><th>Яке правило</th></tr></thead><tbody>
 <tr><td><code>.clh .kicker</code></td><td>11</td><td><code>--fs-12</code></td><td>крок 5.6, нічия вгору</td></tr>
 <tr><td><code>.clh .sub</code></td><td>15</td><td><code>--fs-16</code></td><td>крок 5.6, нічия вгору</td></tr>
-<tr><td><code>.clv span</code></td><td>12.5</td><td><code>--fs-14</code></td><td>5.5 → 13, далі 5.6 вгору <i>(тепер це <code>chip.css</code>)</i></td></tr>
+<tr><td><code>.clv li</code></td><td>12.5</td><td><code>--fs-14</code></td><td>5.5 → 13, далі 5.6 вгору <i>(12.16 повернув розмір у цей файл разом із боксом)</i></td></tr>
 <tr><td><code>.step h3</code></td><td>15</td><td><code>--fs-16</code></td><td>крок 5.6</td></tr>
 <tr><td><code>.step p</code></td><td>13</td><td><code>--fs-14</code></td><td>крок 5.6</td></tr>
 <tr><td><code>.cmp-cell</code></td><td>13</td><td><code>--fs-14</code></td><td>крок 5.6</td></tr>
@@ -105,6 +105,25 @@
 <p class="kp-p">На <b>1180</b> це три вертикальні смуги, і аргумент читається так, як його описано: дві колонки підняті над сторінкою, одна ні. На <b>390</b> підпис розтягується на всю ширину <b>всередині того самого рядка</b>, без лінії під собою, - тож його бежевий <b>стикається</b> з бежевим Pro під ним. Разом вони дають суцільну літеру Г, а клітинка Free стає білим прорізом у ній.</p>
 <div class="kp-cap">Це той самий аргумент, що й видалений <code>.yes</code>, тільки зроблений ґрунтом, і на телефоні він сильніший, ніж на десктопі. Не правлено тут: ґрунт таблиці - рішення власника, і воно вже стоїть відкритим у <code>coach-landing.css</code></div></section>
 
+<section class="kp-sec"><div class="kp-sh">Закриття: чорнильна смуга, і рецепт у неї чужий</div>
+<p class="kp-p">До 12.19 це була єдина коробка сторінки, обведена чорнилом, і аргумент був хороший: «вага йде від самої грані - один гучний блок без витрати кольору». Він писався для сторінки без жодної картинки. Тепер їх чотири, і порожній обведений прямокутник унизу читається не як стриманість, а як останнє, чого ніхто не доробив.</p>
+<p class="kp-p"><b>Нового кольору не витрачено й тут.</b> Смуга бере <code>--bg-inverse</code> - те саме чорнило, яким цей файл заливає диски номерів кроків. А рецепт узятий у <code>.coachbn</code> з <code>client-row.css</code>, який стоїть темною смугою з етапу 07: та сама заливка, той самий <code>--radius-16</code>, заголовок у <code>--text-oninverse</code>, підпис у <code>--text-oninverse-muted</code>. Крок 8.16 написав там речення, другою половиною якого є цей крок: «<code>btn--oninverse</code> заслужить своє ім'я, коли ДРУГА темна поверхня його попросить». Це вона - і вона не просить: <code>btn--accent</code> несе власний ґрунт і власний білий підпис.</p>
+<div class="kp-demo"><div class="coach"><section class="finalcta" aria-label="Стати тренером">
+<div class="fc-say"><h2>Готові замовляти для всіх клієнтів одразу?</h2>
+<p>Активуйте роль тренера поверх свого акаунта - підтвердження за посиланням на профіль, і гуртові ціни ваші.</p>
+<a class="btn--accent btn--l btn" href="../coach-verify.html">Стати тренером</a></div>
+<img class="fc-art" src="../visuals/coach-cta-mascot.png" alt="" width="800" height="800" loading="lazy" decoding="async">
+</section></div></div>
+<div class="kp-cap"><b>Виріз, а не фотографія, і це не смак.</b> Рецепт <code>design/visuals/README.md</code> вимагає одного теплого світла; темна сцена його порушила б. Виріз стоїть на будь-якому ґрунті й лишає рецепт цілим. <b>І він не був вирізом, коли приїхав:</b> генератор прозорості не малює - він намалював зелений екран, а знімання ключа взяло <code>0x00FF00</code> проти справжніх <code>#17E923</code>, тож файл повернувся <b>RGBA і цілком непрозорим</b>. Канал альфа був; він не означав нічого</div></section>
+
+<section class="kp-sec"><div class="kp-sh">Знімок продукту на килимку</div>
+<p class="kp-p">Чотири кроки кажуть <b>словами</b>, що робить сесія. До 12.17 це було все: сторінка, яка продає первинну бізнес-модель, не показувала продукт ніде. Знімок не намальований і не згенерований - це <code>tools/crop.mjs 1440 coach-session .cs-grid</code>, зрізаний до верхніх 2:1, тож 2 320, 1 160 і «Разом (2 клієнти) 3 480 ₴» - власні числа екрана.</p>
+<div class="kp-demo"><div class="coach"><figure class="cl-shot">
+<img src="../visuals/coach-session-shot.png" alt="" width="2392" height="1196" loading="lazy" decoding="async">
+<figcaption>Так виглядає сесія: клієнт із ціллю, швидке додавання за нею, гуртова ціна на кожному рядку - і підсумок по кожному клієнту та по всій сесії праворуч.</figcaption>
+</figure></div></div>
+<div class="kp-cap"><b>Килимок, а не рамка.</b> Волосяна грань навколо картинки, у якої всередині волосяні картки, - це дві однакові грані за 12px одна від одної, і око не читає жодної. Fingerprint (Refero) бере тут темний контейнер і вирішує те саме контрастом; у цій системі теплий занурений ґрунт уже є, і витрачати новий колір не треба. <b>І ціна знімка сказана вголос:</b> він правдивий у день, коли знято, і тихо застаріває - тому в реєстрі <code>design/visuals/README.md</code> лежить команда, якою його перезняти, а не порада, чим його підретушувати</div></section>
+
 <section class="kp-sec"><div class="kp-sh">Межі</div>
 <p class="kp-p">У файлі <b>три</b> межі - і всі три тепер із реєстру. До етапу 10 їх було чотири, з них дві власні.</p>
 <div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Умова</th><th>Що змінює</th><th>Стан</th></tr></thead><tbody>
@@ -130,7 +149,7 @@
 <section class="kp-sec"><div class="kp-sh">Стани, що є в коді</div>
 <p class="kp-p"><b>Станів немає жодного, і це записано як рішення, а не як пропуск.</b> У файлі нуль <code>:hover</code>, нуль <code>:active</code> і нуль <code>:focus-visible</code>. Усе інтерактивне на цій сторінці - це <code>.btn</code> або посилання, і за них уже відповідають <code>button.css</code> і <code>base.css</code>.</p>
 <p class="kp-p">Таблиця порівняння <b>не інтерактивна взагалі</b>: її рядки не відповідають на палець. Для таблиці, яку читають, а не якою керують, це правильно - і сказано вголос, щоб відсутність була рішенням.</p>
-<div class="kp-cap">Одне невирішене поруч: п'ять пігулок <code>.clv span</code> дістали від атома <code>cursor: pointer</code> і на десктопі обіцяють натиск, якого немає. Розмітка заморожена, тож обидві чесні відповіді - Крок 6</div></section>
+<div class="kp-cap"><b>Закрито на 12.16.</b> П'ять пігулок <code>.clv span</code> діставали від атома <code>cursor: pointer</code> і на десктопі обіцяли натиск, якого немає. Обидві чесні відповіді були названі ще на 7.96 - власний клас або взагалі не пігулка - і власник обрав другу, дивлячись на зібрану сторінку. Тепер це бокси, і <code>cursor</code> у них не заходить нізвідки</div></section>
 
 <section class="kp-sec"><div class="kp-sh">Що саме входить у Pro</div>
 <p class="kp-p">У порівняльній таблиці Free / Pro колонка Pro носить <code>.yes</code> на кожній позиції, яку тариф дає. Сірий шар мав це правило, і кольорова копія його загубила: галочка стояла тим самим чорнилом, що й підпис, тож таблиця читалась як два однакові стовпці. Повернуто на 12.10.</p>
@@ -143,16 +162,16 @@
 <section class="kp-sec"><div class="kp-sh">Холостий контроль</div>
 <p class="kp-p">Сторінка звіряє себе з файлом: <b>21</b> клас і <b>0</b> станів оголошено в <code>coach-landing.css</code>. Нижче - ті, яких на цій сторінці немає ні в рамці, ні в розмітці. <code>.coach</code> не рахується: це скоуп, а не частина компонента, і його носять ще сім файлів.</p>
 <div id="idle"></div>
-<script>var KIT_CLS=["clh", "clh-art", "clh-cta", "clh-note", "clv", "cmp", "cmp-cell", "cmp-foot", "cmp-head", "cmp-row", "feat", "finalcta", "kicker", "lim", "n", "plan", "price", "pro", "step", "steps", "sub","yes"], KIT_STS=[];</script></section>
+<script>var KIT_CLS=["cl-shot", "fc-art", "fc-say", "clh", "clh-art", "clh-cta", "clh-note", "clv", "cmp", "cmp-cell", "cmp-foot", "cmp-head", "cmp-row", "feat", "finalcta", "kicker", "lim", "n", "plan", "price", "pro", "step", "steps", "sub","yes"], KIT_STS=[];</script></section>
 
 <div class="kp-gap"><h4>ПОВЕДІНКА НА ШИРИНІ - етап 10, крок 4</h4>
 <b>Від яких порогів:</b> обох. <b>Що саме міняється:</b> від широкої точки чотири кроки стають рядом; нижче вузької таблиця порівняння складається у дві колонки з назвою ознаки на всю ширину. <b>Було 980 і 559</b>, обидва поза реєстром. Чотири кроки в ряд це твердження про ширину оболонки, а не про 980.</div>
 
 <section class="kp-sec"><div class="kp-sh">Токени</div>
 <p class="kp-p">Прочитані з <code>coach-landing.css</code>, не переписані руками. Колір іде лише через роль, геометрія - напряму з примітива. <b>Жодного сирого кольору у файлі немає</b>, хоча блок ніколи не проходив через <code>kit.css</code>: він приїхав просто зі сторінки етапу 04, і переклад сірих імен у ролі - це і є вся колірна робота кроку.</p>
-<div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Семантичні ролі (12)</th><th>Примітиви (26)</th></tr></thead><tbody><tr><td><code>--bg-hatch</code> <code>--bg-inverse</code> <code>--bg-page</code> <code>--bg-surface</code> <code>--line-hair</code> <code>--line-inverse</code> <code>--mark-faint</code> <code>--text-body</code> <code>--text-muted</code> <code>--text-oninverse</code> <code>--text-primary</code> <code>--text-secondary</code></td><td><code>--container-text</code> <code>--font-display</code> <code>--fs-12</code> <code>--fs-14</code> <code>--fs-16</code> <code>--fs-18</code> <code>--fs-24</code> <code>--fs-34</code> <code>--fw-black</code> <code>--fw-bold</code> <code>--fw-semibold</code> <code>--lh-airy</code> <code>--lh-snug</code> <code>--ls-caps</code> <code>--ls-lead</code> <code>--radius-12</code> <code>--radius-16</code> <code>--radius-circle</code> <code>--radius-pill</code> <code>--size-30</code> <code>--space-12</code> <code>--space-16</code> <code>--space-32</code> <code>--space-4</code> <code>--space-40</code> <code>--space-8</code></td></tr></tbody></table></div>
+<div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Семантичні ролі (12)</th><th>Примітиви (28)</th></tr></thead><tbody><tr><td><code>--bg-inverse</code> <code>--bg-page</code> <code>--bg-surface</code> <code>--line-hair</code> <code>--bg-sunken</code> <code>--line-inverse</code> <code>--text-body</code> <code>--text-muted</code> <code>--text-oninverse</code> <code>--text-oninverse-muted</code> <code>--text-primary</code> <code>--text-secondary</code></td><td><code>--container-text</code> <code>--font-display</code> <code>--fs-12</code> <code>--fs-14</code> <code>--fs-16</code> <code>--fs-18</code> <code>--fs-24</code> <code>--fs-34</code> <code>--fw-black</code> <code>--fw-bold</code> <code>--fw-semibold</code> <code>--lh-airy</code> <code>--lh-snug</code> <code>--ls-caps</code> <code>--ls-lead</code> <code>--radius-12</code> <code>--radius-16</code> <code>--radius-circle</code> <code>--radius-pill</code> <code>--size-24</code> <code>--size-30</code> <code>--space-12</code> <code>--space-16</code> <code>--space-24</code> <code>--space-32</code> <code>--space-4</code> <code>--space-40</code> <code>--space-8</code></td></tr></tbody></table></div>
 <p class="kp-p"><b>Одна роль на два ґрунти, і це навмисно.</b> <code>--bg-surface</code> несе шапку І дві підняті колонки таблиці. У сірому обидва були <code>--fill2</code> і не знали одне про одного; у кольорі це одна й та сама заява - «це зона, а не картка», - тож вони лишаються однією роллю і розійдуться лише тоді, коли таблиці знадобиться власна плита.</p>
-<div class="kp-cap">Одна роль узята за <b>роботою</b>, а не за значенням: <code>--mark-faint</code> на підписі всередині штрихування. За значенням це <code>--text-muted</code>, але напис усередині заповнювача в усьому продукті бере <code>--mark-faint</code>, і елемент <code>aria-hidden</code>, тож це мітка, а не інформація</div></section>
+<div class="kp-cap">Дві ролі пішли на 12.15 разом зі штрихуванням: <code>--bg-hatch</code> малював смугу, <code>--mark-faint</code> - напис усередині заповнювача, і 7.96 узяв його за <b>роботою</b>, а не за значенням, цілком правильно. Роботи більше немає: у слоті стоїть картинка, а вона за рецептом <code>design/visuals/README.md</code> не несе всередині жодного тексту. Замість них <code>--bg-sunken</code> - тло під картинкою на ту мить, поки файл їде, і на випадок, коли він не доїде</div></section>
 
 <section class="kp-sec"><div class="kp-sh">Розмітка</div>
 <div class="kp-code">&lt;section class="clh"&gt;
@@ -163,10 +182,10 @@
     &lt;div class="clh-cta"&gt;&lt;a class="btn--accent btn--l btn"&gt;…&lt;/a&gt;…&lt;/div&gt;
     &lt;div class="clh-note"&gt;…&lt;/div&gt;
   &lt;/div&gt;
-  &lt;div class="clh-art" aria-hidden="true"&gt;…&lt;/div&gt;
+  &lt;div class="clh-art"&gt;&lt;img src="visuals/coach-hero.jpg" alt="" width="1536" height="1024"&gt;&lt;/div&gt;
 &lt;/section&gt;
 
-&lt;div class="clv" aria-label="Чому Stack для тренерів"&gt;&lt;span&gt;…&lt;/span&gt;…&lt;/div&gt;
+&lt;ul class="clv" aria-label="Чому Stack для тренерів"&gt;&lt;li&gt;💰 …&lt;/li&gt;…&lt;/ul&gt;
 
 &lt;div class="steps"&gt;&lt;article class="step"&gt;&lt;div class="n"&gt;1&lt;/div&gt;&lt;h3&gt;…&lt;/h3&gt;&lt;p&gt;…&lt;/p&gt;&lt;/article&gt;…&lt;/div&gt;
 
@@ -185,7 +204,7 @@
 <p class="kp-p"><code>Free&lt;span class="badge"&gt;</code> написано <b>без пробілу</b>, і саме тому пігулка тут несе <code>margin-left</code>, а її двійник на екрані тарифу - ні: там у розмітці пробіл є. Відступ - це те, де річ стоїть, а де річ стоїть, завжди належало файлу екрана; атом його ніколи не мав видавати.</p></section>
 
 <section class="kp-sec"><div class="kp-sh">Де вживається</div>
-<p class="kp-p">Якорі: <code>.clh</code> <code>.clv</code> <code>.cmp</code> <code>.finalcta</code></p>
+<p class="kp-p">Якорі: <code>.clh</code> <code>.clv</code> <code>.cl-shot</code> <code>.cmp</code> <code>.finalcta</code>. <b>На 12.18 смуга довіри пішла з цього файлу зовсім:</b> <code>.tband</code> видалено з <code>banner.css</code>, а рядок довіри на екрані - це <code>.tbanners</code>, той самий компонент, що на головній. Причина не в картинках: <b>три з п'яти його тверджень уже стояли на цій самій сторінці</b> як бокси <code>.clv</code>, за 1400px вище, а перше з них було до-голосовою редакцією рядка, який етап 05 переписав на головній</p>
 <p class="kp-p"><b>1 кольоровий екран</b>: <code>design/coach-landing.html</code>. У <code>wireframes/</code> - той самий <code>coach-landing.html</code>. Це найменше число серед восьми тренерських організмів і найбільша сторінка з них за вагою рішення: за нею стоїть увесь потік.</p></section>
 
 <section class="kp-sec"><div class="kp-sh">Немає в коді <b>-&gt; етап 09</b></div>
@@ -195,7 +214,7 @@
 <li><b>980 - межа-одинак</b> за 20px від 960. Згорнути можна, але згортання межі - замір, і його треба зробити на всьому наборі, а не на одному файлі</li>
 <li><b>П'ятнадцятий eyebrow</b> - єдиний на 11px і єдиний з рамкою. Один піксель - це не рішення, це дрейф з часів до шкали; рамка ж може виявитись потрібною саме тут</li>
 <li><b>Штрихування header.css</b> - 8/8 з періодом 16 проти домашніх 10/10. Одне число, один файл, і згортання його - етапу 09</li>
-<li><b>Пігулки без натиску</b> - <code>.clv span</code> носить <code>cursor: pointer</code> від атома. Крок 6</li>
+<li><s><b>Пігулки без натиску</b> - <code>.clv span</code> носить <code>cursor: pointer</code> від атома</s> <b>ЗАКРИТО на 12.16:</b> не пігулка, а бокс зі знаком</li>
 <li><b>Ненамальований <code>.yes</code></b> у замороженій розмітці. Крок 6 знімає клас або дає йому роботу</li>
 </ul><p style="margin-top:8px">Не домальовано наперед і не замовчано: етап 09 стартує з цього списку, зведеного в <code>design/kit/docs/architecture.md</code>.</p></div></section>
 

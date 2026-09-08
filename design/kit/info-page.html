@@ -23,7 +23,7 @@
 <div class="kp-eyebrow">Компонент · рівень 3</div>
 <h1 class="kp-h1">Сторінка інформації</h1>
 <p class="kp-lead">Тіло сервісної сторінки: рядок «оновлено», колонка прози на мірі читання і картка для того, що не є реченням. Шість сторінок вузла 8.x - «Про нас», «Контакти», «Доставка й оплата», «Гарантія», «Повернення», «Правова інформація» - це один шаблон під шістьма темами.</p>
-<div class="kp-meta"><span class="kp-tag">рівень 3</span><span class="kp-tag">design/system/components/info-page.css</span><span class="kp-tag">281 рядок</span><span class="kp-tag">49 селекторів</span><span class="kp-tag">6 сірих екранів</span><span class="kp-tag">5 кольорових</span></div>
+<div class="kp-meta"><span class="kp-tag">рівень 3</span><span class="kp-tag">design/system/components/info-page.css</span><span class="kp-tag">387 рядків</span><span class="kp-tag">59 селекторів</span><span class="kp-tag">6 сірих екранів</span><span class="kp-tag">5 кольорових</span></div>
 
 <section class="kp-sec"><div class="kp-sh">Анатомія</div>
 <p class="kp-p">Розмітка звідси - та сама, що в сірому оригіналі <code>wireframes/content-about.html</code>. Заголовок і <code>.lintro</code> стоять над тілом і належать своїм компонентам; цей файл починається з дати.</p>
@@ -57,6 +57,7 @@
   <div class="info-fact"><span class="n">24</span><span class="l">бренди</span></div>
   <div class="info-fact"><span class="g">🛡️</span><span class="th">Оригінальний товар</span><span class="ts">Документи на кожну партію</span></div>
 </div>
+<div class="info-layout">
 <nav class="info-toc"><div class="tt">Зміст</div><ol>
   <li><span class="num">1</span><a href="#">Способи доставки</a></li>
   <li><span class="num">2</span><a href="#">Терміни</a></li>
@@ -71,6 +72,7 @@
     <li><span class="sh">Відправте товар</span><span class="ss">Будь-яким зручним перевізником</span></li>
   </ol>
 </div>
+</div><!-- /info-layout -->
 <div class="info-card info-card--note">Замовлення, оформлені до 15:00, відправляємо того ж дня.</div>
 <div class="legal-sec"><h2>Публічна оферта</h2><div class="info-updated">Оновлено 12.08.2026</div><h4>1. Предмет договору</h4><p>Продавець зобов'язується передати покупцеві товар.</p></div>
 </div></section>
@@ -88,7 +90,7 @@
 <tr><td><code>info-updated</code></td><td>6</td><td>сюди</td></tr>
 <tr><td><code>info-body</code></td><td>4</td><td>сюди</td></tr>
 <tr><td><code>info-card</code></td><td>3</td><td>сюди</td></tr>
-<tr><td><code>info-toc</code></td><td>2</td><td>ще ні</td></tr>
+<tr><td><code>info-toc</code></td><td>2 <span title="12.11">&rarr; 3</span></td><td>сюди (batch 3)</td></tr>
 <tr><td><code>info-stats</code> · <code>info-stat</code></td><td>1</td><td>ще ні</td></tr>
 <tr><td><code>info-vals</code></td><td>1</td><td>ще ні</td></tr>
 <tr><td><code>info-steps</code></td><td>1</td><td>ще ні</td></tr>
@@ -114,15 +116,21 @@
 <div class="kp-code">.info-updated{ color: var(--text-muted) }   /* пара вже всередині токена */</div></section>
 
 <section class="kp-sec"><div class="kp-sh">Токени</div>
-<p class="kp-p">Прочитані з <code>info-page.css</code>: <b>12</b> семантичних ролей і <b>33</b> примітивів. Літералів у файлі немає жодного.</p><div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Семантичні ролі (12)</th><th>Примітиви (33)</th></tr></thead><tbody><tr><td><code>--bg-inverse</code> <code>--bg-page</code> <code>--bg-sunken</code> <code>--bg-surface</code> <code>--line-hair</code> <code>--line-strong</code> <code>--text-action</code> <code>--text-body</code> <code>--text-muted</code> <code>--text-oninverse</code> <code>--text-primary</code> <code>--text-secondary</code></td><td><code>--container-text</code> <code>--dur-fast</code> <code>--ease-standard</code> <code>--fs-12</code> <code>--fs-14</code> <code>--fs-16</code> <code>--fs-18</code> <code>--fs-20</code> <code>--fs-24</code> <code>--fs-34</code> <code>--fw-black</code> <code>--fw-bold</code> <code>--fw-semibold</code> <code>--grid-col-fluid</code> <code>--grid-col-min-panel</code> <code>--grid-gap-fluid</code> <code>--lh-airy</code> <code>--lh-flat</code> <code>--ls-caps</code> <code>--ls-lead</code> <code>--radius-12</code> <code>--radius-16</code> <code>--radius-circle</code> <code>--size-20</code> <code>--size-32</code> <code>--space-12</code> <code>--space-16</code> <code>--space-2</code> <code>--space-24</code> <code>--space-32</code> <code>--space-4</code> <code>--space-40</code> <code>--space-8</code></td></tr></tbody></table></div></section>
+<p class="kp-p">Прочитані з <code>info-page.css</code>: <b>13</b> семантичних ролей і <b>34</b> примітивів. Літералів у файлі немає жодного.</p><div class="kp-scroll"><table class="kp-tbl"><thead><tr><th>Семантичні ролі (13)</th><th>Примітиви (34)</th></tr></thead><tbody><tr><td><code>--bg-inverse</code> <code>--bg-page</code> <code>--bg-sunken</code> <code>--bg-surface</code> <code>--line-action</code> <code>--line-hair</code> <code>--line-strong</code> <code>--text-action</code> <code>--text-body</code> <code>--text-muted</code> <code>--text-oninverse</code> <code>--text-primary</code> <code>--text-secondary</code></td><td><code>--container-index</code> <code>--container-text</code> <code>--dur-fast</code> <code>--ease-standard</code> <code>--fs-12</code> <code>--fs-14</code> <code>--fs-16</code> <code>--fs-18</code> <code>--fs-20</code> <code>--fs-24</code> <code>--fs-34</code> <code>--fw-black</code> <code>--fw-bold</code> <code>--fw-semibold</code> <code>--grid-col-fluid</code> <code>--grid-col-min-panel</code> <code>--grid-gap-fluid</code> <code>--lh-airy</code> <code>--lh-flat</code> <code>--ls-caps</code> <code>--ls-lead</code> <code>--radius-12</code> <code>--radius-16</code> <code>--radius-circle</code> <code>--size-20</code> <code>--size-32</code> <code>--space-12</code> <code>--space-16</code> <code>--space-2</code> <code>--space-24</code> <code>--space-32</code> <code>--space-4</code> <code>--space-40</code> <code>--space-8</code></td></tr></tbody></table></div></section>
+
+<div class="kp-gap"><h4>ПОВЕДІНКА НА ШИРИНІ - 12.11</h4>
+<b>Що робить:</b> покажчик розділів і текст стають однією розкладкою. Нижче точки нічого не змінюється - коробка стоїть у потоці над текстом, як стояла з етапу 04. Від точки <code>.info-layout</code> робиться сіткою у дві колонки, <code>--container-text</code> і <code>--container-index</code>, а коробка їде праворуч і липне під шапку. <b>Від якої точки:</b> <code>53.75rem</code> = <b>860px</b>, <code>--bp-shell-wide</code>, вже в реєстрі. Третьої точки не заведено.
+<br><br><b>Чому саме сюди, і це заміряно, а не вибрано.</b> На <code>content-delivery</code> при 1280 колонка тексту 686px у рамці 1064: <b>362px порожнього повітря праворуч від кожного рядка</b>, при 1600 - 498. Сам покажчик має висоту 221px, стоїть на y=342, а документ - 2683: він на екрані першу п'яту частину сторінки і відсутній там, де питання «де я» власне й ставлять. Точку обрано мірою рядка: при 860 сітка лишає тексту 532px (близько 60ch, підлога смуги 60-75), при 820 - 508 (57ch). Тому нижче точки коробка лишається в потоці, а не рейка стискається. <b>Перша колонка це МІРА, і перша редакція писала там <code>1fr</code> - помилка, виправлена власником, який подивився.</b> Доріжка тягнулась на всю решту ширини, поки <code>--container-text</code> тримав текст на 686, тож відстань між останнім словом і рейкою була 40px на 880 і 1000, <b>90 на 1280 і 226 від 1440</b>. Щілина, яка потроюється разом з вікном, це не рішення, а доріжка, розміряна залишком. Тепер щілина дорівнює <code>--space-40</code> на кожній ширині.<br><br><b>А далі власник подивився ще раз і сказав центрувати пару - і це рішення РАМКИ, не цього файла.</b> Заголовок, дата, крихти і ряд «Далі» - це СУСІДИ розкладки, тож центрування самої сітки зсунуло б прозу праворуч, поки заголовок, якому вона належить, лишився б на місці. Рухається вся колонка або нічого. <code>design/_stand.css</code> звужує <code>.wf-page</code> рівно до цієї пари, коли сторінка її несе, і ширина написана відношенням, а не числом: <code>--container-text + --space-40 + --container-index +</code> власні поля рамки. Заміряно на 1600: крихти, h1, лід, проза і ряд «Далі» починаються на 417, рейка закривається на правому краї рамки.
+<br><br><b>Поточний розділ - НЕ акцентом.</b> <code>.acc-link[aria-current="page"]</code> малює поточне акцентним чорнилом і має право: там 14px bold на своїй заливці. Тут діє правило <code>DESIGN-artifacts.md</code> §3 - Signal Orange це 3.13:1 на білому, тобто AA лише для великого тексту, а пункт покажчика має <code>--fs-14</code>. Тому акцент з'являється <b>лінією</b> (поверхня з порогом 3:1), а різниця в самому тексті - чорнило, не відтінок. І вага однакова в обох станах: жирніший поточний пункт переносить власний підпис і колонка стрибає на рядок під час прокрутки.
+<br><br><b>Позначку кладе один прохід на всі носії.</b> <code>design/system/page-index.js</code>, <code>aria-current="location"</code> (не <code>page</code>: <code>page</code> означає «посилання веде на документ, який ви читаєте», а <code>location</code> - «поточне місце всередині сторінки, наприклад пункт змісту»). Носіїв у продукті чотири: ця коробка, липка смуга пілюль <code>content-legal</code>, ряд чипів <code>content-faq</code>, полиця <code>.pdp-tabs</code> на чотирьох екранах товару і смуга літер <code>brands</code>. Механізм один, бо річ, написана двічі, це дефект, про який у цього файла вже є розділ.
+<br><br><b>Чого тут не зробили.</b> <code>content-legal</code> лишає свою липку смугу і на широкій ширині: це рішення 12.10 із заміряною арифметикою шапки під ним, і заміна носія - рішення власника, а не побічний ефект цього кроку. Записано в <code>backlog.md</code>.</div>
 
 <section class="kp-sec"><div class="kp-sh">Холостий контроль</div>
-<p class="kp-p">Сторінка звіряє себе з файлом: <b>15</b> власних класів і <b>0</b> станів, які вона може назвати, але не показати наживо.</p><div id="idle"></div><script>var KIT_CLS=["ic-h","info-body","info-card","info-card--note","info-updated","info-grid","info-fact","info-fact--lead","info-toc","info-steps","info-tbl","legal-sec","tt","sh","ss"], KIT_STS=[];</script></section>
+<p class="kp-p">Сторінка звіряє себе з файлом: <b>17</b> власних класів і <b>0</b> станів, які вона може назвати, але не показати наживо.</p><div id="idle"></div><script>var KIT_CLS=["ic-h","info-body","info-card","info-card--note","info-updated","info-grid","info-fact","info-fact--lead","info-toc","info-layout","info-steps","info-tbl","legal-sec","tt","num","sh","ss"], KIT_STS=[];</script></section>
 
 <section class="kp-sec"><div class="kp-sh">Немає в коді</div>
 <div class="kp-anat">
 <ul style="margin:0;padding-left:18px;line-height:1.7">
-<li><b>Зміст сторінки</b> <code>.info-toc</code> - на двох екранах із шести, тобто нижче порога сходинки. Замовлення прийде разом із «Доставкою»</li>
 <li><b>Сітка карток</b> <code>.info-vals</code> - контейнер для <code>.info-card</code> живе на одному екрані; сама картка в системі, її сітка ні</li>
 <li><b>Кроки процесу</b> <code>.info-steps</code> і <b>цифри</b> <code>.info-stats</code> - по одному екрану кожен</li>
 <li><b>Жодного кольорового екрана поки що</b> - компонент стоїть у системі раніше за свої сторінки, тож <code>comp-width.mjs</code> покаже 0. Це корпус говорить, а не мертвий файл, і те саме сьогодні каже <code>system-page.css</code></li>

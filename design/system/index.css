@@ -163,6 +163,12 @@
    loses its scope, importing last is the difference between a visible mistake
    and a silent one. */
 @import 'components/coach-landing.css';
+/* 12.20: the scroll story of node 5.0. It sits in the coach group and not in a
+   patterns/ file because a pattern exists only from THREE named screens, and
+   this is one screen's organism - the same argument that filed coach-landing.css
+   at level 3 in the first place. It is imported AFTER coach-landing.css because
+   the story took `.clv`'s five claims over and the two must not both be live. */
+@import 'components/scrollstory.css';
 @import 'components/coach-cabinet.css';
 @import 'components/coach-clients.css';
 @import 'components/coach-session.css';
