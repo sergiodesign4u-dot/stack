@@ -120,3 +120,9 @@ through, is in [tools/README.md](tools/README.md).
 - Sources of truth: [`research/docs/`](research/docs/) · [`ia/docs/`](ia/docs/) ·
   [`wireframes/docs/`](wireframes/docs/) · [`voice/docs/`](voice/docs/) ·
   [`handoff/docs/`](handoff/docs/)
+
+## Licence
+
+© 2026 Serhii Shevchenko. All rights reserved. You are welcome to read this repository, run it on your
+computer and quote it with a link. Any other use needs my written permission: see [`LICENSE`](LICENSE).
+Parts that belong to other people are listed in [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
